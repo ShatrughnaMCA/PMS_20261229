@@ -1,0 +1,130 @@
+﻿@*@model NST.Noida.ERP.PMS.Models.BusinessModels.MasterDataConfigVM*@
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Models.BusinessModels
+@using NST.Noida.ERP.PMS.Common.Constants;
+
+@{
+    ViewBag.Title = "Manage Configuration";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var api = ViewBag.ApiUrl;
+
+    var menuID = MenuMaster.MasterDataManagement;
+    var IsEditUpdate = false;
+    //var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+    var user = (NST.Noida.ERP.PMS.Common.SessionUserInfoModel)Session["CurrentUserDetail"];
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+
+        }
+    }
+}
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/General/ManageGeneralData/ManageMasterData">Manage Master Data</a></li></ol>');
+</script>
+
+<style>
+    .k-grid-content{
+        height: auto !important;
+    }
+</style>
+
+<div id="masterDataConfig" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="page-title d-block">
+            <h1 class="page-title text-uppercase mb-0 pt-4 pb-2">Manage Master/Configuration Data</h1>
+        </div>
+    </div>
+    <div class="col-md-12 p-0" id="masterDataConfigGrid">
+        @(Html.Kendo().Grid<NST.Noida.ERP.PMS.Models.Common.DropDownViewModel>()
+                .Name("ConfiguratioKendoGrid")
+                .Columns(columns =>
+                {
+                    columns.Bound(c => c.Id).Width(50).Title("Id");
+                    columns.Bound(c => c.FilterType).Width(220).Title("Filter Type");
+                    columns.Bound(c => c.Text).Width(220).Title("Type Value");
+                    columns.Bound(c => c.RefCode).Width(200).Title("Type Code");
+                })
+                .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 20, 50, 100 }).Messages(messages => messages.Empty("No data found")))
+                .Sortable().Scrollable().Filterable()
+                .Resizable(resize => resize.Columns(true))
+                .DataSource(dataSource => dataSource
+                .Ajax()
+                .ServerOperation(true)
+                .PageSize(10)
+                .Model(model => model.Id(p => p.Id))
+                .Read(read => read.Action("GetPMSConfigurationDataByTypeAsDataSource", "Project", new { area = "Authority" }))
+                .Group(groups => groups.Add(p => p.FilterType))
+            )
+        )
+    </div>
+</div>
+
+<script type="text/javascript">
+    var rowNumber = 0;
+
+    $(document).ready(function () {
+        //$("#masterDataConfigGrid").hide();
+        SetMenuAsSelected("Administration");
+    })
+
+    var api = '@ViewBag.ApiUrl';
+    function masterValue() {
+        return { masterDataType: $("#config_Id").data("kendoDropDownList").text() };
+    }
+
+    $("#btnSave").click(function () {
+        $("#loader").show();
+        var _masterDataType = $("#config_Id").data("kendoDropDownList").text();
+        var _newMasterValue = $("#newMasterValue").val();
+        var _config_Id = $("#config_Id").val();
+        if (_config_Id != '' && _masterDataType !='Select') {
+        if (_newMasterValue != '') {
+            $.ajax({
+                dataType: 'json',
+                type: 'Post',
+                contentType: 'application/json',
+                data: JSON.stringify({ config_MasterDataTypeName: _masterDataType, config_MasterDataValue: _newMasterValue, config_MasterDataId: _config_Id }),
+                url: api + "General/AddNewConfigValue",
+                success: function (data) {
+                    alertify.success('data saved successfully');
+                    $('#gridMasterData').data('kendoGrid').dataSource.read();
+                    $('#gridMasterData').data('kendoGrid').refresh();
+                    $("#newMasterValue").val('');
+
+                    $("#loader").hide();
+                },
+                error: function (objAjaxRequest, strError) {
+                    var respText = objAjaxRequest.responseText;
+                    $("#loader").hide();
+                }
+            });
+        } else {
+            $("#loader").hide();
+            alertify.error('enter name for config.');
+            }
+        } else {
+            $("#loader").hide();
+            alertify.error('select config name.');
+        }
+    })
+
+    function GetConfigDetails() {
+        $("#gridMasterData").data('kendoGrid').dataSource.read();
+    }
+
+    function renderNumber(data) {
+        return ++rowNumber;
+    }
+
+    function resetRowNumber(e) {
+        rowNumber = 0;
+    }
+</script>
+
+
+

@@ -1,0 +1,184 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Dashboard";
+}
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">'
+        + '<li class="breadcrumb-item active"><a href="/">Home</a></li>'
+        + '</ol>');
+</script>
+
+<div id="MainView" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="page-title d-block">
+            <h1 class="page-title text-uppercase mb-0 pt-3 pb-2">Home</h1>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row mb-3 mt-3">
+            <div class="col-3">
+                <label class="text-uppercase"><b>Division</b></label>
+                <div class="k-content" data-bind="">
+                    <input id="DivisionId" name="DivisionId" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.ProjectVM().DivisionId" />
+                </div>
+            </div>
+            <div class="col-6">
+                <label class="text-uppercase"><b>Project </b></label>
+                <div id="ProjectKendoDropDownList" class="form-control full-width rounded-0 mb-1"></div>
+            </div>
+            <div class="col-3">
+                <label class="text-uppercase full-width" style="padding-left:25px;"><b>Filter Type</b></label>
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="rbtn-contract-bond" type="radio" name="FilterTypeId" value="1">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtn-contract-bond" class="text-uppercase">Contract Bond</label>
+                </div>
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="rbtn-project-name" type="radio" name="FilterTypeId" value="2">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rbtn-project-name" class="text-uppercase">Project Name</label>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-3 mt-5">
+            <div class="col-12 text-center">
+                <div class="btn-wrap pb-3">
+                    <input type="button" id="btn-project-overview" class="btn btn-custom btn-cancel btn-success" value="PROJECT OVERVIEW" data-bind="" />
+                    <input type="button" id="btn-project-veiwdetail" class="btn btn-custom btn-submit btn-success" value="VIEW PROJECT DETAILS" data-bind="" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 divDashboardData di-none">
+        <div class="row">
+            <div class="col-md-2">
+
+            </div>
+            <div class="col-4 ">
+                <div id="" class="row card mx-0">
+                    <div class="col-12">
+                        <ul class="list-inline common-tools common-tools-large full-width ">
+                            <li class="list-inline-item project_over_view">
+                                <a id="projectOverView" href="#"><span>PROJECT OVERVIEW</span></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-4 ">
+                <div id="" class="row card mx-0">
+                    <div class="col-12">
+                        <ul class="list-inline common-tools common-tools-large full-width text-center">
+                            <li class="list-inline-item view_project_details">
+                                <a id="viewProjectDetails" href="#"><span>VIEW PROJECT DETAILS</span></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+
+    SetMenuAsSelected("Project");
+    var _fTypeId = '1';
+    $("input[name=FilterTypeId][value='1']").prop("checked", true);
+
+    jQuery("#DivisionId").kendoDropDownList({
+        "change": self.DivisionDropDownListChangeEvent,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": {
+                "read": {
+                    "url": '/Authority/Project/GetDivisionListAsDataSource'
+                }
+            },
+            "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "Text", "dataValueField": "Id", "filter": "contains", "optionLabel": "---select---"
+    });
+
+    jQuery("#ProjectKendoDropDownList").kendoDropDownList({
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": {
+                "read": {
+                    //"url": "/Authority/Project/GetProjectListAsDataSource"//, "data": self.FilterPropertyByScheme
+                    "url": "/Authority/Project/GetProjectInformationAsDataSource"
+                }
+            },
+            "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "template": "#if(_fTypeId=='1'){#<label>#=ContractBondNo# </label> #}else{# <label> #=ProjectName# </label> #}#</label>",
+        "dataTextField": "ContractBondNo", "dataValueField": "ProjectId", "filter": "contains", "optionLabel": "---select project name---",
+        "cascadeFrom": "DivisionId",
+        "cascadeFromField": "DivisionId"
+    });
+
+    $(document).ready(function () {
+
+        $('input[type=radio][name=FilterTypeId]').change(function () {
+            if (this.value == '1') {
+                _fTypeId = '1';
+            }
+            else if (this.value == '2') {
+                _fTypeId = '2';
+            }
+            jQuery("#ProjectKendoDropDownList").data("kendoDropDownList").dataSource.read();
+        });
+
+        $("#btn-project-overview").click(function () {
+            var projectId = jQuery("#ProjectKendoDropDownList").data("kendoDropDownList").value();
+            if (projectId > 0) {
+                window.location.href = "/Authority/Project/OverView?id=" + projectId;
+            } else {
+                alertify.error("Please select project");
+            }
+        });
+
+        $("#btn-project-veiwdetail").click(function () {
+            var projectId = jQuery("#ProjectKendoDropDownList").data("kendoDropDownList").value();
+            if (projectId > 0) {
+                window.location.href = "/Authority/Project/Details?id=" + projectId;
+            }
+            else {
+                window.location.href = "/Authority/Project/Manage";
+            }
+        })
+
+    });
+
+    $("#projectOverView").click(function () {
+        var projectId = jQuery("#ProjectKendoDropDownList").data("kendoDropDownList").value();
+        if (projectId > 0) {
+            window.location.href = "/Authority/Project/OverView?id=" + projectId;
+        } else {
+            alertify.error("Please select project");
+        }
+    });
+
+    $("#viewProjectDetails").click(function () {
+        var projectId = jQuery("#ProjectKendoDropDownList").data("kendoDropDownList").value();
+        if (projectId > 0) {
+            window.location.href = "/Authority/Project/Details?id=" + projectId;
+        }
+        else {
+            window.location.href = "/Authority/Project/Manage";
+        }
+    })
+
+</script>
+
+

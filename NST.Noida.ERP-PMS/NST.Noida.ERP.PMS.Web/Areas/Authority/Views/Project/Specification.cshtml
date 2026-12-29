@@ -1,0 +1,181 @@
+﻿
+@{
+    ViewBag.Title = "WorkSpecification";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Authority/Project/ManageDSR">Manage Estimation</a></li></ol>');
+</script>
+
+<div id="specification-container" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 pt-2 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2">Work Specification (Details Of Measurement)</h1>
+
+            </div>
+            <div class="col-md-4 pt-2 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-2">
+                <label>Division</label>
+                <input id="DivisionDropDownList" class="form-control rounded-0 full-width" data-bind="value: _vvm.SpecificationVM().DivisionId" />
+            </div>
+            <div class="col-md-7">
+                <label>Work Name</label>
+                <input id="ProjectWorkDropDownList" class="form-control rounded-0 full-width" data-bind="value: _vvm.SpecificationVM().WorkRefId" />
+            </div>
+            <div class="col-md-3">
+                <label>DSR Code</label>
+                <input id="DSRDropDownList" class="form-control rounded-0 full-width" data-bind="value: _vvm.SpecificationVM().DSRCode" />
+            </div>
+            <div class="col-md-2">
+                <label>Total Item</label>
+                <input id="TotalItem" class="form-control rounded-0" data-bind="value: _vvm.SpecificationVM().TotalItem" />
+            </div>
+            <div class="col-md-2">
+                <label>Length</label>
+                <input id="Length" class="form-control rounded-0" data-bind="value: _vvm.SpecificationVM().Length" />
+            </div>
+            <div class="col-md-2">
+                <label>Width</label>
+                <input id="Width" class="form-control rounded-0" data-bind="value: _vvm.SpecificationVM().Width" />
+            </div>
+            <div class="col-md-2">
+                <label>Height</label>
+                <input id="Height" class="form-control rounded-0" data-bind="value: _vvm.SpecificationVM().Height" />
+            </div>
+            <div class="col-md-2">
+                <label>Quantity</label>
+                <input id="Quantity" class="form-control rounded-0" data-bind="value: _vvm.SpecificationVM().Quantity" />
+            </div>
+            <div class="col-md-2">
+                <label>Unit</label>
+                <input id="Unit" class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: _vvm.UnitDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _vvm.SpecificationVM().Unit}" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <label>Work Item</label>
+                <input id="WorkItem" class="form-control rounded-0" data-bind="value: _vvm.SpecificationVM().WorkItem" />
+            </div>
+            <div class="col-md-6">
+                <label>Description</label>
+                <input id="Description" class="form-control rounded-0" data-bind="value: _vvm.SpecificationVM().Description" />
+            </div>
+            <div class="col-md-3"></div>
+            <div class="col-md-3"></div>
+        </div>
+        <div class="row">
+            <div class="col-md-3"></div>
+            <div class="col-md-3"></div>
+            <div class="col-md-3"></div>
+            <div class="col-md-3 text-right">
+                <label class="full-width" style="visibility:hidden;">Button</label>
+                <input type="button" class="btn btn-custom btn-submit btn-sm text-uppercase" value="ADD ITEM" data-bind="click: _vvm.AddWorkItem" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 mt-2 mb-5">
+        <div class="row m-0 bdr-btm-green">
+            <h6 class="blue sub-title di-blck text-uppercase">Specification (Measurement) Details</h6>
+        </div>
+        <div class="row m-0">
+            <div id="SpecificationKendoGrid" class="col-md-12 p-0 custom-grid colorwhite" data-bind="kendoGrid: {
+                    data: _vvm.SpecificationList,
+                    columns: [
+                        { field:'DSRCode()', title: 'DSR Code', width:'20%'},
+                        { field:'WorkItem()', title: 'Work Item',width:'36%'},
+                        { field:'TotalItem()', title: 'Total Item', width:'8%'},
+                        { field:'Length()', title: 'Length', width:'6%'},
+                        { field:'Width()', title: 'Width', width:'6%'},
+                        { field:'Height()', title: 'Height', width:'6%'},
+                        { field:'Quantity()', title: 'Quantity', width:'6%'},
+                        { field:'Unit()', title: 'Unit', width:'6%'},
+                        { title:' ', width:'6%'}
+                    ],
+                    noRecords: {template: 'No Records Found.'},
+                    rowTemplate: 'measurementTemplate',
+                    useKOTemplates: true ,
+                    scrollable: true
+                    }">
+            </div>
+            <script id="measurementTemplate" type="text/html">
+                <tr class="header">
+                    <td class="forrelative">
+                        <label id="DSRCode" class="rounded-0 full-width" data-bind="text: DSRCode"></label>
+                    </td>
+                    <td>
+                        <label id="WorkItem" class="rounded-0 full-width" data-bind="text: WorkItem"></label>
+                    </td>
+                    <td class="forrelative text-center">
+                        <label id="TotalItem" class="rounded-0 full-width" data-bind="text: TotalItem"></label>
+                    </td>
+                   
+                    <td class="forrelative text-center">
+                        <label id="Length" class="rounded-0 full-width" data-bind="text: Length"></label>
+                    </td>
+                    <td class="forrelative text-center">
+                        <label id="Width" class="rounded-0 full-width" data-bind="text: Width"></label>
+                    </td>
+                    <td class="forrelative text-center">
+                        <label id="Height" class="rounded-0 full-width" data-bind="text: Height"></label>
+                    </td>
+                    <td class="forrelative text-center">
+                        <label id="Quantity" class="rounded-0 full-width" data-bind="text: Quantity"></label>
+                    </td>
+                    <td class="forrelative text-center">
+                        <label id="Unit" class="rounded-0 full-width" data-bind="text: Unit"></label>
+                    </td>
+                    <td class="action" style="vertical-align: middle;" data-bind="">
+                        <div style="width:100%; float:left; text-align:center;">
+                            <a href="#" class="clear" title="Delete" data-icon="clear" data-bind="click: _vvm.RemoveWorkItem"></a>
+                        </div>
+                    </td>
+                </tr>
+            </script>
+        </div>
+        <div class="row">
+            <div class="col-md-12 mt-2 text-center">
+                <label class="full-width" style="visibility:hidden;">Button</label>
+                <input type="button" class="btn btn-custom btn-submit btn-sm text-uppercase" value="submit" data-bind="click: _vvm.SaveWorkItemList" />
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Areas/Authority/Content/Script/ProjectWorkSpecificationKOVM.js"></script>
+<script>
+    SetMenuAsSelected("Project");
+
+    var _vvm = new WorkSpecificationVVM();
+    ko.applyBindings(_vvm, document.getElementById('specification-container'));
+    //$("#specification-container").validationEngine('attach');
+
+    $(document).ready(function () {
+
+        var id = '@ViewBag.SpecificationId';
+        if (id == undefined || id == 0 || id == null || id == "")
+        {
+            id = 0;
+            $("#specification-container").validationEngine('attach');
+        }
+        
+        _vvm.InitializeSpecificationPage(id);
+    });
+</script>

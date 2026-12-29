@@ -1,0 +1,103 @@
+﻿@using System.Configuration;
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PROJECT MANAGEMENT SYSTEM</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600" rel="stylesheet" />
+    <link href="~/Areas/ProjectRisk/Content/Styles/riskStyles.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous" />
+
+    @Styles.Render("~/Content/bootstrapcss")
+    @Styles.Render("~/Content/Kendostyle")
+    @Styles.Render("~/Content/stylecss")
+    @Styles.Render("~/Content/validation")
+    @Styles.Render("~/Content/AlertifyCss")
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/KendoJS")
+    @Scripts.Render("~/bundles/KnockOut")
+    @Scripts.Render("~/bundles/Kendo-Knockout")
+    @Scripts.Render("~/bundles/validation")
+
+    @Scripts.Render("~/bundles/alertifyjs")
+    @Scripts.Render("~/bundles/Kendo-Grid")
+    @Scripts.Render("~/bundles/commonjs")
+
+    <link href="~/Content/kendo.custom.css" rel="stylesheet" />
+</head>
+<body class="d-flex flex-column">
+    <div id="loader">
+        <img id="loaderImg" src="~/images/loader.gif">
+    </div>
+    <!-- main wrapper starts here  -->
+    <div class="wrapper">
+        <header>
+            <!-- header wrapper starts here  -->
+            <div class="row m-0 page-spcaing">
+                <div class="col-6 ps-0">
+                    <!-- Brand/logo -->
+                    <a class="navbar-brand p-0" href="#"><img src="~/images/logo.png" alt="logo" style="width:auto;"></a>
+
+                    <!-- Toggler/collapsibe Button -->
+                    <button class="navbar-toggler d-sm-block d-md-none" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+                        <span class="navbar-toggler-icon" data-icon="storage"></span>
+                    </button>
+                </div>
+                <div class="col-6 pe-0 d-md-block d-none wlcme-usr-blck text-right">
+                    <!-- welcome user section starts here -->
+                    <a class="usr-nme d-inline-block text-uppercase pr-3 pt-4" href="#" style="cursor:none;">
+
+                    </a>
+                    <h5 class="text-uppercase" style="color:#006cac;"> New Okhla Industrial Development Authority</h5>
+                </div>
+            </div>
+            <div class="row m-0">
+                <div class="col-12 page-spcaing">
+                    <!-- Top Navigation Links -->
+                    <nav class="navbar navbar-expand-md navbar-toggleable-sm navbar-inverse bg-inverse bg-nav p-0">
+                        <div class="collapse navbar-collapse" id="collapsibleNavbar">
+                           
+                        </div>
+                    </nav>
+                </div>
+                <div class="col-12 page-spcaing"><hr class="line-green m-0" /></div>
+                <div class="col-12 page-spcaing" id="breadCrumb">
+                </div>
+
+            </div>
+            <!-- header wrapper ends here  -->
+        </header>
+
+        <section class="container-fluid inner-wrapper">
+            <!-- inner content wrapper starts here  -->
+            @RenderBody()
+            <!-- inner content wrapper ends here  -->
+        </section>
+
+        <footer class="pb-md-5 pb-lg-1 pb-xl-1">
+            <!-- footer wrapper starts here  -->
+            <div class="row m-0">
+                <div class="col-12 page-spcaing">
+                    <div class="row m-0 ftr-bdr-tp">
+                        <div class="col-12 col-md-8 text-left p-0">Copyright &copy; 2018, North Shore Technologies Pvt. Ltd. All Rights Reserved</div>
+                        <div class="col-12 col-md-4 text-right p-0">
+                            <a href="~/PrivacyPolicy.html">Privacy Policy</a> | <a href="~/TermOfUse.html">Terms of Use</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- footer wrapper ends here  -->
+        </footer>
+
+    </div>
+</body>
+</html>
+
+@RenderSection("scripts", required: false)
+

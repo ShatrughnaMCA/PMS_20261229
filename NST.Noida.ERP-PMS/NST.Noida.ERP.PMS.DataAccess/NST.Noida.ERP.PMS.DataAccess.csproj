@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6E538385-1E8F-4805-8809-9E29B982F0DD}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>NST.Noida.ERP.PMS.DataAccess</RootNamespace>
+    <AssemblyName>NST.Noida.ERP.PMS.DataAccess</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>full</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DebugSymbols>true</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Kendo.Mvc">
+      <HintPath>..\packages\KendoUI\Kendo.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\TESTPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.6\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Authority\IPMSRepository.cs" />
+    <Compile Include="Authority\IReportRepository.cs" />
+    <Compile Include="Authority\ISetupRepository.cs" />
+    <Compile Include="Authority\PMSRepository.cs" />
+    <Compile Include="Authority\ReportRepository.cs" />
+    <Compile Include="Authority\SetupRepository.cs" />
+    <Compile Include="GeneralAccessors\GeneralAccessor.cs" />
+    <Compile Include="GeneralAccessors\IGeneralAccessor.cs" />
+    <Compile Include="ProjectAccessors\IProjectAccessor.cs" />
+    <Compile Include="ProjectAccessors\ProjectAccessor.cs" />
+    <Compile Include="ProjectMilestoneAccessors\IProjectMilestoneAccessor.cs" />
+    <Compile Include="ProjectMilestoneAccessors\ProjectMilestoneAccessor.cs" />
+    <Compile Include="ProjectOverViewAccessors\IProjectOverViewAccessors.cs" />
+    <Compile Include="ProjectOverViewAccessors\ProjectOverViewAccessors.cs" />
+    <Compile Include="ProjectPaymentAccessors\IProjectPaymentAccessor.cs" />
+    <Compile Include="ProjectPaymentAccessors\ProjectPaymentAccessor.cs" />
+    <Compile Include="ProjectRiskAccessors\IProjectRiskAccessor.cs" />
+    <Compile Include="ProjectRiskAccessors\ProjectRiskAccessor.cs" />
+    <Compile Include="ProjectTasksAccessors\IProjectTasksAccessor.cs" />
+    <Compile Include="ProjectTasksAccessors\ProjectTasksAccessors.cs" />
+    <Compile Include="ProjectClosureAccessors\IProjectClosureAccessor.cs" />
+    <Compile Include="ProjectClosureAccessors\ProjectClosureAccessor.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReportAccessors\IReportMobileAccessor.cs" />
+    <Compile Include="ReportAccessors\IReportWebAppAccessor.cs" />
+    <Compile Include="ReportAccessors\ReportMobileAccessor.cs" />
+    <Compile Include="ReportAccessors\ReportWebAppAccessor.cs" />
+    <Compile Include="WorkCircleAccessors\IWorkCircleAccessor.cs" />
+    <Compile Include="WorkCircleAccessors\WorkCircleAccessor.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NST.Noida.ERP.PMS.Common\NST.Noida.ERP.PMS.Common.csproj">
+      <Project>{42f20bf1-edf9-4a24-b404-98af651adfc3}</Project>
+      <Name>NST.Noida.ERP.PMS.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\NST.Noida.ERP.PMS.Entities\NST.Noida.ERP.PMS.Entities.csproj">
+      <Project>{0b38b8ed-31d7-4f51-bbec-1ae1b9f492c8}</Project>
+      <Name>NST.Noida.ERP.PMS.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\NST.Noida.ERP.PMS.Models\NST.Noida.ERP.PMS.Models.csproj">
+      <Project>{2dca7bba-39eb-40fa-8080-9a86f7035204}</Project>
+      <Name>NST.Noida.ERP.PMS.Models</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

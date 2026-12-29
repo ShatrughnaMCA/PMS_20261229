@@ -1,0 +1,511 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+@{
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var projectType = ViewBag.ProjectType;
+    var APIUrl = ViewBag.ApiUrl;
+    //var APIUrl = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["ApiUrl"]) ? ConfigurationManager.AppSettings["ApiUrl"] : string.Empty;
+    var menuID = MenuMaster.ContractorDetails;
+    var IsEditUpdate = false; var loginUserId = 0; var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+
+
+<script src="~/Areas/Authority/Content/Script/ContractorDetailsKOVM.js"></script>
+
+
+<div id="divContractorDetails">
+    <form id="ContractorDetailsForm">
+        <input type="hidden" id="ParentIDContractor" value="" />
+        <input type="hidden" id="FolderNameContractor" value="Contractor" />
+        <div class="row m-0">
+            <div class="col-12 mb-3">
+                <div class="d-block bdr-btm-green pb-1 pr-3">
+                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Contractor</h2>
+                </div>
+                @*<span class="rate-diff float-right" data-bind="style: { color: $root.contractorRateDiff() < 0 ? 'red' : '' }"><span data-bind="text: $root.ContractorRateText()"></span> - <span data-bind="text : Math.abs($root.contractorRateDiff())"></span> %</span>*@
+            </div>
+            <div id="contractorDetails" class="col-12 p-0">
+                <div class="row m-0 ">
+                    <div class="col-4">
+                        <label class="required"><strong>Contractor</strong></label>
+                        <div class="k-content">
+                            <label type="hidden" class="validate[required]  full-width" data-bind="value: $root.pro_Tran_Project().TranPro_con_ContractorId" />
+                            <input id="chooseContractor" class="form-control full-width rounded-0" data-bind="kendoComboBox: { data: $root.ContractorList, dataTextField: 'PartyNameWithCode', dataValueField: 'PartyId', value: $root.pro_Tran_Project().TranPro_con_ContractorId, optionLabel : 'Choose Contractor'}" />
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-12">
+                    <hr />
+                </div>
+                <div class="row m-0">
+                    <div class="col-4">
+                        <label class="s-label d-block font-weight-bold">Contractor Type</label>
+                        <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:$root.contractorDetails().TypeName, style: { paddingTop: $root.contractorDetails().TypeName() == null ? '20px' : '' }" />
+                    </div>
+                    <div class="col-4">
+                        <label class="s-label d-block font-weight-bold">Address</label>
+                        <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:$root.contractorDetails().PartyAddress, style: { paddingTop: $root.contractorDetails().PartyAddress() == null ? '20px' : '' }" />
+                    </div>
+                    <div class="col-4">
+                        <label class="s-label d-block font-weight-bold">Bank Name</label>
+                        <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:$root.contractorDetails().BankName, style: { paddingTop: $root.contractorDetails().BankName() == null ? '20px' : '' }" />
+                    </div>
+                    <div class="col-4">
+                        <label class="s-label d-block font-weight-bold">Bank Branch</label>
+                        <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:$root.contractorDetails().BranchName, style: { paddingTop: $root.contractorDetails().BranchName() == null ? '20px' : '' }" />
+                    </div>
+                    <div class="col-4">
+                        <label class="s-label d-block font-weight-bold">A/c No.</label>
+                        <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:$root.contractorDetails().PartyAcno, style: { paddingTop: $root.contractorDetails().PartyAcno() == null ? '20px' : '' }" />
+                    </div>
+                    <div class="col-4">
+                        <label class="s-label d-block font-weight-bold">IFSC Code</label>
+                        <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:$root.contractorDetails().IFSCode, style: { paddingTop: $root.contractorDetails().IFSCode() == null ? '20px' : '' }" />
+                    </div>
+
+                    <div class="col-4">
+                        <label class="s-label d-block font-weight-bold">GST No.</label>
+                        <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:$root.contractorDetails().GSTNo, style: { paddingTop: $root.contractorDetails().GSTNo() == null ? '20px' : '' }" />
+                    </div>
+                    <div class="col-4">
+                        <label class="s-label d-block font-weight-bold">Mobile No.</label>
+                        <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:$root.contractorDetails().MobileNo(), style: { paddingTop: $root.contractorDetails().MobileNo() == null ? '20px' : '' }" />
+                    </div>
+                    <div class="col-4">
+                        <label class="s-label d-block font-weight-bold">Email ID</label>
+                        <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:$root.contractorDetails().EmailId, style: { paddingTop: $root.contractorDetails().EmailId() == null ? '20px' : '' }" />
+                    </div>
+                    <div class="col-4" data-bind="css: contractorDetailsKOVM.contractorDetails().PartyTypeId() != nCompany ? '' : 'di-none'">
+                        @* data-bind="style: { display: $root.contractorDetails().con_Type() == nCompany ? 'none' : 'block' }" *@
+                        <label class="s-label d-block font-weight-bold">PAN No.</label>
+                        <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:$root.contractorDetails().PanNo, style: { paddingTop: $root.contractorDetails().PanNo() == null ? '20px' : '' }" />
+                    </div>
+                    <div class="col-4">
+                        <label class="s-label d-block font-weight-bold">TIN/TAN No.</label>
+                        <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:$root.contractorDetails().TinTanNo, style: { paddingTop: $root.contractorDetails().TinTanNo() == null ? '20px' : '' }" />
+                    </div>
+                    <div class="col-4" data-bind="style: { display: $root.contractorDetails().PartyTypeId() == 'Company' ? 'block' : 'none' }">
+                        <label class="s-label d-block font-weight-bold">Signing Authority</label>
+                        <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:$root.contractorDetails().AuthorizedSignatory, style: { paddingTop: $root.contractorDetails().AuthorizedSignatory() == null ? '20px' : '' }" />
+                    </div>
+                </div>
+                <div class="row m-0">
+                    <div class="col-4">
+                        <label class="required">EMD</label>
+                        <input maxlength="15" type="text" class="form-control rounded-0 mb-1 validate[required,custom[price], min[1],maxSize[50]]" data-bind="value:$root.pro_Tran_Project().TranPro_EMD" />
+                    </div>
+                    <div class="col-4 emd-amount">
+                        <label class="required">Transaction/UTR No.</label>
+                        <input maxlength="50" type="text" class="form-control rounded-0 mb-1 validate[required,custom[onlyLetterWithSpChar],maxSize[50]]" data-bind="value:$root.pro_Tran_Project().TranPro_TransactionNumber" />
+                    </div>
+                    <div class="col-4 emd-amount">
+                        <label class="required">Deposit Date</label>
+                        <div type="hidden" class="validate[required, custom[date]]" data-bind="value:$root.pro_Tran_Project().TranPro_DepositDate()!=null? moment($root.pro_Tran_Project().TranPro_DepositDate()).format('DD-MM-YYYY'):$root.pro_Tran_Project().TranPro_DepositDate()">
+                            <div class="k-content" data-provide="datepicker">
+                                <input class="full-width dateFocus" onchange="checkDateValue(event)" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: $root.pro_Tran_Project().TranPro_DepositDate, format: 'dd-MMM-yyyy' }" /> @*events: { change: onChange },visible: isVisible, enabled: isEnabled" />*@
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4 bank-name-security di-none">
+                        <label>Bank Name as a Guarantor</label>
+                        <input type="text" class="form-control rounded-0 mb-1" value="" />
+                    </div>
+                    <div class="col-4">
+                        <label>Accounts Party Unique ID</label>
+                        <input maxlength="10" class="form-control rounded-0 mb-1 validate[custom[onlyLetterNumber],maxsize[10]]" type="text" data-bind="value:$root.pro_Tran_Project().TranPro_AccountsPartyUniqueID" />
+                    </div>
+                    <div class="col-4 d-none">
+                        <label>Signing Authority</label>
+                        <input class="form-control rounded-0 mb-1 validate[maxsize[50]]" type="text" value="" />
+                    </div>
+                    <div class="col-4">
+                        <label class="required" id="lbl_bond_number">Contractor Bond Number</label>
+                        <input id="txtCBNumber" maxlength="50" type="text" class="form-control rounded-0 mb-1 validate[required, custom[onlyLetterWithSpChar], maxSize[50]]" data-bind="value:$root.pro_Tran_Project().TranPro_CBNumber" />
+                    </div>
+                    <div class="col-4">
+                        <label class="required" id="lbl_bond_amount">Contractor Bond Amount</label>
+                        <input maxlength="15" type="text" class="form-control rounded-0 mb-1 validate[required,custom[price], min[1],maxSize[15]]" data-bind="value:$root.pro_Tran_Project().TranPro_ContractorBondAmount" />
+                    </div>
+                    <div class="col-4">
+                        <label class="large-text" id="lbl_bond_document">Upload Contractor Bond Document <small class="note">(Only PDF)</small></label>
+                        <div class="row">
+                            <div class="" data-bind="css:$root.contractorImageGet().length>0?'col-md-10':'col-md-12'">
+                                @*<div class="k-content upload-cntrl">
+                                    @Html.Partial("~/Areas/General/Views/Shared/_PartialUploadFile.cshtml", new NST.Noida.ERP.PMS.Models.Common.UploadedFile() { ParentID = "", FolderName = "Contractor" })
+                                    </div>*@
+                                <div class="k-content upload-cntrl">
+                                    <input type="file" accept=".pdf" id="" name="" Class="upload" data-bind="event:{change: $root.fileSelectContractor }, attr: { id: 'UploadFileContractor', name: 'UploadFileContractor'}" />
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div data-bind="if: contractorDetailsKOVM.contractorImageGet().length>0">
+                                    <div data-bind="visible:contractorDetailsKOVM.contractorImageGet().length>0?true:false">
+                                        <div data-bind="">
+                                            <a class="pdf-icon" data-toggle="modal" data-target="#myModalContractor"> </a>
+                                            <div id="myModalContractor" class="modal fade" role="dialog">
+                                                <div class="modal-dialog">
+                                                    <!-- Modal content-->
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h4 class="modal-title" id="hd_bond_document">Uploaded Contractor Bond Document</h4>
+                                                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <div class="row m-0">
+                                                                <div class="col-2 col-md-2">
+                                                                    <div data-bind="foreach:contractorDetailsKOVM.contractorImageGet()">
+                                                                        <span id="removeC" data-bind="visible:proImage_Type()==contractorImage?true:false">
+                                                                            @*<button type="button" class="close" onclick="DeleteUploadContractor(this)" data-bind="attr: {id: proImage_Id()}">&times;</button>*@
+                                                                            <a data-icon="info" data-bind="text:proImage_Name(),attr: { href: '/UploadedFiles/Contractor/' + $root.projectID() + '/' + proImage_Name() } " target="_blank"></a>
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mx-0 mt-3">
+            <div class="col-12 text-center page-spacing">
+                <div class="btn-wrap pb-3">
+                    @*<input id="btn-prjct-bck" type="button" value="Back" class="btn btn-custom btn-bck di-none" />*@
+                    <input type="button" value="Cancel" data-bind="click:$root.btnCancel" class="btn btn-custom btn-cancel" />
+                    <input type="button" id="btnContractorSave" value="Save as Draft" class="btn btn-custom btn-submit" data-bind="click : $root.SaveAsDraft" />
+                    @*<input type="button" id="btnContractorSubmit" value="Submit" class="btn btn-custom btn-submit" data-bind="click : $root.Submit" />*@
+                    <input type="button" id="btnContractorSubmit" data-toggle="modal" data-target="#SelectContactorApproverPopUp" value="Submit" class="btn btn-custom btn-submit" />
+                    <input type="button" id="btnApprovedContractor" data-toggle="modal" data-target="#ApprovedPopUpContractor" value="Approve" class="btn btn-custom btn-submit" data-bind="click : $root.btnApproveContractor" />
+                    <input type="button" id="btnRejectContractor" data-toggle="modal" data-target="#ApprovedPopUpContractor" value="Reject" class="btn btn-custom btn-submit" data-bind="click : $root.btnRejectedContractor" />
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="row">
+        <div class="col-sm-8 col-sm-offset-4">
+            <div class="modal fade" id="SelectContactorApproverPopUp" role="dialog">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="modal-dialog modal-md">
+                            <form class="ApproverListApprove">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h4 class="modal-title">Select Approver</h4>
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    </div>
+                                    <div class="modal-body" style="overflow: auto;">
+                                        <div class="forms">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <label class="required">Approver List</label>
+                                                    <div class="full-width validate[required]" data-bind="value: $root.pimsUserId">
+                                                        <input class="form-control full-width rounded-0 mb-1" type="text" data-bind="kendoDropDownList: { data: $root.pimsUsers, dataTextField :'text', dataValueField  :'id', value: $root.pimsUserId, optionLabel : ' -- Select --'}" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row mx-0 mt-3">
+                                            <div class="col-12 text-center page-spacing">
+                                                <div class="btn-wrap pb-3">
+                                                    <input type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" />
+                                                    <input type="button" id="btnContractorPopUpSubmit" value="Save" class="btn btn-custom btn-submit" data-bind="click : $root.Submit" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ApprovedPopUpContractor" role="dialog">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <label>Remark</label>
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+                        <div class="modal-body" style="overflow: auto;">
+                            <div class="forms">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <textarea class="form-control closure-txtarea rounded-0 mb-2 validate[required,maxSize[500]" data-bind="value: contractorDetailsKOVM.pro_Tran_Project().Remark"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mx-0 mt-3">
+                                <div class="col-12 text-center page-spacing">
+                                    <div class="btn-wrap pb-3">
+                                        <input type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" />
+                                        <input type="button" value="Save" class="btn btn-custom btn-submit" data-bind="click:$root.saveContractorRemark" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mx-0 mt-3">
+                                <div class="col-12 text-center page-spacing">
+                                    <a href="" data-toggle="modal" data-target="#AllRemarksPopUpContractor">View Previous Remarks</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="AllRemarksPopUpContractor" role="dialog">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1>Previous Remark</h1>
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+                        <div class="modal-body" style="overflow: auto;">
+
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    @*@{ Html.RenderPartial("_AllProjectRemarks");}*@
+
+                                    <div class="col-md-12 my-3">
+                                        @(Html.Kendo().Grid<ApprovedRejectCommentVM>()
+                                                                                             .Name("gridRemarksDataContractor")
+                                                                                             .Columns(columns =>
+                                                                                             {
+                                                                                                 columns.Bound(c => c.Remark).Width(120).Title("Remark").Filterable(true);
+                                                                                                 columns.Bound(c => c.ApproveDate).Width(110).Title("Date").ClientTemplate("#= kendo.toString(ApproveDate==null?'':ApproveDate, \"dd-MMM-yyyy\") #");
+                                                                                             })
+                                                                                             .Pageable(pageable =>
+                                                                                             {
+                                                                                                 pageable.Refresh(true);
+                                                                                                 pageable.PageSizes(new[] { 10, 20, 50, 100 });
+                                                                                                 pageable.Messages(messages => messages.Empty("No data found"));
+                                                                                             })
+                                                                                             .Sortable()
+                                                                                             .Scrollable()
+                                                                                             .Filterable(f => f.Operators(o => o.ForString(fs =>
+                                                                                             {
+                                                                                                 fs.Clear().Contains("Contains");
+                                                                                                 fs.DoesNotContain("Does not contain");
+                                                                                                 fs.IsEqualTo("Is Equal to");
+                                                                                                 fs.IsNotEqualTo("Not equal to");
+                                                                                                 fs.StartsWith("Starts with");
+                                                                                                 fs.EndsWith("Ends with");
+                                                                                             })))
+                                                                                             .Resizable(resize => resize.Columns(true))
+                                                                                             .HtmlAttributes(new { style = "height:405px;" })
+                                                                                             .DataSource(dataSource => dataSource
+                                                                                             .WebApi()
+                                                                                             .ServerOperation(true)
+                                                                                             .PageSize(10)
+                                                                                             .ServerOperation(false)
+                                                                                             .Model(model =>
+                                                                                             {
+                                                                                                 model.Id(p => p.ApproveLog_Id);
+                                                                                             })
+                                                                                             .Read(read => read.Url(APIUrl + "/Project/ApproveRejectComments").Data("ProjectIdWiseRemark")
+
+                                                                //.Data("AdditionalValue")
+                                                                .Type(HttpVerbs.Get)
+                                                                ))
+                                        )
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var nCompany = '@MasterDataTypeID.Company';
+    var nIndividual = '@MasterDataTypeID.Individual';
+</script>
+
+<script>
+    var contractorDetailsKOVM = new ContractorDetailsKOVM();
+    ko.cleanNode(document.getElementById("divContractorDetails"));
+    ko.applyBindings(contractorDetailsKOVM, document.getElementById("divContractorDetails"));
+
+
+    $(document).ready(function () {
+        
+        ChangeLabel();
+        $("#gridRemarksDataContractor").data("kendoGrid").wrapper.find(".k-grid-header-wrap").off("scroll.kendoGrid");
+        $("#ParentIDContractor").val(contractorDetailsKOVM.projectID());
+        $("#ContractorDetailsForm").validationEngine({});
+
+        $(".ApproverListApprove").validationEngine({});
+
+        var projectid = $("#hdnProjectId").val();
+        contractorDetailsKOVM.projectID(projectid);
+        if (projectid != undefined && projectid != 0 && projectid != null && projectid != "") {
+            GetContractorpro_Tran_ProjectDataByProjectId(projectid);
+        }
+
+        // 22 jan 2019
+        var _UserID = LoggedIn_userId != null && LoggedIn_userId != '' ? parseInt(LoggedIn_userId) : 0;
+        if (_UserID > 0) {
+            contractorDetailsKOVM.getPimsUsersData(_UserID, _appid);
+        }// 22 jan 2019
+    });
+
+    function ChangeLabel() {
+        var orderType = $("#projectThrough").val();
+        var order = orderType == "2107" ? '@OrderType.Supply_Order' : (orderType == "2108" ? '@OrderType.Bond' : (orderType == "2109" ? '@OrderType.Work_Order' : (orderType == "2110" ? '@OrderType.EOI' : orderType == "2111" ? '@OrderType.MOU':"Bond")));
+        if (order !="") {
+            $("#lbl_bond_number").text("Contractor " + order +" Number");
+            $("#lbl_bond_amount").text("Contractor " + order +" Amount");
+            $("#lbl_bond_document").text("Upload Contractor " + order +" Document");
+            $("#hd_bond_document").text("Upload Contractor " + order +" Document");
+        }
+        else {
+            $("#lblName").text("Contractor Bond Number");
+            $("#lblName").text("Contractor Bond Amount");
+            $("#lblName").text("Upload Contractor Bond Document");
+            $("#hd_bond_document").text("Upload Contractor Bond Document");
+        }
+    }
+    $('#txtCBNumber').on('blur', function () {
+        var isExist = 0; var ProjectId = parseInt($("#hdnProjectId").val());
+        contractorDetailsKOVM.pro_Tran_Project().TranPro_pro_ProjectId(ProjectId);
+        $.ajax({
+            type: "post",
+            url: APIUrl + "project/ContractorBondAlreadyExist",
+            data: ko.toJSON(contractorDetailsKOVM),
+            contentType: "application/json",
+            success: function (response) {
+                if (response == 1) {
+                    isExist = 1;
+                    contractorDetailsKOVM.pro_Tran_Project().TranPro_CBNumber('');
+
+                    $('.nav-tabs a[href="#tab' + 5 + '"]').tab('show');
+                    alertify.error("The Entered Contractor Bond Number already Exist.").dismissOthers();
+
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+            }
+        });
+    });
+
+    $(function () {
+        $("#btnContractorSubmit").click(function () {
+            var mycodition = true; var roleType = '@RoleType';
+            var vglobalCreateBy = $("#hdnCreatedBy").val();
+            var vgloablLoginUserId = gloablLoginUserId;
+            if (roleType == 'A') {
+                if (vglobalCreateBy == vgloablLoginUserId) {
+                    $("#SelectContactorApproverPopUp").modal('hide');
+                    contractorDetailsKOVM.pro_Tran_Project().ApprovedBy(vgloablLoginUserId);
+                    contractorDetailsKOVM.SubmitByAdmin();
+                    return false;
+                }
+                else {
+                    $("#SelectContactorApproverPopUp").modal('show');
+                    return false;
+                }
+            }
+            else {
+                $("#SelectContactorApproverPopUp").modal('show');
+                return false;
+            }
+        });
+    });
+
+    function GetContractorpro_Tran_ProjectDataByProjectId(projectid) {
+        $.ajax({
+            type: "GET",
+            dataType: "Json",
+            url: APIUrl + 'project/GetContractorpro_Tran_ProjectDataByProjectId?projectId=' + projectid,
+            beforeSend: function () {
+                $("#loader").show();
+            },
+            complete: function () {
+                $("#loader").hide();
+            },
+            success: function (response) {
+                if (response != null) {
+                    ko.mapping.fromJS(response, {}, contractorDetailsKOVM.pro_Tran_Project());
+                }
+                else {
+                    contractorDetailsKOVM.AfterSaveFlag(false);
+
+                }
+                $("#loader").hide();
+            },
+            error: function (textStatus, errorThrown) {
+                alertify.error("Something went wrong. Please contact ADMIN.").dismissOthers();
+                $("#loader").hide();
+            }
+        });
+    }
+
+    //form Submit
+    $('#ContractorDetailsForm').on('submit', function (evt) {
+        evt.preventDefault();
+        var parentId = $("#ParentIDContractor").val();
+        var folderName = $("#FolderNameContractor").val();
+        var formData = new FormData(this);
+        formData.append("ParentId", parseInt(parentId));
+        formData.append("folderName", folderName.toString());
+        if (formData != null) {
+            $.ajax({
+                url: '@Url.Action("UploadDataFiles", "ManageGeneralData", new { Area = "General" })',
+                type: "POST",
+                data: formData,
+                contentType: false,
+                enctype: 'multipart/form-data',
+                processData: false,
+                success: function (response) {
+                    if (response != null && response != '') {
+                    }
+                    evt.preventDefault();
+                }
+            });
+        }
+    });
+
+
+    ko.computed(function () {
+        return ko.toJSON(projectVM.projectInfo);
+    }).subscribe(function () {});
+
+</script>

@@ -1,0 +1,1031 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+
+@{
+    ViewBag.Title = "Add Project";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var _ProjectId = ViewBag.ProjectId;
+    var _PageTitle = ViewBag.PageTitle;
+    bool _IsEditProject = ViewBag.IsEditProject;
+
+    var APIUrl = ViewBag.ApiUrl;
+    var menuID = MenuMaster.ProjectDetails;
+    var _IsAuthorizedEditor = false;
+    var _LoginUserIRefd = 0;
+    var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            _IsAuthorizedEditor = true;
+            _LoginUserIRefd = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+<link href="~/Areas/Authority/Content/Style/ProjectSidebarStyle.css" rel="stylesheet" />
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">'
+            + '<li class="breadcrumb-item"><a href="/">Home</a></li>'
+            + '<li class="breadcrumb-item active"><a href="/Authority/Project/ManageProject">Manage Project</a></li>'
+            + '<li class="breadcrumb-item active"><a href="/Authority/Project/Edit/@ViewBag.ProjectId" >Edit Project</a></li>'
+        + '</ol>'); 
+    var _IsEditProject = '@_IsEditProject';
+</script>
+
+<style>
+    body {
+        overflow-y: hidden;
+    }
+    li{
+        text-transform: uppercase !important;
+        font-weight:bold;
+    }
+    .k-datepicker, .k-picker-wrap, .k-dropdown, .k-dropdown-wrap, .k-multiselect,.k-multiselect-wrap {
+        border-radius: 0px !important;
+    }
+    .btn{
+        text-transform: uppercase !important;
+    }
+    #paymentKendoGrid .k-grid th a.k-link,td{
+        font-size: .75rem !important;
+    }
+    .k-widget.k-upload.k-header.k-upload-empty {
+        border-radius: 0;
+    }
+
+    
+</style>
+<div id="project-container" class="content-area page-spcaing" style="overflow-y:scroll; height:70vh;">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block pb-0">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2 pb-2">@_PageTitle</h1>
+            <div class="text-right d-inline-block float-right" style="min-width:25%;">
+                <div class="financial-year input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                    <div class="input-group-prepend rounded-0">
+                        <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                    </div>
+                    <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth"  data-bind="value: _pvvm.ProjectInfoVM().pro_FinancialYear"/>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="hidden">
+            <input type="hidden" id="hdn_ProjectId" value="@ViewBag.ProjectId" />
+            <input type="hidden" id="hdn_UserRefId" value="@_LoginUserIRefd" />
+            <input type="hidden" id="pro_ProjectId" data-bind="value: _pvvm.ProjectInfoVM().pro_ProjectId" />
+            <input type="hidden" id="TranPro_Id" data-bind="value: _pvvm.ContractBondVM().TranPro_Id" />
+            <input type="hidden" id="PartyId" data-bind="value: _pvvm.ContractBondVM().TranPro_con_ContractorId" />
+            <input type="hidden" id="pro_AddedBy" data-bind="" />
+            <input type="hidden" id="hdnNegotaionApprovedBy" />
+        </div>
+        <div class="row mx-0 mt-2">
+            <div class="col-sm-3 col-md-2 col-lg-2 p-0" style="background: #c6d9e8;">
+                <div class="sidebar" id="sampleTabs">
+                    <ul class="nav nav-tabs full-width tabs custom-tabs p-0 mb-3">
+                        <li>
+                            <a class="full-width float-left active show" id="lnkProjectDetails" data-toggle="tab" href="#tab1" role="tab" aria-controls="tab1">
+                                <span class="float-left">Information</span><span style="text-align:right" class="float-right addIcon fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="full-width float-left" id="lnkProjectTeam" data-toggle="tab" href="#tab2" role="tab" aria-controls="tab2">
+                                <span class="float-left">Contract Bond</span><span style="text-align:right" class="float-right addIcon fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="full-width float-left" id="lnkNITRates" data-toggle="tab" href="#tab3" role="tab" aria-controls="tab3">
+                                <span class="float-left">Documents</span><span style="text-align:right" class="float-right addIcon fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="full-width float-left" id="lnkNegotiationRate" data-toggle="tab" href="#tab4" role="tab" aria-controls="tab4">
+                                <span class="">Negotiation</span><span style="text-align:right" class="float-right addIcon6 fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="full-width float-left" id="lnkProjectMilestone" data-toggle="tab" href="#tab5" role="tab" aria-controls="tab5">
+                                <span class="">Milestone</span><span style="text-align:right" class="float-right addIcon9 fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="full-width float-left" id="lnkTentativeVariation" data-toggle="tab" href="#tab7" role="tab" aria-controls="tab7">
+                                <span class="">Variation</span><span style="text-align:right" class="float-right addIcon6 fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="full-width float-left" id="lnkProjectClosure" data-toggle="tab" href="#tab8" role="tab" aria-controls="tab8">
+                                <span class="">Closure</span><span style="text-align:right" class="float-right addIcon5 fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-sm-9 col-md-10 col-lg-10 pr-0 tab-content project-inner-tab">
+                <div class="tab-pane fade active show" id="tab1" role="tabpanel">
+                    <div id="project-info-container">
+                        <div class="row m-0">
+                            <div class="col-12 bdr-btm-green">
+                                <div class="d-block pb-1 pr-3">
+                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Project Details</h2>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row m-0">
+                            <div class="col-12">
+                                <label class="required" id="lblName">Name of Work</label>
+                                <input type="text" id="projectName" class="form-control rounded-0 mb-1 validate[required, maxSize[255]]" data-bind="value:_pvvm.ProjectInfoVM().pro_Name"  maxlength="255"/>
+                            </div>
+                        </div>
+                        <div class="row m-0">
+                            <div class="col-3">
+                                <label class="required">Division</label>
+                                <div class="k-content">
+                                    <label type="hidden" class="validate[required] full-width" data-bind="value: _pvvm.ProjectInfoVM().CircleCodeUID" />
+                                    <input id="CircleCodeUID" name="CircleCodeUID" class="form-control full-width rounded-0 mb-1 " data-bind="value: _pvvm.ProjectInfoVM().CircleCodeUID" />
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <label class="required">Work Code</label>
+                                <div class="k-content">
+                                    <label type="hidden" class="validate[required] full-width" data-bind="value: _pvvm.ProjectInfoVM().WorkCodeId" />
+                                    <input id="WorkCodeId" name="WorkCodeId" class="form-control full-width rounded-0 " data-bind="value: _pvvm.ProjectInfoVM().WorkCodeId" />
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <label>Workcode Description</label>
+                                <input readonly type="text" class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ProjectInfoVM().WorkcodeDescription" />
+                            </div>
+                        </div>
+
+                        <div class="row m-0">
+                            <div class="col-3">
+                                <label class="required">Project Type</label>
+                                <div class="k-content">
+                                    <label type="hidden" id="projectType" class="validate[required] full-width" data-bind="value: _pvvm.ProjectInfoVM().pro_Type" />
+                                    <input id="ProjectTypeDropDownList" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.ProjectInfoVM().pro_Type" />
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <label class="required">Is Special Project</label>
+                                <input id="IsSpecialproject" class="form-control full-width rounded-0 mb-1 "
+                                       data-bind="kendoDropDownList: { data: _pvvm.SpecialProjectDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _pvvm.ProjectInfoVM().pro_SpecialProject,  optionLabel : '--select--'}" />
+                            </div>
+                            <div class="col-6">
+                                <label>Project Location</label>
+                                <input type="text" maxlength="150" class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ProjectInfoVM().Address" />
+                            </div>
+                        </div>
+
+                        <div class="row m-0">
+                            <div class="col-3">
+                                <label class="required">Work Awarded Through</label>
+                                <div class="k-content">
+                                    <label type="hidden" class="validate[required] full-width" data-bind="value: _pvvm.ProjectInfoVM().pro_Work_Awarded_Through" />
+                                    <input id="AwardTypeDropDownList" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.ProjectInfoVM().pro_Work_Awarded_Through" />
+                                </div>
+                            </div>
+
+                            <div class="col-3" data-bind="">
+                                <label class="required" data-bind="">Sector</label>
+                                <div class="validate[required]" data-bind="value: _pvvm.ProjectInfoVM().pro_Village_Sector_Id">
+                                    <select id="villageId" class="form-control full-width rounded-0 " data-bind="kendoMultiSelect: { data: _pvvm.SectorDropDownList, dataTextField: 'Text', dataValueField: 'Value', value: _pvvm.ProjectInfoVM().pro_Village_Sector_Id, optionLabel : '--select--'}"></select>
+                                </div>
+                            </div>
+
+                            <div class="col-3">
+                                <label class="required" id="lblStartDate">Project Start Date</label>
+                                <div class="validate[required, custom[date]]" data-bind="value: moment(_pvvm.ProjectInfoVM().pro_StartDate()).format('DD-MM-YYYY'), attr: { id: 'StartDate_' + '1' }, css: { 'funcCall[checkDatesDetails[$this.id]]]': true }">
+                                    <div class="k-content" data-provide="datepicker">
+                                        <input onchange="this.focus()" id="projectStartDate"
+                                               class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.ProjectInfoVM().pro_StartDate, format: 'dd-MMM-yyyy'}" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <label class="required">Tentative Completion Date</label>
+                                <div type="hidden" class="validate[required, custom[date]]" data-bind="value: moment(_pvvm.ProjectInfoVM().pro_EndDate()).format('DD-MM-YYYY'), attr: { id: 'EndDate_' + '1'  }">
+                                    <div class="k-content" data-provide="datepicker">
+                                        <input onchange="this.focus()" id="projectEndDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.ProjectInfoVM().pro_EndDate, format: 'dd-MMM-yyyy' }" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row m-0">
+                            <div class="col-6">
+                                <label id="lblTendNo">Job/Tender Number</label>
+                                <input maxlength="50" id="jobNumber" type="text" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpChar], maxSize[50]]" data-bind="value:_pvvm.ProjectInfoVM().pro_Job" />
+                            </div>
+                            <div class="col-3">
+                                <label class="required" id="lblTendDate">Tender Date</label>
+                                <div type="hidden" class="validate[required, custom[date]]" data-bind="value: moment(_pvvm.ProjectInfoVM().pro_TenderDate()).format('DD-MM-YYYY'), attr: { id: 'TenderDate_' + '1' }, css: { 'funcCall[checkTenderDates[$this.id]]]': true }">
+                                    <div class="k-content" data-provide="datepicker">
+                                        <input onchange="this.focus()" id="projectTenderDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.ProjectInfoVM().pro_TenderDate, format: 'dd-MMM-yyyy' }" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <label class="required" id="lblTendAmount">Tender Amount(Rs.)</label>
+                                <input id="EstimateCost" type="number" max="9999999999999" class="form-control rounded-0 mb-1 text-right validate[required, custom[price],min[1],maxSize[15]]" data-bind="value:_pvvm.ProjectInfoVM().pro_EstimatedCost, event: {onchange: _pvvm.EvaluateContractorRate}" />
+                            </div>
+
+                            <div class="col-3">
+                                <label id="lblNegoTendAmount">Negotiated Tender Amount(Rs.)</label>
+                                <input id="NegoEstimateCost" type="number" max="999999999999" class="form-control rounded-0 mb-1 validate[custom[price],min[1],maxSize[15]]" data-bind="value:_pvvm.ProjectInfoVM().pro_EstimatedCostNegotiated" />
+                            </div>
+
+                            <div class="col-3">
+                                <label id="lblSanEstimDate">Sanction Estimation Date</label>
+                                <div type="hidden" class="validate[custom[date]]" data-bind="value: moment(_pvvm.ProjectInfoVM().pro_Sanction_Estimation_Date()).format('DD-MM-YYYY'), attr: { id: 'TenderDate_' + '1' }">
+                                    <div class="k-content" data-provide="datepicker">
+                                        <input onchange="this.focus()" id="pro_Sanction_Estimation_Date" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.ProjectInfoVM().pro_Sanction_Estimation_Date, format: 'dd-MMM-yyyy' }" />
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-3">
+                                <label>Revised Contract Bond Amount</label>
+                                <input type="number" max="9999999999999" class="form-control rounded-0 mb-1 validate[ custom[price], maxSize[15]]" data-bind="value:_pvvm.ProjectInfoVM().pro_Revised_Contractor_Bond_Amount" />
+                            </div>
+                        </div>
+
+                        <div class="row m-0">
+                            <div class="col-12 mt-2">
+                                <div class="d-block bdr-btm-green">
+                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-1 pl-0">Project Team</h2>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <label>Project Engineer</label>
+                                <div class="k-content">
+                                    <input type="text" maxlength="50" id="EngineerI" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:_pvvm.ProjectInfoVM().ProjectErName" />
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <label>Assistant Engineer</label>
+                                <div class="k-content">
+                                    <input type="text" maxlength="50" id="EngineerII" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:_pvvm.ProjectInfoVM().ProjectAsstErName" />
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <label>Junior Engineer</label>
+                                <div class="k-content">
+                                    <input type="text" maxlength="50" id="EngineerIII" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:_pvvm.ProjectInfoVM().ProjectJuniorErName" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row m-0">
+                            <div class="col-12">
+                                <label>Description</label>
+                                <input type="text" maxlength="500" class="form-control rounded-0  mb-1 validate[maxSize[500]]" data-bind="value:_pvvm.ProjectInfoVM().pro_Desc" />
+                            </div>
+                        </div>
+
+                        <div class="row mx-0 mt-3 mb-3">
+                            <div class="col-12 text-center">
+                                <div class="btn-wrap pb-3">
+                                    <input type="button" id="btn-projectinfo-cancel" class="btn btn-custom btn-cancel btn-success" value="Cancel" data-bind="click: _pvvm.ProjectInfoCancelAction" />
+                                    <input type="button" id="btn-projectinfo-savedraft" class="btn btn-custom btn-submit btn-success" value="Save Info" data-bind="click : _pvvm.SaveProjectInfoDetail" />
+                                    <input type="button" id="btn-projectinfo-submit" class="btn btn-custom btn-submit btn-success" value="Submit" data-toggle="modal" data-target="#projectinfo-submit-popup-window"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row popup-action-model">
+                            <div class="modal fade" id="projectinfo-submit-popup-window" role="dialog">
+                                <div class="modal-dialog modal-md">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title text-uppercase">Project Approver</h5>
+                                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        </div>
+                                        <div class="modal-body" style="overflow: auto;">
+                                            <div class="forms">
+                                                <div class="row">
+                                                    <div class="col-md-3"> <label class="required text-uppercase"><b>Approver</b></label></div>
+                                                    <div class="col-9">
+                                                        <div class="full-width validate[required]" data-bind="value: _pvvm.UserRefId">
+                                                            <input id="ProjectApproverDropDownList" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.UserRefId" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-3"> </div>
+                                                    <div class="col-md-9 mt-3 text-center">
+                                                        <div class="btn-wrap pb-3 pt-3">
+                                                            <input type="button" id="btn-projectinfo-cancel" value="Cancel" class="btn btn-custom btn-cancel btn-sm" data-dismiss="modal" />
+                                                            <input type="button" id="btn-projectinfo-save" value="Save" class="btn btn-custom btn-submit btn-sm" data-bind="click : _pvvm.SubmitProjectInfo" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div id="tab2" class="tab-pane" role="tabpanel">
+                    <div id="contract-bond-container">
+                        <div class="row m-0">
+                            <div class="col-12 mb-3 ">
+                                <div class="d-block bdr-btm-green pb-1 pr-3">
+                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">NIT Amount</h2>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label>Tender Amount (in Rs.)</label>
+                                <input id="tenderAmount" type="number" max="999999999999999" class="form-control rounded-0 mb-1 validate[custom[price], maxSize[15]]" data-bind="value:_pvvm.ContractBondVM().TenderAmount" />
+                            </div>
+                            <div class="col-md-3">
+                                <label>Bill Of Quantity (BOQ)</label>
+                                <input type="number" max="999999999999999" class="form-control rounded-0 mb-1 validate[custom[price], maxSize[15]]" data-bind="value:isNaN(_pvvm.ContractBondVM().BOQAmount()) == true ? 0 : _pvvm.ContractBondVM().BOQAmount" />
+                            </div>
+                            <div class="col-md-3">
+                                <label>Cess Rate(in Rs.)</label>
+                                <input type="number" max="9999999999999" class="form-control rounded-0 mb-1 validate[custom[price], maxSize[15]]" data-bind="value:_pvvm.ContractBondVM().CessRate" />
+                            </div>
+                            <div class="col-md-3">
+                                <label>NIT Amount (in Rs.)</label>
+                                <input type="number" max="9999999999999" class="form-control rounded-0 mb-1 validate[custom[price], maxSize[15]]" data-bind="value:_pvvm.ContractBondVM().pro_Nit_Amount" />
+                            </div>
+                            <div class="col-md-3">
+                                <label data-bind="if : parseFloat(_pvvm.ContractBondVM().pro_Nit_BelowAbove()) >= 0">Percentage Above NIT</label>
+                                <label data-bind="if : parseFloat(_pvvm.ContractBondVM().pro_Nit_BelowAbove()) < 0">Percentage Below NIT</label>
+                                <input type="number" max="999999999999" readonly class="form-control rounded-0 mb-1 validate[custom[price]]" data-bind="value:Math.abs(_pvvm.ContractBondVM().pro_Nit_BelowAbove())" />
+                            </div>
+                            <div class="col-md-3">
+                                <label>NIT Approval  Date</label>
+                                <div type="hidden" class="validate[custom[date]]" data-bind="value: moment($root.ContractBondVM().pro_Nit_Approval_Date).format('DD-MM-YYYY'), attr: { id: 'TenderDate_' + '1' }">
+                                    <div class="k-content" data-provide="datepicker">
+                                        <input onchange="this.focus()" id="pro_Nit_Approval_Date" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: $root.ContractBondVM().pro_Nit_Approval_Date, format: 'dd-MMM-yyyy' }" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row m-0">
+                            <div class="col-12 mb-3 ">
+                                <div class="d-block bdr-btm-green pb-1 pr-3">
+                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Contractor Details</h2>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="required s-label d-block font-weight-bold"><strong>Contractor</strong></label>
+                                <input id="TranPro_con_ContractorId" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.ContractBondVM().TranPro_con_ContractorId" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="s-label d-block font-weight-bold">Contractor/Party Name</label>
+                                <input type="text" readonly class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ContractorVM().PartyName" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="s-label d-block font-weight-bold">Contractor/Party Code</label>
+                                <input type="text" readonly class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ContractorVM().PartyCode" />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="s-label d-block font-weight-bold">Contractor Address</label>
+                                <input type="text" readonly class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ContractorVM().PartyAddress" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="s-label d-block font-weight-bold">Signing Authority</label>
+                                <input type="text" readonly class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ContractorVM().AuthorizedSignatory" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="s-label d-block font-weight-bold">Bank Name</label>
+                                <input type="text" readonly class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ContractorVM().BankName" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="s-label d-block font-weight-bold">Branch Address</label>
+                                <input type="text" readonly class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ContractorVM().BranchName" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="s-label d-block font-weight-bold">A/c No.</label>
+                                <input type="text" readonly class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ContractorVM().PartyAcno" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="s-label d-block font-weight-bold">IFSC Code</label>
+                                <input type="text" readonly class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ContractorVM().IFSCode" />
+                            </div>
+
+
+                            <div class="col-md-3">
+                                <label class="s-label d-block font-weight-bold">Mobile No.</label>
+                                <input type="text" readonly class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ContractorVM().MobileNo" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="s-label d-block font-weight-bold">Email ID</label>
+                                <input type="text" readonly class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ContractorVM().EmailId" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="s-label d-block font-weight-bold">PAN No.</label>
+                                <input type="text" readonly class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ContractorVM().PanNo" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="s-label d-block font-weight-bold">GST No.</label>
+                                <input type="text" readonly class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ContractorVM().GSTNo" />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="required">EMD</label>
+                                <input type="number" max="99999999999999" class="form-control rounded-0 mb-1 validate[required,custom[price], min[1],maxSize[50]]" data-bind="value:_pvvm.ContractBondVM().TranPro_EMD" />
+                            </div>
+                            <div class="col-md-3 emd-amount">
+                                <label class="required">Transaction/UTR No.</label>
+                                <input maxlength="50" type="text" class="form-control rounded-0 mb-1 validate[required,custom[onlyLetterWithSpChar],maxSize[50]]" data-bind="value:_pvvm.ContractBondVM().TranPro_TransactionNumber" />
+                            </div>
+                            <div class="col-md-3 emd-amount">
+                                <label class="required">Deposit Date</label>
+                                <div type="hidden" class="validate[required, custom[date]]" data-bind="value:_pvvm.ContractBondVM().TranPro_DepositDate()!=null? moment(_pvvm.ContractBondVM().TranPro_DepositDate()).format('DD-MM-YYYY'):_pvvm.ContractBondVM().TranPro_DepositDate()">
+                                    <div class="k-content" data-provide="datepicker">
+                                        <input class="full-width dateFocus" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.ContractBondVM().TranPro_DepositDate, format: 'dd-MMM-yyyy' }" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="required" id="lbl_bond_number">Contract Bond No</label>
+                                <input id="txtCBNumber" maxlength="50" type="text" class="form-control rounded-0 mb-1 validate[required, custom[onlyLetterWithSpChar], maxSize[50]]" data-bind="value:_pvvm.ContractBondVM().TranPro_CBNumber" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="required" id="lbl_bond_amount">Contract Bond Amount</label>
+                                <input type="number" max="99999999999999" class="form-control rounded-0 mb-1 validate[required,custom[price], min[1],maxSize[15]]" data-bind="value:_pvvm.ContractBondVM().TranPro_ContractorBondAmount" />
+                            </div>
+                        </div>
+
+                        <div class="row m-0">
+                            <div class="col-12 mb-3">
+                                <div class="d-block bdr-btm-green pb-1 pr-3">
+                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Tender Approver Committee Team</h2>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <label>First Member</label>
+                                <div class="k-content">
+                                    <input type="text" maxlength="100" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:_pvvm.ContractBondVM().NITApproveCommitteeFirstMember" />
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <label>Second Member</label>
+                                <div class="k-content">
+                                    <input type="text" maxlength="100" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:_pvvm.ContractBondVM().NITApproveCommitteeSecondMember" />
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <label>Third Member</label>
+                                <div class="k-content">
+                                    <input type="text" maxlength="100" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:_pvvm.ContractBondVM().NITApproveCommitteeThirdMember" />
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <label>Fourth Member</label>
+                                <div class="k-content">
+                                    <input type="text" maxlength="100" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:_pvvm.ContractBondVM().NITApproveCommitteeFourthMember" />
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <label>Fifth Member</label>
+                                <div class="k-content">
+                                    <input type="text" maxlength="100" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:_pvvm.ContractBondVM().NITApproveCommitteeFifthMember" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mx-0 mt-3">
+                            <div class="col-12 text-center">
+                                <div class="btn-wrap pb-3">
+                                    @*<input type="button" id="btn-cb-cancel" class="btn btn-custom btn-cancel" value="Cancel" data-bind="click: _pvvm.CancelSaveCBAction" />*@
+                                    <input type="button" id="btn-cb-save" class="btn btn-custom btn-submit" value="Save Contract Bond" data-bind="click : _pvvm.SaveContractBond" />
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+               
+                <div class="tab-pane" id="tab3" role="tabpanel">
+                    <form id="project-document-container">
+                        <div class="row m-0">
+                            <div class="col-12 mb-3 bdr-btm-green">
+                                <div class="d-block pb-1 pr-3">
+                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Documents</h2>
+                                </div>
+                                <input type="hidden" id="ProjectId" name="ProjectId" />
+                            </div>
+                        </div>
+                        <div class="row m-0 pb-2">
+                            <div class="col-md-3">
+                                <label class=" font-weight-bold">Project Detail Report <small class="note">(Only PDF)</small></label>
+                            </div>
+                            <div class="col-md-5">
+                                <input type="file" id="ProjectDocument" name="ProjectDocument" class="project-file" accept=".pdf" />
+                            </div>
+                            <div class="col-md-2">
+                                
+                            </div>
+                            <div class="col-md-2" data-bind="css: (_pvvm.DocumentVM().ProjectDocumentPath() == undefined || _pvvm.DocumentVM().ProjectDocumentPath() == '') ? 'di-none' : '' ">
+                                <a target='_blank' class="pdf-icon" data-bind="attr: { href: '/UploadedFiles/'+ _pvvm.DocumentVM().ProjectDocumentPath() }"></a>
+                            </div>
+                        </div>
+                        <div class="row m-0 pb-2">
+                            <div class="col-md-3">
+                                <label class=" font-weight-bold">BOQ Document <small class="note">(Only EXCEL)</small></label>
+                            </div>
+                            <div class="col-md-5">
+                                <input class="project-file" name="BOQDocument" id="BOQDocument" type="file" aria-label="files" accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" />
+                            </div>
+                            <div class="col-md-2">
+                                
+                            </div>
+                            <div class="col-md-2" data-bind="css: (_pvvm.DocumentVM().BOQDocumentPath() == undefined || _pvvm.DocumentVM().BOQDocumentPath() == '') ? 'di-none' : '' ">
+                                <a target='_blank' class="excel-icon" data-bind="attr: { href: '/UploadedFiles/'+ _pvvm.DocumentVM().BOQDocumentPath() }"></a>
+                            </div>
+                        </div>
+                        <div class="row m-0 pb-2">
+                            <div class="col-md-3">
+                                <label class=" font-weight-bold">Tender Document <small class="note">(Only PDF)</small></label>
+                            </div>
+                            <div class="col-md-5">
+                                <input class="project-file" name="TenderDocument" id="TenderDocument" type="file" aria-label="files" />
+                            </div>
+                            <div class="col-md-2">
+                                
+                            </div>
+                            <div class="col-md-2" data-bind="css: (_pvvm.DocumentVM().TenderDocumentPath() == undefined || _pvvm.DocumentVM().TenderDocumentPath() == '') ? 'di-none' : '' ">
+                                <a target='_blank' class="pdf-icon" data-bind="attr: { href: '/UploadedFiles/'+ _pvvm.DocumentVM().TenderDocumentPath() }"></a>
+                            </div>
+                        </div>
+                        <div class="row m-0 pb-2">
+                            <div class="col-md-3">
+                                <label class=" font-weight-bold">Extension Approved Doc <small class="note">(Only PDF)</small></label>
+                            </div>
+                            <div class="col-md-5">
+                                <input class="project-file" name="ExtensionDocument" id="ExtensionDocument" type="file" aria-label="files" />
+                            </div>
+                            <div class="col-md-2">
+                                
+                            </div>
+                            <div class="col-md-2" data-bind="css: (_pvvm.DocumentVM().ExtensionDocumentPath() == undefined || _pvvm.DocumentVM().ExtensionDocumentPath() == '') ? 'di-none' : '' ">
+                                <a target='_blank' class="pdf-icon" data-bind="attr: { href: '/UploadedFiles/'+ _pvvm.DocumentVM().ExtensionDocumentPath() }"></a>
+                            </div>
+                        </div>
+                        <div class="row m-0 pb-2">
+                            <div class="col-md-3">
+                                <label class=" font-weight-bold" id="lbl_bond_document">Contract Bond Document <small class="note">(Only PDF)</small></label>
+                            </div>
+                            <div class="col-md-5">
+                                <input class="project-file" name="BondDocument" id="BondDocument" type="file" aria-label="files" />
+                            </div>
+                            <div class="col-md-2">
+                                
+                            </div>
+                            <div class="col-md-2" data-bind="css: (_pvvm.DocumentVM().BondDocumentPath() == undefined || _pvvm.DocumentVM().BondDocumentPath() == '') ? 'di-none' : '' ">
+                                <a target='_blank' class="pdf-icon" data-bind="attr: { href: '/UploadedFiles/'+ _pvvm.DocumentVM().BondDocumentPath() }"></a>
+                            </div>
+                        </div>
+                        <div class="row m-0 pb-2">
+                            <div class="col-md-3">
+                                <label class=" font-weight-bold" id="lbl_bond_document">NIT Document <small class="note">(Only EXCEL)</small></label>
+                            </div>
+                            <div class="col-md-5">
+                                <input class="project-file" id="NITDocument" name="NITDocument" type="file" aria-label="files" accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" />
+                            </div>
+                            <div class="col-md-2">
+                                
+                            </div>
+                            <div class="col-md-2" data-bind="css: (_pvvm.DocumentVM().NITDocumentPath() == undefined || _pvvm.DocumentVM().NITDocumentPath() == '') ? 'di-none' : '' ">
+                                <a target='_blank' class="excel-icon" data-bind="attr: { href: '/UploadedFiles/'+ _pvvm.DocumentVM().NITDocumentPath() }"></a>
+                            </div>
+                        </div>
+                        <div class="row m-0 mt-3 mb-5">
+                            <div class="col-12 text-center">
+                                <div class="btn-wrap pb-3">
+                                    <input type="button" id="btn-upload-document" class="btn btn-custom btn-submit" value="Upload Document" data-bind="" />
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tab-pane" id="tab4" role="tabpanel">
+                    <div id="negotiation-container">
+                        <div class="row m-0">
+                            <div class="col-12 p-0 mb-2 bdr-btm-green">
+                                <div class="d-block pb-1">
+                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 pl-0">Negotiation Rate</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mx-0 mt-2 mb-3">
+                            <div class="col-3">
+                                <label class="full-width" style="visibility:hidden;">Negociation Status</label>
+                                <label class="rdio-inr-cont">
+                                    No
+                                    <input type="radio" name="rbtn-negotiation" value="FALSE" data-bind="checked: _pvvm.NegotiationVM().TranPro_Negotiation" />
+                                    <span class="circmark"></span>
+                                </label>
+                                <label class="rdio-inr-cont">
+                                    YES
+                                    <input type="radio" name="rbtn-negotiation" value="TRUE" checked="checked" data-bind="checked: _pvvm.NegotiationVM().TranPro_Negotiation" />
+                                    <span class="circmark"></span>
+                                </label>
+                            </div>
+                            <div class="col-3" data-bind="css: _pvvm.NegotiationVM().TranPro_Negotiation()=='TRUE' ? '' : 'di-none'">
+                                <label id="lblNegotiationRate">Negotiation Rate (%)</label>
+                                <input type="number" id="NegotiationRateId" max="999999" class="form-control rounded-0 mb-1]" data-bind="value:_pvvm.NegotiationVM().TranPro_NegotiationRate" />
+                            </div>
+                            <div class="col-3" data-bind="css: _pvvm.NegotiationVM().TranPro_Negotiation()=='TRUE' ? '' : 'di-none'">
+                                <label id="lblDateOfInitiation">Date of Initiation</label>
+                                <div id="divDateOfInitiation" type="hidden" data-bind="value: _pvvm.NegotiationVM().TranPro_NegotiationInitiatedDate()!=null? moment(_pvvm.NegotiationVM().TranPro_NegotiationInitiatedDate()).format('DD-MM-YYYY'):_pvvm.NegotiationVM().TranPro_NegotiationInitiatedDate(), attr: { id: 'Negotiation_Date_' + '1' }">
+                                    <div class="k-content" data-provide="datepicker">
+                                        <input id="NegotiationInitiationDate" class="full-width form-control" onchange="this.focus()" onkeydown="event.preventDefault()"
+                                               data-bind="kendoDatePicker:{ value: _pvvm.NegotiationVM().TranPro_NegotiationInitiatedDate, format: 'dd-MMM-yyyy' }" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12" data-bind="">
+                                <label class="required">Remarks</label>
+                                <input type="text" maxlength="150" class="form-control rounded-0 mb-1" data-bind="value:_pvvm.NegotiationVM().Remark" />
+                            </div>
+                        </div>
+                       
+                        <div class="row mx-0 mt-3">
+                            <div class="col-12 text-center">
+                                <div class="btn-wrap pb-3">
+                                    <input type="button" id="btn-negociation-cancel" class="btn btn-custom btn-cancel text-uppercase" value="Cancel" data-bind="click: _pvvm.CancelSaveNegotiationAction" />
+                                    <input type="button" id="btn-negotiation-submit" class="btn btn-custom btn-submit text-uppercase" value="Save" data-bind="click: _pvvm.SaveProjectBondNegotiation" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 p-0">
+
+
+                        </div>
+
+                        
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="tab5" role="tabpanel">
+                    <div id="milestone-container" class="content-area">
+                        <div class="col-12 p-0 bdr-btm-green pb-1 pt-2">
+                            <div class="d-block">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pb-2 pl-0">MANAGE MILESTONE</h2>
+                            </div>
+                        </div>
+                        <div class="col-12 p-0">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label>Milestone</label>
+                                    <input type="text" maxlength="50" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.MilestoneVM().mil_Name, css: _pvvm.MilestoneActionType()=='ADD'? '' : 'di-none'" />
+                                    <div class="k-content" data-bind="css: _pvvm.MilestoneActionType()=='ADD'? 'di-none' : ''">
+                                        <label type="hidden" class="full-width validate[required]" data-bind="value: _pvvm.MilestoneVM().mil_Name" />
+                                        <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: {  data: _pvvm.MilestoneDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _pvvm.MilestoneVM().mil_Name }" />
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Start Date</label>
+                                    <div class="k-content" data-provide="datepicker">
+                                        <input onchange="this.focus()" id="MilestoneStartDate" class="form-control full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.MilestoneVM().mil_StartDate, format: 'dd-MMM-yyyy' }" />
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>End Date</label>
+                                    <div class="k-content" data-provide="datepicker">
+                                        <input onchange="this.focus()" id="MilestoneEndDate" class="form-control full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.MilestoneVM().mil_EndDate, format: 'dd-MMM-yyyy' }" />
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Inspection Date</label>
+                                    <div class="k-content" data-provide="datepicker">
+                                        <input onchange="this.focus()" id="MilestoneCompletionDate" class="form-control full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.MilestoneVM().mil_InspectedDate, format: 'dd-MMM-yyyy' }" />
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Inspected By</label>
+                                    <input id="MilestoneInspectorDropDownList" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.MilestoneVM().mil_InspectedBy" />
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Approved By</label>
+                                    <div class="k-content">
+                                        <label type="hidden" class="full-width" data-bind="value: _pvvm.MilestoneVM().ApprovedBy" />
+                                        <input id="MilestoneApproverDropDownList" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.MilestoneVM().ApprovedBy" />
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Work Completion(%)</label>
+                                    <input type="number" max="100" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.MilestoneVM().mil_TotalWorkPercentage" />
+                                </div>
+                                <div class="col-md-12">
+                                    <label>Remarks</label>
+                                    <input type="text" maxlength="50" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.MilestoneVM().mil_Remarks" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 text-center btn-wrap pb-3 pt-3">
+                                    <input type="button" id="btn-milestone-cancel" class="btn btn-custom btn-cancel" value="Cancel" data-bind="click: _pvvm.CancelMilestoneAction" />
+                                    <input type="button" id="btn-milestone-save" class="btn btn-custom btn-submit" value="Save" data-bind="click : _pvvm.SaveProjectMilestone" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 p-0 mb-5">
+                            <div id="Milestone-K-Grid" class="custom-grid" data-bind="kendoGrid: {
+                                    data : _pvvm.ProjectMilestonesKendoGridData,
+                                    columns :[
+                                        { field: 'mil_Id', title: 'Id', width: '5%'},
+                                        { field: 'mil_Name', title: 'Milestone', width: '30%'},
+                                        { field: 'mil_StartDate', title: 'Start Date', width: '15%'},
+                                        { field: 'mil_EndDate', title: 'End Date', width: '15%'},
+                                        { field: 'mil_InspectedDate', title: 'Inspection', width: '15%'},
+                                        { field :'mil_TotalWorkPercentage',title: 'Completion(%)', width: '15%'},
+                                        { title: 'Action', width: '5%'}
+                                    ],
+                                    noRecords: {template: 'No Records Found.'},
+                                    rowTemplate: 'rowMilestoneTemplate',
+                                    useKOTemplates: true }">
+                            </div>
+                            <script id="rowMilestoneTemplate" type="text/html">
+                                <tr>
+                                    <td>
+                                        <span data-bind="text:mil_Id"></span>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text:mil_Name"></span>
+                                    </td>
+                                    <td>
+                                        <label data-bind="text:moment(mil_StartDate()).format('DD-MMM-YYYY')"></label>
+                                    </td>
+                                    <td>
+                                        <label data-bind="text:moment(mil_EndDate()).format('DD-MMM-YYYY')"></label>
+                                    </td>
+                                    <td>
+                                        <label data-bind="text:moment(mil_InspectedDate()).format('DD-MMM-YYYY')"></label>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text: mil_TotalWorkPercentage"></span>
+                                    </td>
+                                    <td class="action">
+                                        <span data-icon="edit" class="edit handCursor" data-bind="click: _pvvm.EditMilestone"></span>
+                                    </td>
+                                </tr>
+
+                            </script>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="tab7" role="tabpanel">
+                    <div id="variation-content-area" class="content-area">
+                        <div class="col-12 p-0 bdr-btm-green">
+                            <div class="d-block pb-1">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0">Tentative Variation</h2>
+                            </div>
+                        </div>
+                        <div class="col-12 pl-3 pr-0">
+                            <div class="row">
+                                <div class="col-3">
+                                    <label>Variation Amount</label>
+                                    <input type="number" max="99999999999999" class="form-control rounded-0 mb-1 validate[custom[price], min[1], maxSize[15]]" data-bind="value:_pvvm.VariationVM().pro_VariationAmount" />
+                                </div>
+                                <div id="ApprovedBy" class="col-3">
+                                    <label class="required">To be Approved By</label>
+                                    <div class="k-content">
+                                        <label type="hidden" class="full-width" data-bind="value: _pvvm.VariationVM().pro_Variation_Approved_By" />
+                                        <input id="pro_Variation_Approved_By" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.VariationVM().pro_Variation_Approved_By" />
+                                    </div>
+                                </div>
+
+                                <div class="col-3">
+                                    <label>Extended Completion Date</label>
+                                    <div type="hidden" class="validate[custom[date],funcCall[checkUpdateExtendeddDate[$this.id]]]" data-bind="value: _pvvm.VariationVM().pro_Extended_Date_Completion()!=null? moment(_pvvm.VariationVM().pro_Extended_Date_Completion()).format('DD-MM-YYYY'):_pvvm.VariationVM().pro_Extended_Date_Completion(), attr: { id: 'Extended_Date_Completion_' + '1' }">
+                                        <div class="k-content" data-provide="datepicker">
+                                            <input class="full-width rounded-0" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.VariationVM().pro_Extended_Date_Completion, format: 'dd-MMM-yyyy' }" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <label>Date of Initiation</label>
+                                    <div type="hidden" class="validate[custom[date]" data-bind="value: _pvvm.VariationVM().pro_Variation_Initiation_Date()!=null? moment(_pvvm.VariationVM().pro_Variation_Initiation_Date()).format('DD-MM-YYYY'):_pvvm.VariationVM().pro_Variation_Initiation_Date(), attr: { id: 'Variation_Initial_Date_' + '1' }">
+                                        <div class="k-content" data-provide="datepicker">
+                                            <input id="TentativeInitiation" class="full-width" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.VariationVM().pro_Variation_Initiation_Date, format: 'dd-MMM-yyyy' }" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="required">Remarks</label>
+                                    <input type="text" maxlength="150" class="form-control rounded-0 mb-1 validate[min[2], maxSize[150]]" data-bind="value:_pvvm.VariationVM().Remark" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 p-0 mt-3 text-center">
+                            <div class="btn-wrap pb-3">
+                                <input type="button" id="btn-variation-cancel" class="btn btn-custom btn-cancel btn-success" value="Cancel" data-bind="click:_pvvm.CancelVariationDetail" />
+                                <input type="button" id="btn-variation-submit" class="btn btn-custom btn-submit btn-success" value="Save" data-bind="click:_pvvm.SubmitVariationDetail" />
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="tab8" role="tabpanel">
+                    <div id="closure-form-container">
+                        <div class="col-12 p-0 bdr-btm-green">
+                            <div class="d-block pb-1">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0">Project Closure</h2>
+                            </div>
+                        </div>
+                        <div class="col-12 p-0">
+                            <div class="row ml-0">
+                                <div class="col-3" data-bind="">
+                                    <label class="required">Project Status</label>
+                                    <div class="k-content">
+                                        <label type="hidden" class="full-width validate[required]" data-bind="value: _pvvm.ClosureVM().pro_status" />
+                                        <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: {  data: _pvvm.StatusDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _pvvm.ClosureVM().pro_status }" />
+                                    </div>
+                                </div>
+                                <div class="col-3" data-bind="">
+                                    <label class="required">Project Closure Date</label>
+                                    <input class="form-control rounded-0 full-width" type="datetime" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: _pvvm.ClosureVM().pro_ClosureDate,format: 'dd-MMM-yyyy'}" />
+                                </div>
+                                <div class="col-3" data-bind="">
+                                    <label class="required">Bond Closure Date</label>
+                                    <div class="k-content" data-provide="datepicker">
+                                        <input onchange="this.focus()" id="BondClosureDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.ClosureVM().Bond_ClosureDate, format: 'dd-MMM-yyyy' }" />
+                                    </div>
+                                </div>
+
+                                <div class="col-3" data-bind="">
+                                    <label class="required">Actual Date of Completion</label>
+                                    <div type="hidden" class="validate[required, custom[date]]" data-bind="value: moment(_pvvm.ClosureVM().pro_Closure_ActualCompletionDate()).format('DD-MM-YYYY'), attr: { id: 'pro_Closure_ActualCompletionDate_' + '1'  }">
+                                        <div class="k-content" data-provide="datepicker">
+                                            <input onchange="this.focus()" id="ActualCompletionDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.ClosureVM().pro_Closure_ActualCompletionDate, format: 'dd-MMM-yyyy' }" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-3 " data-bind="">
+                                    <label class="required">Closure Amount</label>
+                                    <input maxlength="10" type="number" class="form-control rounded-0"
+                                           data-bind="value: _pvvm.ClosureVM().pro_ClosureAmount, event: {change : $root.CheckClosureAmount},css: _pvvm.ClosureVM().pro_status() == '3' ? { 'validate[required,custom[price],maxSize[10]]': true } : '' ">
+                                </div>
+
+                                <div class="col-3" data-bind="">
+                                    <label class="required">Time Extension Penalty</label>
+                                    <input type="number" class="form-control rounded-0"
+                                           data-bind="value: _pvvm.ClosureVM().pro_Closure_PanaltyTimeExtention,css: 'validate[required,custom[price],maxSize[10]]'">
+                                </div>
+                                <div class="col-3" data-bind="">
+                                    <label class="required">Defect Memo</label>
+                                    <input type="number" class="form-control rounded-0" data-bind="value: _pvvm.ClosureVM().pro_Closure_DefaultMemo,css: 'validate[required,custom[price],maxSize[10]]' ">
+                                </div>
+                                <div class="col-3" data-bind="">
+                                    <label class="required">Any other Recovery</label>
+                                    <input type="number" class="form-control rounded-0" data-bind="value: _pvvm.ClosureVM().pro_Closure_AnyOtherRecovery,css: 'validate[required,custom[price],maxSize[10]]'">
+                                </div>
+
+                                <div class="col-3" data-bind="">
+                                    <label class="required">Withheld Amount</label>
+                                    <input type="number" class="form-control rounded-0" data-bind="value: _pvvm.ClosureVM().pro_Closure_SecurityWithHeldAmount,css: 'validate[required,custom[price],maxSize[10]]'">
+                                </div>
+
+                                <div class="col-6" data-bind="">
+                                    <label class="required">Milestone</label>
+                                    <input type="text" maxlength="100" class="form-control rounded-0" data-bind="value: _pvvm.ClosureVM().pro_Project_Milestone">
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <div class="col-12 p-0" data-bind="css: _pvvm.ClosureVM().pro_status() != 3 ? 'di-none' : ''">
+                            <div class="row ml-0 mt-3">
+                                <div class="col-12 p-0 bdr-btm-green">
+                                    <div class="d-block pb-1 pt-2">
+                                        <h2 class="sub-title d-inline-block text-uppercase mb-0">Completion Certificate by Project Team</h2>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row ml-0" data-bind="">
+                                <div class="col-4" data-bind="">
+                                    <label class="required">Assistant Manager</label>
+                                    <input class="form-control rounded-0" data-bind="value: _pvvm.ClosureVM().pro_Closure_JuniorManager ">
+                                </div>
+                                <div class="col-4" data-bind="">
+                                    <label class="required">Manager</label>
+                                    <input class="form-control rounded-0" data-bind="value: _pvvm.ClosureVM().pro_Closure_Manager ">
+                                </div>
+                                <div class="col-4" data-bind="">
+                                    <label class="required">Senior Manager</label>
+                                    <input class="form-control rounded-0" data-bind="value: _pvvm.ClosureVM().pro_Closure_SeniorManager">
+                                </div>
+                                <div class="col-12">
+                                    <div class="full-width">
+                                        <label>Remark</label>
+                                        <textarea class="form-control closure-text-area rounded-0 mb-2 validate[maxSize[100]" data-bind="value: _pvvm.ClosureVM().pro_Closure_ApproverRemark"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 p-0" data-bind="css: _pvvm.ProjectClosureStatus() != 3 ? 'di-none' : ''">
+                            <div class="row mt-3 mb-3">
+                                <div class="col-md-12 text-center">
+                                    <h5 class="text-warning text-uppercase">Project Closed</h5>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 p-0 text-center" data-bind="css: _pvvm.ClosureVM().pro_status() != 3 ? 'di-none' : ''">
+                            <div class="btn-wrap pb-5 pt-3">
+                                <input type="button" id="btn-closure-cancel" class="btn btn-custom btn-cancel btn-success" value="Cancel" data-bind="click: _pvvm.CancelClosureAction" />
+                                <input type="button" id="btn-closure-submit" class="btn btn-custom btn-submit btn-success" value="Submit" data-bind="click: _pvvm.SubmitClosureDetail" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Areas/Authority/Content/Script/EditProjectKOVM.js"></script>
+
+<script>
+    //$(".project-file").kendoUpload();
+    SetMenuAsSelected("Project");
+    var _projectId = '@ViewBag.ProjectId' != '' ? '@ViewBag.ProjectId' : '';
+
+    var _pvvm = new ProjectVVM();
+    ko.applyBindings(_pvvm, document.getElementById('project-container'));
+
+    if (_projectId != '' && _projectId != undefined && _projectId > 0) {
+        _pvvm.InitializeProjectToEdit(_projectId);
+    }
+    else {
+        alertify.alert('Project Info', 'Please create new project!', function () { window.location.href = "/Authority/Project/Manage"; });    
+    }
+    
+    $(document).ready(function () {
+        $('#btn-upload-document').click(function () {
+            if (_projectId != undefined && _projectId != '' && _projectId > 0) {
+                $('#ProjectId').val(_projectId);
+                var formData = new FormData($("#project-document-container").get(0));
+                if (formData != null) {
+                    $.ajax({
+                        url: '/Authority/Project/UploadProjectFiles',
+                        type: "POST",
+                        data: formData,
+                        contentType: false,
+                        enctype: 'multipart/form-data',
+                        processData: false,
+                        success: function (response) {
+                            if (response != null && response != '') {
+                                alertify.success("Document uploaded successfully.");
+                                window.location.reload(true);
+                            }
+                            else {
+                                alertify.error("Provider failed to upload document, try again..");
+                            }
+                        }
+                    });
+                }
+            }
+            else {
+
+            }
+        });
+    });
+    
+
+    function EnableSumbitButton() {
+               
+    }
+
+    function FilterNegotiationParameter() {
+        return { pro_ProjectId: 6 };
+    }
+
+    function SaveProjectDocument() {
+        
+    }
+    
+</script>

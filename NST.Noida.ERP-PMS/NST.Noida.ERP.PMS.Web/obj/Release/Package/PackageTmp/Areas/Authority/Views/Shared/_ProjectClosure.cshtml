@@ -1,0 +1,205 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+
+@{
+    var APIUrl = ViewBag.ApiUrl;
+    //var APIUrl = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["ApiUrl"]) ? ConfigurationManager.AppSettings["ApiUrl"] : string.Empty;
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var projectType = ViewBag.ProjectType;
+    var menuID = MenuMaster.ProjectClosure;
+    var IsEditUpdate = false;
+    var loginUserId = 0;
+    var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+<script src="~/Areas/Authority/Content/Script/ProjectClosureKOVM.js"></script>
+
+<div id="closure-form-container">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block pb-1">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0">Project Closure</h2>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row ml-0">
+            <div class="col-4" data-bind="">
+                <label class="required">Project Status</label>
+                <div class="k-content">
+                    <label type="hidden" class="full-width validate[required]" data-bind="value: _pcvvm.ClosureVM().pro_status" />
+                    <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: {  data: _pcvvm.StatusDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _pcvvm.ClosureVM().pro_status }" />
+                </div>
+            </div>
+            <div class="col-4">
+                <label>Contractor Bond Amount</label>
+                <input class="form-control rounded-0" data-bind="value: _pcvvm.ClosureVM().pro_CBAmount" readonly>
+            </div>
+            <div class="col-4">
+                <label>Variation Amount</label>
+                <input maxlength="15" type="text" class="form-control rounded-0 mb-2 validate[custom[price],maxSize[15]]" data-bind="value: _pcvvm.ClosureVM().pro_VariationAmount" readonly>
+            </div>
+
+            <div class="col-4" data-bind="">
+                <label class="required">Project Closure Date</label>
+                <input class="form-control rounded-0 full-width" type="datetime" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: _pcvvm.ClosureVM().pro_ClosureDate,format: 'dd-MMM-yyyy'}" />
+            </div>
+            <div class="col-4" data-bind="">
+                <label class="required">Bond Closure Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input onchange="this.focus()" id="BondClosureDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pcvvm.ClosureVM().Bond_ClosureDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+
+            <div class="col-4" data-bind="">
+                <label class="required">Actual Date of Completion</label>
+                <div type="hidden" class="validate[required, custom[date]]" data-bind="value: moment(_pcvvm.ClosureVM().pro_Closure_ActualCompletionDate()).format('DD-MM-YYYY'), attr: { id: 'pro_Closure_ActualCompletionDate_' + '1'  }">
+                    <div class="k-content" data-provide="datepicker">
+                        <input onchange="this.focus()" id="ActualCompletionDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pcvvm.ClosureVM().pro_Closure_ActualCompletionDate, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-4 " data-bind="">
+                <label class="required">Closure Amount</label>
+                <input maxlength="10" type="text"
+                       class="form-control rounded-0"
+                       data-bind="value: _pcvvm.ClosureVM().pro_ClosureAmount, event: {change : $root.CheckClosureAmount},css: _pcvvm.ClosureVM().pro_status() == '3' ? { 'validate[required,custom[price],maxSize[10]]': true } : '' ">
+            </div>
+
+            <div class="col-4" data-bind="">
+                <label class="required">Time Extension Penalty</label>
+                <input class="form-control rounded-0"
+                       data-bind="value: _pcvvm.ClosureVM().pro_Closure_PanaltyTimeExtention,css: 'validate[required,custom[price],maxSize[10]]'">
+            </div>
+            <div class="col-4" data-bind="">
+                <label class="required">Defect Memo</label>
+                <input class="form-control rounded-0" data-bind="value: _pcvvm.ClosureVM().pro_Closure_DefaultMemo,css: 'validate[required,custom[price],maxSize[10]]' ">
+            </div>
+            <div class="col-4" data-bind="">
+                <label class="required">Any other Recovery</label>
+                <input class="form-control rounded-0" data-bind="value: _pcvvm.ClosureVM().pro_Closure_AnyOtherRecovery,css: 'validate[required,custom[price],maxSize[10]]'">
+            </div>
+
+            <div class="col-4" data-bind="">
+                <label class="required">Withheld Amount</label>
+                <input class="form-control rounded-0" data-bind="value: _pcvvm.ClosureVM().pro_Closure_SecurityWithHeldAmount,css: 'validate[required,custom[price],maxSize[10]]'">
+            </div>
+
+            <div class="col-4" data-bind="">
+                <label class="required">Milestone</label>
+                <input type="text" maxlength="50" class="form-control rounded-0" data-bind="value: _pcvvm.ClosureVM().pro_Project_Milestone">
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="col-12 p-0" data-bind="css: _pcvvm.ClosureVM().pro_status() != 3 ? 'di-none' : ''">
+        <div class="row ml-0 mt-3">
+            <div class="col-12 p-0 bdr-btm-green">
+                <div class="d-block pb-1 pt-2">
+                    <h2 class="sub-title d-inline-block text-uppercase mb-0">Completion Certificate by Project Team</h2>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row ml-0" data-bind="">
+            <div class="col-4" data-bind="">
+                <label class="required">Assistant Manager</label>
+                <input class="form-control rounded-0" data-bind="value: _pcvvm.ClosureVM().pro_Closure_JuniorManager ">
+            </div>
+            <div class="col-4" data-bind="">
+                <label class="required">Manager</label>
+                <input class="form-control rounded-0" data-bind="value: _pcvvm.ClosureVM().pro_Closure_Manager ">
+            </div>
+            <div class="col-4" data-bind="">
+                <label class="required">Senior Manager</label>
+                <input class="form-control rounded-0" data-bind="value: _pcvvm.ClosureVM().pro_Closure_SeniorManager">
+            </div>
+            <div class="col-12">
+                <div class="full-width">
+                    <label>Remark</label>
+                    <textarea class="form-control closure-text-area rounded-0 mb-2 validate[maxSize[100]" data-bind="value: _pcvvm.ClosureVM().pro_Closure_ApproverRemark"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0" data-bind="css: _pcvvm.ProjectClosureStatus() != 3 ? 'di-none' : ''">
+        <div class="row mt-3 mb-3">
+            <div class="col-md-12 text-center">
+                <h5 class="text-warning text-uppercase">Project Closed</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 text-center" data-bind="css: _pcvvm.ClosureVM().pro_status() != 3 ? 'di-none' : ''">
+        <div class="btn-wrap pb-5 pt-3">
+            <input type="button" id="btn-closure-cancel" class="btn btn-custom btn-cancel btn-success" value="Cancel" data-bind="click: _pcvvm.CancelClosureAction" />
+            <input type="button" id="btn-closure-submit" class="btn btn-custom btn-submit btn-success" value="Submit"  data-bind="click: _pcvvm.SubmitClosureDetail"/>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+    var _pcvvm = new ProjectClosureVVM();
+    ko.applyBindings(_pcvvm, document.getElementById('closure-form-container'));
+
+    $(document).ready(function () {
+        
+        $("#closure-form-container").validationEngine('attach', { 'updatePromptsPosition': true });
+        
+        //var projectId = $("#hdnProjectId").val();
+        var projectId = $("#NewProjectId").val();
+        _pcvvm.pro_ProjectId(projectId);
+        if (projectId != undefined && projectId != 0 && projectId != null && projectId != "") {
+            _pcvvm.GetClosureDetailByProjectId(projectId);
+        }
+        
+    });
+    
+    
+    var checkclosureDates = function (field, rules, i, options) {
+        if (field.context.id != '') {
+            var name = (field.context.id).split('_');
+            if (name != '' && name.length > 0) {
+                var datename = name[1];// Get ID
+                if (datename != '') {
+                    var startDate = ConvertToDateClosure(moment(projectClosurePartialViewKOVM.pro_EndDate()).format('DD-MM-YYYY')); //project end date
+                    var approvalDate = ConvertToDateClosure(field.val()); // Closure date
+                    // YYYY-MM-DD
+                    if (Date.parse(startDate) > Date.parse(approvalDate)) {
+                        return "Closure Date should be greater than or equal to Project End Date."
+                    }
+                }
+            }
+        }
+    }
+
+    //Format date
+    function ConvertToDateClosure(OldDate) {
+        // DD- MM --YYYY
+        var pattern = new RegExp(/^(0?[1-9]|[12][0-9]|3[01])[\/\-\.](0?[1-9]|1[012])[\/\-\.](\d{4})$/);
+        var match = pattern.exec(OldDate);
+        if (match == null)
+            return false;
+
+        var year = match[3];
+        var month = match[2] * 1;
+        var day = match[1] * 1;
+        var date = new Date(year, month - 1, day); // because months starts from 0.
+        return date;
+    }
+
+</script>

@@ -1,0 +1,226 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+
+@{
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var projectType = ViewBag.ProjectType;
+    var APIUrl = ViewBag.ApiUrl;
+    //var APIUrl = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["ApiUrl"]) ? ConfigurationManager.AppSettings["ApiUrl"] : string.Empty;
+    var menuID = MenuMaster.NITRates;
+    var IsEditUpdate = false; var loginUserId = 0; var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+
+
+<div id="contract-bond-container">
+    <div class="row">
+       
+    </div>
+    <div class="row m-0">
+        <div class="col-12 mb-3 ">
+            <div class="d-block bdr-btm-green pb-1 pr-3">
+                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">NIT Amount</h2>
+            </div>
+        </div>
+        <div class="col-4">
+            <label>Tender Amount (in Rs.)</label>
+            <input id="tenderAmount" type="number" max="999999999999999" class="form-control rounded-0 mb-1 validate[custom[price], maxSize[15]]" data-bind="value:_cbvvm.ContractBondVM().TenderAmount" />
+        </div>
+        <div class="col-4">
+            <label>Bill Of Quantity (BOQ)</label>
+            <input type="number" max="999999999999999" class="form-control rounded-0 mb-1 validate[custom[price], maxSize[15]]" data-bind="value:isNaN(_cbvvm.ContractBondVM().BOQAmount()) == true ? 0 : _cbvvm.ContractBondVM().BOQAmount" />
+        </div>
+        <div class="col-4">
+            <label>Cess Rate(in Rs.)</label>
+            <input type="number" max="9999999999999" class="form-control rounded-0 mb-1 validate[custom[price], maxSize[15]]" data-bind="value:_cbvvm.ContractBondVM().CessRate" />
+        </div>
+        <div class="col-4">
+            <label>NIT Amount (in Rs.)</label>
+            <input type="number" max="9999999999999" class="form-control rounded-0 mb-1 validate[custom[price], maxSize[15]]" data-bind="value:_cbvvm.ContractBondVM().pro_Nit_Amount" />
+        </div>
+        <div class="col-4">
+            <label data-bind="if : parseFloat(_cbvvm.ContractBondVM().pro_Nit_BelowAbove()) >= 0">Percentage Above NIT</label>
+            <label data-bind="if : parseFloat(_cbvvm.ContractBondVM().pro_Nit_BelowAbove()) < 0">Percentage Below NIT</label>
+            <input type="number" max="999999999999" readonly class="form-control rounded-0 mb-1 validate[custom[price]]" data-bind="value:Math.abs(_cbvvm.ContractBondVM().pro_Nit_BelowAbove())" />
+        </div>
+        <div class="col-4">
+            <label>NIT Approval  Date</label>
+            <div type="hidden" class="validate[custom[date]]" data-bind="value: moment($root.ContractBondVM().pro_Nit_Approval_Date).format('DD-MM-YYYY'), attr: { id: 'TenderDate_' + '1' }">
+                <div class="k-content" data-provide="datepicker">
+                    <input onchange="this.focus()" id="pro_Nit_Approval_Date" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: $root.ContractBondVM().pro_Nit_Approval_Date, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row m-0">
+        <div class="col-12 mb-3 ">
+            <div class="d-block bdr-btm-green pb-1 pr-3">
+                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Contractor Details</h2>
+            </div>
+        </div>
+        <div class="col-4">
+            <label class="required s-label d-block font-weight-bold"><strong>Contractor</strong></label>
+            <input id="TranPro_con_ContractorId" class="form-control full-width rounded-0 mb-1" data-bind="value: _cbvvm.ContractBondVM().TranPro_con_ContractorId" />
+        </div>
+
+        <div class="col-8">
+            <label class="s-label d-block font-weight-bold">Contractor Address</label>
+            <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_cbvvm.ContractorVM().PartyAddress, style: { paddingTop: _cbvvm.ContractorVM().PartyAddress() == null ? '20px' : '' }" />
+        </div>
+        <div class="col-4">
+            <label class="s-label d-block font-weight-bold">Bank Name</label>
+            <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_cbvvm.ContractorVM().BankName, style: { paddingTop: _cbvvm.ContractorVM().BankName() == null ? '20px' : '' }" />
+        </div>
+        <div class="col-4">
+            <label class="s-label d-block font-weight-bold">Bank Branch</label>
+            <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_cbvvm.ContractorVM().BranchName, style: { paddingTop: _cbvvm.ContractorVM().BranchName() == null ? '20px' : '' }" />
+        </div>
+        <div class="col-4">
+            <label class="s-label d-block font-weight-bold">A/c No.</label>
+            <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_cbvvm.ContractorVM().PartyAcno, style: { paddingTop: _cbvvm.ContractorVM().PartyAcno() == null ? '20px' : '' }" />
+        </div>
+        <div class="col-4">
+            <label class="s-label d-block font-weight-bold">IFSC Code</label>
+            <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_cbvvm.ContractorVM().IFSCode, style: { paddingTop: _cbvvm.ContractorVM().IFSCode() == null ? '20px' : '' }" />
+        </div>
+
+
+        <div class="col-4">
+            <label class="s-label d-block font-weight-bold">Mobile No.</label>
+            <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_cbvvm.ContractorVM().MobileNo(), style: { paddingTop: _cbvvm.ContractorVM().MobileNo() == null ? '20px' : '' }" />
+        </div>
+        <div class="col-4">
+            <label class="s-label d-block font-weight-bold">Email ID</label>
+            <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_cbvvm.ContractorVM().EmailId, style: { paddingTop: _cbvvm.ContractorVM().EmailId() == null ? '20px' : '' }" />
+        </div>
+        <div class="col-4" data-bind="">
+            <label class="s-label d-block font-weight-bold">PAN No.</label>
+            <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_cbvvm.ContractorVM().PanNo, style: { paddingTop: _cbvvm.ContractorVM().PanNo() == null ? '20px' : '' }" />
+        </div>
+        <div class="col-4">
+            <label class="s-label d-block font-weight-bold">GST No.</label>
+            <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_cbvvm.ContractorVM().GSTNo, style: { paddingTop: _cbvvm.ContractorVM().GSTNo() == null ? '20px' : '' }" />
+        </div>
+        <div class="col-4">
+            <label class="s-label d-block font-weight-bold">Signing Authority</label>
+            <input readonly type="text" class="form-control rounded-0 mb-1 validate[maxsize[50]]" data-bind="value:_cbvvm.ContractorVM().AuthorizedSignatory" />
+        </div>
+        <div class="col-4">
+            <label class="s-label d-block font-weight-bold">Contractor/Party Code</label>
+            <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_cbvvm.ContractBondVM().TranPro_AccountsPartyUniqueID, style: { paddingTop: _cbvvm.ContractBondVM().TranPro_AccountsPartyUniqueID() == null ? '20px' : '' }" />
+        </div>
+        <div class="col-4">
+            <label class="required">EMD</label>
+            <input type="number" max="99999999999999" class="form-control rounded-0 mb-1 validate[required,custom[price], min[1],maxSize[50]]" data-bind="value:_cbvvm.ContractBondVM().TranPro_EMD" />
+        </div>
+        <div class="col-4 emd-amount">
+            <label class="required">Transaction/UTR No.</label>
+            <input maxlength="50" type="text" class="form-control rounded-0 mb-1 validate[required,custom[onlyLetterWithSpChar],maxSize[50]]" data-bind="value:_cbvvm.ContractBondVM().TranPro_TransactionNumber" />
+        </div>
+        <div class="col-4 emd-amount">
+            <label class="required">Deposit Date</label>
+            <div type="hidden" class="validate[required, custom[date]]" data-bind="value:_cbvvm.ContractBondVM().TranPro_DepositDate()!=null? moment(_cbvvm.ContractBondVM().TranPro_DepositDate()).format('DD-MM-YYYY'):_cbvvm.ContractBondVM().TranPro_DepositDate()">
+                <div class="k-content" data-provide="datepicker">
+                    <input class="full-width dateFocus" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _cbvvm.ContractBondVM().TranPro_DepositDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+        </div>
+
+        <div class="col-4">
+            <label class="required" id="lbl_bond_number">Contract Bond No</label>
+            <input id="txtCBNumber" maxlength="50" type="text" class="form-control rounded-0 mb-1 validate[required, custom[onlyLetterWithSpChar], maxSize[50]]" data-bind="value:_cbvvm.ContractBondVM().TranPro_CBNumber" />
+        </div>
+        <div class="col-4">
+            <label class="required" id="lbl_bond_amount">Contract Bond Amount</label>
+            <input type="number" max="99999999999999" class="form-control rounded-0 mb-1 validate[required,custom[price], min[1],maxSize[15]]" data-bind="value:_cbvvm.ContractBondVM().TranPro_ContractorBondAmount" />
+        </div>
+    </div>
+
+    <div class="row m-0">
+        <div class="col-12 mb-3">
+            <div class="d-block bdr-btm-green pb-1 pr-3">
+                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Tender Approver Committee Team</h2>
+            </div>
+        </div>
+        <div class="col-4">
+            <label>First Member</label>
+            <div class="k-content">
+                <input type="text" maxlength="100" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:_cbvvm.ContractBondVM().NITApproveCommitteeFirstMember" />
+            </div>
+        </div>
+        <div class="col-4">
+            <label>Second Member</label>
+            <div class="k-content">
+                <input type="text" maxlength="100" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:_cbvvm.ContractBondVM().NITApproveCommitteeSecondMember" />
+            </div>
+        </div>
+        <div class="col-4">
+            <label>Third Member</label>
+            <div class="k-content">
+                <input type="text" maxlength="100" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:_cbvvm.ContractBondVM().NITApproveCommitteeThirdMember" />
+            </div>
+        </div>
+        <div class="col-4">
+            <label>Fourth Member</label>
+            <div class="k-content">
+                <input type="text" maxlength="100" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:_cbvvm.ContractBondVM().NITApproveCommitteeFourthMember" />
+            </div>
+        </div>
+        <div class="col-4">
+            <label>Fifth Member</label>
+            <div class="k-content">
+                <input type="text" maxlength="100" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:_cbvvm.ContractBondVM().NITApproveCommitteeFifthMember" />
+            </div>
+        </div>
+    </div>
+
+    <div class="row mx-0 mt-3">
+        <div class="col-12 text-center">
+            <div class="btn-wrap pb-3">
+                <input type="button" id="btn-cb-cancel" class="btn btn-custom btn-cancel" value="Cancel" data-bind="click: _cbvvm.CancelSaveCBAction" />
+                <input type="button" id="btn-cb-save" class="btn btn-custom btn-submit" value="Save" data-bind="click : _cbvvm.SaveContractBond" />
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="~/Areas/Authority/Content/Script/ContractBondKOVM.js"></script>
+@*<script src="~/Areas/Authority/Content/Script/ContractorDetailsKOVM.js"></script>*@
+
+<script>
+    var _cbvvm = new ContractBondVVM();
+    ko.cleanNode(document.getElementById("contract-bond-container"));
+    ko.applyBindings(_cbvvm, document.getElementById("contract-bond-container"));
+    _cbvvm.InitializeContractBond();
+
+
+    $(document).ready(function () {
+        //$("#gridRemarksDataNIT").data("kendoGrid").wrapper.find(".k-grid-header-wrap").off("scroll.kendoGrid");
+        $("#contract-bond-container").validationEngine({});
+
+        var projectid = $("#hdnProjectId").val();
+        //var tenderAmt = $("#txtTenderAmt").val();
+        _cbvvm.projectID(projectid);
+        //_cbvvm.ContractBondVM().TenderAmount(tenderAmt);
+        if (projectid != undefined && projectid != 0 && projectid != null && projectid != "") {
+            _cbvvm.GetContractBondDetailByProjectId(projectid);
+        }
+    });
+
+</script>
+

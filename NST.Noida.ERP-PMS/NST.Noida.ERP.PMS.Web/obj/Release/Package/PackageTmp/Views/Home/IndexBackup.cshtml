@@ -1,0 +1,111 @@
+﻿
+<div id="MainView" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="page-title d-block">
+            <h1 class="page-title text-uppercase mb-0 pt-3 pb-2">Home</h1>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row mb-3 mt-3">
+            <div class="col-2">
+                <label class="text-uppercase"><b>Choose Project: </b></label>
+            </div>
+            <div class="col-8 ">
+                <div id="ProjectKendoDropDownList" class="form-control full-width rounded-0 mb-1"></div>
+                @*<div class="k-content">
+                    <input id="ddlProjectName"
+                           name="ddlProjectName" class="form-control full-width rounded-0 mb-1 "
+                           data-bind="kendoComboBox: {  data: $root.DropDownvalues, dataTextField: 'pro_Name', dataValueField: 'pro_ProjectId', value: $root.selectedValue ,optionLabel: 'Choose Project' }" />
+                </div>*@
+            </div>
+        </div>
+    </div>
+    <div class="col-12 divDashboardData">
+        <div class="row">
+            <div class="col-md-2">
+
+            </div>
+            <div class="col-4 ">
+                <div id="" class="row card mx-0">
+                    <div class="col-12">
+                        <ul class="list-inline common-tools common-tools-large full-width ">
+                            <li class="list-inline-item project_over_view">
+                                <a id="projectOverView" href="#"><span>PROJECT OVERVIEW</span></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-4 ">
+                <div id="" class="row card mx-0">
+                    <div class="col-12">
+                        <ul class="list-inline common-tools common-tools-large full-width text-center">
+                            <li class="list-inline-item view_project_details">
+                                <a id="viewProjectDetails" href="#"><span>VIEW PROJECT DETAILS</span></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+@*@Scripts.Render("~/bundles/Projectlistdropdown")*@
+<script>
+
+    jQuery("#ProjectKendoDropDownList").kendoDropDownList({
+        //"change": self.PropertyDropDownListChangeEvent,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": {
+                "read": {
+                    "url": "/Authority/Project/GetProjectListAsDataSource"//, "data": self.FilterPropertyByScheme
+                }
+            },
+            "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            //"filter": [{ field: "FilterType", operator: "eq", value: self.PropertyVM().FilterType() }],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        //"template": "<label>#=SectorName# / #=BlockName# - #=PlotNo#</label>",
+        "dataTextField": "pro_Name", "dataValueField": "pro_ProjectId", "filter": "contains", "optionLabel": "---select---"//,
+        //cascadeFrom": "SchemeDropDownList",
+        //"cascadeFromField": "SchemeId"
+    });
+
+    $(document).ready(function () {
+        SetMenuAsSelected("Home");
+
+        
+
+    });
+
+    //var projectListDropDown = new ProjectListDropDownKOVM();
+    //ko.applyBindings(projectListDropDown, document.getElementById("MainView"));
+
+    $("#projectOverView").click(function () {
+        //var projectId = projectListDropDown.selectedValue() != undefined ? projectListDropDown.selectedValue() : 0;
+        var projectId = jQuery("#ProjectKendoDropDownList").data("kendoDropDownList").value();
+        if (projectId > 0) {
+            window.location.href = "/Authority/Project/OverView?id=" + projectId;
+             @*window.location.href = '@Url.Action("OverView", "Project", new { area = "Authority" })';*@
+            @*window.location.href = '@Url.Action("ProjectOverView", "Project", new { area = "Project" })';*@
+        } else {
+            alertify.error("Choose project");
+        }
+    });
+
+    @*$("#viewProjectDetails").click(function () {
+        var projectId = projectListDropDown.selectedValue() != undefined ? projectListDropDown.selectedValue() : 0;
+        if (projectId > 0) {
+            window.location.href = '@Url.Action("Details", "Project", new {  area = "Authority" })' + '?id=' + projectId;
+        }
+        else {
+            window.location.href = '@Url.Action("Manage", "Project", new { area = "Authority" })';
+        }
+    })*@
+
+</script>
+
+

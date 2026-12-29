@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="74c691298c5848239cb55c7270af17dc" Name="Diagram1" ZoomLevel="25">
+        <EntityTypeShape EntityType="NoidaPMSModel.InvoiceHeader" Width="1.5" PointX="3" PointY="65.625" />
+        <EntityTypeShape EntityType="NoidaPMSModel.pro_ApprovedLogHistory" Width="1.5" PointX="2.75" PointY="5.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.pro_Tran_NIT" Width="1.5" PointX="8.25" PointY="46.5" />
+        <EntityTypeShape EntityType="NoidaPMSModel.pro_Tran_ScopeOfWork" Width="1.5" PointX="8.25" PointY="19.25" />
+        <EntityTypeShape EntityType="NoidaPMSModel.pro_Tran_WorkCode" Width="1.5" PointX="8.25" PointY="42.625" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectImages_PMS" Width="1.5" PointX="8.25" PointY="53.5" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectOverViewImage" Width="1.5" PointX="4.75" PointY="5.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectRisk" Width="1.5" PointX="11.25" PointY="29" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectSubCategory" Width="1.5" PointX="8.25" PointY="50.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.PropertyDetail" Width="1.5" PointX="6.75" PointY="5.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.StateMaster" Width="1.5" PointX="7.75" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.Village" Width="1.5" PointX="5.375" PointY="10" />
+        <EntityTypeShape EntityType="NoidaPMSModel.Sector" Width="1.5" PointX="11.375" PointY="1" />
+        <EntityTypeShape EntityType="NoidaPMSModel.DepartmentMaster" Width="1.5" PointX="0.75" PointY="1" />
+        <EntityTypeShape EntityType="NoidaPMSModel.pro_Tran_Project" Width="1.5" PointX="14.25" PointY="20.125" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectMileStone" Width="1.5" PointX="11.375" PointY="10.125" />
+        <EntityTypeShape EntityType="NoidaPMSModel.Configuration" Width="1.5" PointX="0.75" PointY="18.5" />
+        <EntityTypeShape EntityType="NoidaPMSModel.InvoiceDetail" Width="1.5" PointX="8.25" PointY="27.375" />
+        <EntityTypeShape EntityType="NoidaPMSModel.COACategoryMaster" Width="1.5" PointX="9.75" PointY="38.125" />
+        <EntityTypeShape EntityType="NoidaPMSModel.COALedgerDetail" Width="1.5" PointX="12" PointY="35" />
+        <EntityTypeShape EntityType="NoidaPMSModel.WorkCode" Width="1.5" PointX="14.25" PointY="16.5" />
+        <AssociationConnector Association="NoidaPMSModel.FK_COALedgerDetails_COACategoryMaster" />
+        <AssociationConnector Association="NoidaPMSModel.FK_WorkCode_COALeadgerdetails_LedgerId" />
+        <AssociationConnector Association="NoidaPMSModel.FK__WorkCode__depart__703EA55A" />
+        <EntityTypeShape EntityType="NoidaPMSModel.vwProjectInfo" Width="1.5" PointX="16.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.Sector_deatil_withprojectid" Width="1.5" PointX="9.375" PointY="4.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ClientRequest" Width="1.5" PointX="7.375" PointY="9.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.PartyMaster" Width="1.5" PointX="17.25" PointY="24" />
+        <EntityTypeShape EntityType="NoidaPMSModel.PrimaryBudgetAllocationDetail" Width="1.5" PointX="19.5" PointY="7.5" />
+        <AssociationConnector Association="NoidaPMSModel.FK__pro_Tran___TranP__5BE2A6F2" />
+        <AssociationConnector Association="NoidaPMSModel.FK_PartyMaster_COALedgerDetails" />
+        <AssociationConnector Association="NoidaPMSModel.FK_PartyMaster_PartyType" />
+        <AssociationConnector Association="NoidaPMSModel.FK_PrimaryBudgetAllocationDetails_DepartmentMaster" />
+        <AssociationConnector Association="NoidaPMSModel.FK_PrimaryBudgetAllocationDetails_WorkCode" />
+        <EntityTypeShape EntityType="NoidaPMSModel.InvoiceRequiredDocument" Width="1.5" PointX="3.375" PointY="14" />
+        <EntityTypeShape EntityType="NoidaPMSModel.BookingInvoice" Width="1.5" PointX="21.75" PointY="24.375" />
+        <EntityTypeShape EntityType="NoidaPMSModel.BookingWorkCode" Width="1.5" PointX="21.75" PointY="19" />
+        <AssociationConnector Association="NoidaPMSModel.FK_BookingWorkCode_WorkCodeId" />
+        <EntityTypeShape EntityType="NoidaPMSModel.InvoiceDocument" Width="1.5" PointX="13.375" PointY="10" />
+        <EntityTypeShape EntityType="NoidaPMSModel.BookingInvoiceDetail" Width="1.5" PointX="24" PointY="24.5" />
+        <AssociationConnector Association="NoidaPMSModel.FK_BookingInvoiceDetail_BookingInvoice" />
+        <AssociationConnector Association="NoidaPMSModel.FK_BookingInvoiceDetail_WorkCode" />
+        <EntityTypeShape EntityType="NoidaPMSModel.BookingInvoiceDeduction" Width="1.5" PointX="26.25" PointY="24.875" />
+        <AssociationConnector Association="NoidaPMSModel.FK_bookinginvoicededuction_BookingInvoice" />
+        <EntityTypeShape EntityType="NoidaPMSModel.Booking" Width="1.5" PointX="19.5" PointY="20.125" />
+        <AssociationConnector Association="NoidaPMSModel.FK_Booking_DepartmentMaster_DepartmentId" />
+        <AssociationConnector Association="NoidaPMSModel.FK_Booking_PartyMaster_PartyId" />
+        <AssociationConnector Association="NoidaPMSModel.FK_BookingInvoice_Booking" />
+        <AssociationConnector Association="NoidaPMSModel.FK_BookingWorkCode_Booking" />
+        <EntityTypeShape EntityType="NoidaPMSModel.FinancialYear" Width="1.5" PointX="3.375" PointY="17.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.DocumentNumberingScheme" Width="1.5" PointX="5.625" PointY="44.625" />
+        <AssociationConnector Association="NoidaPMSModel.FK_DocumentNumberingScheme_FinancialYear" />
+        <EntityTypeShape EntityType="NoidaPMSModel.BookingInvoiceOtherDeduction" Width="1.5" PointX="5.375" PointY="17.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.BookingStatusTransaction" Width="1.5" PointX="10.375" PointY="17.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.InvoiceChargeMaster" Width="1.5" PointX="14.25" PointY="35.625" />
+        <AssociationConnector Association="NoidaPMSModel.FK__InvoiceCh__Ledge__29820FAE" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectInfo" Width="1.5" PointX="20" PointY="29.25" />
+        <AssociationConnector Association="NoidaPMSModel.FK_Booking_ProjectInfo" />
+        <AssociationConnector Association="NoidaPMSModel.FK_InvoiceDetails_InvoiceDetails_ProjectInfo_ProjectId" />
+        <AssociationConnector Association="NoidaPMSModel.FK__pro_Tran___TranN__59FA5E80" />
+        <AssociationConnector Association="NoidaPMSModel.FK__pro_Tran___TranP__5AEE82B9" />
+        <AssociationConnector Association="NoidaPMSModel.FK__pro_Tran___TranS__5CD6CB2B" />
+        <AssociationConnector Association="NoidaPMSModel.FK__pro_Tran___TranW__5DCAEF64" />
+        <AssociationConnector Association="NoidaPMSModel.FK__ProjectImages__Images" />
+        <AssociationConnector Association="NoidaPMSModel.FK__ProjectCategory__ProjectId" />
+        <AssociationConnector Association="NoidaPMSModel.FK__ProjectRi__ris_p__0B91BA14" />
+        <EntityTypeShape EntityType="NoidaPMSModel.DivisionMaster" Width="1.5" PointX="18.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.BankMaster" Width="1.5" PointX="15" PointY="27.25" />
+        <EntityTypeShape EntityType="NoidaPMSModel.BranchMaster" Width="1.5" PointX="6" PointY="26.5" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ChequeIssueRTGSDispatch" Width="1.5" PointX="8.25" PointY="57.25" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ContractBondDetail" Width="1.5" PointX="18.375" PointY="13.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ExpenseDeduction" Width="1.5" PointX="24.75" PointY="53.5" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ExpenseVoucherDetail" Width="1.5" PointX="24.75" PointY="57.5" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ExpenseVoucherHistory" Width="1.5" PointX="24.75" PointY="49.125" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ExpenseVoucherMaster" Width="1.5" PointX="22.5" PointY="45" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ExpenseVoucherOrderDetail" Width="1.5" PointX="20.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ExpenseVoucherWorkDetailsRelation" Width="1.5" PointX="24.75" PointY="43.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.PaymentVoucherVendorDetail" Width="1.5" PointX="24.75" PointY="38.25" />
+        <EntityTypeShape EntityType="NoidaPMSModel.PaymentVoucherVendorMaster" Width="1.5" PointX="22.5" PointY="37.125" />
+        <AssociationConnector Association="NoidaPMSModel.FK_ExpenseVoucherWorkDetailsRelation_ProjectInfo" />
+        <AssociationConnector Association="NoidaPMSModel.FK_BankMaster_BranchMaster_bankId" />
+        <AssociationConnector Association="NoidaPMSModel.FK_BankMst_BranchMst_bankId" />
+        <AssociationConnector Association="NoidaPMSModel.FK_PartyMaster_BankMaster" />
+        <AssociationConnector Association="NoidaPMSModel.FK_PaymentVoucherVendorMaster_BankMaster" />
+        <AssociationConnector Association="NoidaPMSModel.FK_ChequeIssueRTGSDispatch_BranchMaster" />
+        <AssociationConnector Association="NoidaPMSModel.FK_PartyMaster_BranchMaster" />
+        <AssociationConnector Association="NoidaPMSModel.FK_PaymentVoucherVendorMaster_BranchMaster" />
+        <AssociationConnector Association="NoidaPMSModel.FK_PaymentVoucherVendorMaster_ChequeIssueRTGSDispatch" />
+        <AssociationConnector Association="NoidaPMSModel.FK_ExpenseDeduction_ExpenseVoucherMaster" />
+        <AssociationConnector Association="NoidaPMSModel.FK_ExpenseVoucherDetails_ExpenseVoucherMaster" />
+        <AssociationConnector Association="NoidaPMSModel.FK_VoucherApprovalHistory_ExpenseVoucherMaster" />
+        <AssociationConnector Association="NoidaPMSModel.FK_ExpenseVoucherWorkDetailsRelation_ExpenseVoucherMaster" />
+        <AssociationConnector Association="NoidaPMSModel.FK_PaymentVoucherVendorDetails_ExpenseVoucherMaster" />
+        <AssociationConnector Association="NoidaPMSModel.FK_PaymentVoucherVendorDetails_PartyMaster" />
+        <AssociationConnector Association="NoidaPMSModel.FK_PaymentVoucherVendorDetails_PaymentVoucherVendorMaster" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ConfigurationMaster" Width="1.5" PointX="20.375" PointY="13.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectFinancialYear" Width="1.5" PointX="5.375" PointY="21.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectInformation" Width="1.5" PointX="22.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectInvoiceInfo" Width="1.5" PointX="24.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectPartyDetail" Width="1.5" PointX="24.375" PointY="10.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectVariation" Width="1.5" PointX="26.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.WorkAndSupplyOrderInfo" Width="1.5" PointX="26.375" PointY="8.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectTask" Width="1.5" PointX="13.625" PointY="41.25" />
+        <AssociationConnector Association="NoidaPMSModel.FK__ProjectTa__tas_m__656C112C" />
+        <EntityTypeShape EntityType="NoidaPMSModel.VUApplicationUser" Width="1.5" PointX="11.375" PointY="21.75" />
+        <AssociationConnector Association="NoidaPMSModel.FK__ProjectTa__tas_p__66603565" />
+        <EntityTypeShape EntityType="NoidaPMSModel.VUProjectPaymentSummary" Width="1.5" PointX="26.375" PointY="16.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.PaymentVoucherPartA" Width="1.5" PointX="28.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectWorkDSR" Width="1.5" PointX="28.375" PointY="10.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectWorkSpecification" Width="1.5" PointX="28.375" PointY="23.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.VUContractBondPaymentSummary" Width="1.5" PointX="30.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.VUProjectBondSummary" Width="1.5" PointX="30.375" PointY="9.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.VUWorkCodeBudgetBalance" Width="1.5" PointX="30.375" PointY="15.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectWorkInfo" Width="1.5" PointX="30.375" PointY="22.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.BudgetTypeMaster" Width="1.5" PointX="22.375" PointY="30.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.OverviewStatusDetail" Width="1.5" PointX="0.75" PointY="10" />
+        <EntityTypeShape EntityType="NoidaPMSModel.Block" Width="1.5" PointX="24.375" PointY="30.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.DocumentNomenclature" Width="1.5" PointX="30.375" PointY="29.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectLocation" Width="1.5" PointX="27.375" PointY="31.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.AdminApprovalRight" Width="1.5" PointX="32.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.VoucherInvoiceMaster" Width="1.5" PointX="32.375" PointY="5.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.BondOrderGenericInfo" Width="1.5" PointX="32.375" PointY="16.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectEstimation" Width="1.5" PointX="32.375" PointY="22.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.UserRequestInfo" Width="1.5" PointX="0.75" PointY="33.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.UserRequestType" Width="1.5" PointX="34.75" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ERPActionInformation" Width="1.5" PointX="34.75" PointY="4.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.VUApplicationUserDetail" Width="1.5" PointX="34.75" PointY="27.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.PMSConfiguration" Width="1.5" PointX="34.375" PointY="32.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.FMSConfiguration" Width="1.5" PointX="34.375" PointY="9.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.PMSActivityInfo" Width="1.5" PointX="29.375" PointY="35.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.PartyInfoMaster" Width="1.5" PointX="34.375" PointY="14.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.VUUserDepartmentDetail" Width="1.5" PointX="31.375" PointY="35.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.VoucherInvoicePartyDetail" Width="1.5" PointX="3.375" PointY="36.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.DivisionRegisterInfo" Width="1.5" PointX="5.375" PointY="36.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.NomenclatureInfo" Width="1.5" PointX="36.375" PointY="10.25" />
+        <EntityTypeShape EntityType="NoidaPMSModel.DivisionAreaMaster" Width="1.5" PointX="3.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.BlockMaster" Width="1.5" PointX="11.375" PointY="4.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.SectorMaster" Width="1.5" PointX="13.375" PointY="4.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.VUWorkCodePMSBudgetBalance" Width="1.5" PointX="0.75" PointY="23.25" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ApprovalLimitRight" Width="1.5" PointX="8.375" PointY="22.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectInvoiceAssessment" Width="1.5" PointX="36.375" PointY="17.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectsInspectionInfo" Width="1.5" PointX="33.375" PointY="36.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectsMilestone" Width="1.5" PointX="37.375" PointY="0.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectMBHeader" Width="1.5" PointX="36.375" PointY="32.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectMBItemSummary" Width="1.5" PointX="16.375" PointY="37.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.ProjectMBMeasurement" Width="1.5" PointX="38.375" PointY="6.75" />
+        <EntityTypeShape EntityType="NoidaPMSModel.WorkMeasurementBook" Width="1.5" PointX="38.375" PointY="12.75" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,212 @@
+﻿@using NST.Noida.ERP.PMS.Models.BusinessModels
+@using NST.Noida.ERP.PMS.Common.Constants;
+@model NST.Noida.ERP.PMS.Models.BusinessModels.MasterDataConfigVM
+
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "Master Data Config";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    var api = ViewBag.ApiUrl;
+}
+@{
+
+    var menuID = MenuMaster.MasterDataManagement;
+    var IsEditUpdate = false;
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+
+        }
+    }
+}
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/General/ManageGeneralData/ManageMasterData">Manage Master Data</a></li></ol>');
+</script>
+
+<div id="masterDataConfig">
+    <section class="container-fluid flex-grow">
+        <!-- inner content wrapper starts here  -->
+        <div class="content-area">
+            <div class="row m-0">
+                <div class="col-12 mb-3 page-spcaing">
+                    <div class="page-title d-block bdr-btm-green">
+                        <h1 class="page-title text-uppercase mb-0 p-15 pt-4 pb-2">Manage Master Data</h1>
+                    </div>
+                </div>
+                <div class="col-12 page-spcaing">
+                    <div class="row m-0">
+                        <div class="col-md-3">
+                            <label>Configuration</label>
+                            @(Html.Kendo().DropDownListFor(model => model.config_Id)
+                                                                                                                        // .DataTextField("config_MasterDataTypeName")
+                                                                                                                        //.DataValueField("config_MasterDataTypeName")
+                                                                                                                        .OptionLabel("Select")
+                                                                                                                        //.Filter("contains")
+                                                                                                                        .DataSource(source =>
+                                                                                                                        {
+                                                                                                                            source.Custom()
+                                                                                                                                            //.ServerFiltering(true)
+                                                                                                                                            //.Type("aspnetmvc-WebApi") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                                                                                                                            .Transport(transport =>
+                                                                                                                                            {
+                                                                                                                                                transport.Read(read => read.Url(api + "General/GetMasterDataTypeNameList"));
+                                                                                                                                            }).Schema(schema =>
+                                                                                                                                                        {
+                                                                                                                                                            schema.Data("Data")
+                                                                                                                                                                        .Total("Total");
+                                                                                                                                                        }).PageSize(100);
+                                                                                                                        })
+                                                                                                                        .HtmlAttributes(new { style = "width:100%;" })
+                                                                                                                        .Events(m => m.Change("GetConfigDetails"))
+                            )
+                        </div>
+                        @*<div class="col-md-3">
+                            <label>Name</label>
+                            <input type="text" class="form-control rounded-0 mb-1" id="newMasterValue" />
+                        </div>
+                        <div class="col-md-3">
+                            @if (IsEditUpdate == true)
+                            {
+                                <button class="btn btn-custom btn-nxt mt-4" id="btnSave"> Save</button>}
+                        </div>*@
+                    </div>
+                    <div class="row m-0">
+                        <br />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div class="row m-0 col-12 page-spcaing">
+                <div class="col-md-12" id="masterDataConfigGrid">
+                    @(Html.Kendo().Grid<MasterDataConfigVM>()
+.Name("gridMasterData")
+.Columns(columns =>
+{
+    //columns.Bound(c => c.config_MasterDataId).Width(50).Title("S No.").ClientTemplate("#= renderNumber(data) #");
+    columns.Bound(c => c.config_MasterDataValue).Width(220).Title("Master Data Value");
+    //columns.Command(command =>
+    //{
+    //    command.Edit();
+    //    command.Destroy();
+    //}).Width(100).Title("Action").Visible(@IsEditUpdate);
+})
+//.Events(e => e.DataBound("onDataBound"))
+.Events(ev => ev.DataBound("resetRowNumber"))
+.Editable(editable =>
+{
+    editable.Mode(GridEditMode.InLine);
+    editable.DisplayDeleteConfirmation("The data associated with the Master Data Config will be lost. Are you sure you wish to delete? ");
+}
+)
+.Pageable(pageable =>
+{
+    pageable.Refresh(true);
+    pageable.PageSizes(new[] { 10, 20, 50, 100 });
+    pageable.Messages(messages => messages.Empty("No data found"));
+})
+.Sortable()
+.Scrollable()
+.Filterable(f => f.Operators(o => o.ForString(fs =>
+{
+    fs.Clear().Contains("Contains");
+    fs.DoesNotContain("Does not contain");
+    fs.IsEqualTo("Is Equal to");
+    fs.IsNotEqualTo("Not equal to");
+    fs.StartsWith("Starts with");
+    fs.EndsWith("Ends with");
+})))
+.Resizable(resize => resize.Columns(true))
+.HtmlAttributes(new { style = "height:500px;" })
+.DataSource(dataSource => dataSource
+.WebApi()
+.ServerOperation(true)
+.PageSize(20)
+.Model(model =>
+{
+    model.Id(p => p.config_MasterDataId);
+    model.Field(p => p.config_MasterDataId).Editable(false);
+})
+//.Destroy(update => update.Url(api + "General/DeleteConfigValue").Type(HttpVerbs.Post))
+//.Update(update => update.Url(api + "General/UpdateConfigValue"))
+.Read(read => read.Url(api + "General/GetAllConfigValuesByTypeName")
+.Data("masterValue")
+.Type(HttpVerbs.Get)
+))
+                    )
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<br />
+<script type="text/javascript">
+    var rowNumber = 0;
+
+    $(document).ready(function () {
+        //$("#masterDataConfigGrid").hide();
+        SetMenuAsSelected("Administration");
+    })
+
+    var api = '@ViewBag.ApiUrl';
+    function masterValue() {
+        return { masterDataType: $("#config_Id").data("kendoDropDownList").text() };
+    }
+
+    $("#btnSave").click(function () {
+        $("#loader").show();
+        var _masterDataType = $("#config_Id").data("kendoDropDownList").text();
+        var _newMasterValue = $("#newMasterValue").val();
+        var _config_Id = $("#config_Id").val();
+        if (_config_Id != '' && _masterDataType !='Select') {
+        if (_newMasterValue != '') {
+            $.ajax({
+                dataType: 'json',
+                type: 'Post',
+                contentType: 'application/json',
+                data: JSON.stringify({ config_MasterDataTypeName: _masterDataType, config_MasterDataValue: _newMasterValue, config_MasterDataId: _config_Id }),
+                url: api + "General/AddNewConfigValue",
+                success: function (data) {
+                    alertify.success('data saved successfully');
+                    $('#gridMasterData').data('kendoGrid').dataSource.read();
+                    $('#gridMasterData').data('kendoGrid').refresh();
+                    $("#newMasterValue").val('');
+
+                    $("#loader").hide();
+                },
+                error: function (objAjaxRequest, strError) {
+                    var respText = objAjaxRequest.responseText;
+                    $("#loader").hide();
+                }
+            });
+        } else {
+            $("#loader").hide();
+            alertify.error('enter name for config.');
+            }
+        } else {
+            $("#loader").hide();
+            alertify.error('select config name.');
+        }
+    })
+
+    function GetConfigDetails() {
+        $("#gridMasterData").data('kendoGrid').dataSource.read();
+    }
+
+    function renderNumber(data) {
+        return ++rowNumber;
+    }
+
+    function resetRowNumber(e) {
+        rowNumber = 0;
+    }
+</script>
+

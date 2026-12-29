@@ -1,0 +1,95 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "ManageSpecification";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Authority/Project/ManageDSR">Manage Estimation</a></li></ol>');
+</script>
+
+<style>
+    .k-grid-header {
+        padding-right: 0px !important;
+    }
+
+    .k-grid-content {
+        height: auto !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 p-0 pt-2 d-block" style="max-width:100%;flex:100% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2">Manage Specification</h1>
+                <div class="text-right d-inline-block float-right float-end pb-2">
+                    <a href="~/Authority/Project/Specification" target="_blank" class="btn btn-success btn-custom btn-submit btn-sm text-uppercase">Add Specification</a>
+                </div>
+            </div>
+            @*<div class="col-md-4 pt-2 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" />
+                    </div>
+                </div>
+            </div>*@
+        </div>
+    </div>
+    <div class="col-12 mb-3 p-0 tableoverflowhidden">
+        @(Html.Kendo().Grid<NST.Noida.ERP.PMS.Models.ProjectWorkSpecificationVM>()
+                            .Name("PartyKendoGrid")
+                            .Columns(columns =>
+                            {
+                                columns.Bound(e => e.Id).Hidden(true);
+                                columns.Bound(e => e.Division).Width(130).Title("Division");
+                                //columns.Bound(e => e.WorkName).Width(350).Title("Work Name");
+                                columns.Bound(e => e.DSRCode).Width(180).Title("DSR Code").Sortable(false).HtmlAttributes(new { style = "text-align:center;" });
+                                columns.Bound(e => e.WorkItem).Width(300).Title("Work Item");
+                                columns.Bound(e => e.Description).Width(220).Title("Description");
+                                columns.Bound(e => e.TotalItem).Width(100).Title("Total Item");
+                                columns.Bound(e => e.Length).Width(100).Title("Length");
+                                columns.Bound(e => e.Width).Width(100).Title("Width");
+                                columns.Bound(e => e.Height).Width(100).Title("Height");
+                                columns.Bound(e => e.Quantity).Width(100).Title("Quantity");
+                                columns.Bound(e => e.Unit).Width(100).Title("Unit");
+                                columns.Bound(e => e.StatusId).Width(100).Title("Status");
+                                columns.Bound(e => e.IsActive).Width(110).Title("Active");
+                                columns.Bound(e => e.ApproverId).Title("").Width(80);
+                    })
+                            .Pageable(pageable =>
+                            {
+                                pageable.Refresh(true);
+                                pageable.PageSizes(new[] { 10, 20, 50, 100 });
+                                pageable.ButtonCount(5);
+                                pageable.Input(true);
+                                pageable.Messages(messages => messages.Empty("No data found"));
+                            })
+                            .Sortable().Scrollable().Filterable().AutoBind(true)
+                            .Resizable(resize => resize.Columns(true))
+                            .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .ServerOperation(true)
+                            .PageSize(10)
+                            .Sort(m => m.Add("Id").Descending())
+                            .Model(model => model.Id(p => p.Id))
+                            .Read(read => read.Action("GetProjectWorkSpecificationAsDataSource", "Project", new { area = "Authority" }).Data("FilterSearchParameter"))
+                            .Group(g=>g.Add(x=>x.WorkName))
+                            )
+        )
+    </div>
+</div>
+
+<script>
+    SetMenuAsSelected("Project");
+
+    function FilterSearchParameter() {
+        return {};
+    }
+</script>

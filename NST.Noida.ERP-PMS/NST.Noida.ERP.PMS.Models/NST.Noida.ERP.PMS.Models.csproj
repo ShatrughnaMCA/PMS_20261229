@@ -1,0 +1,136 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2DCA7BBA-39EB-40FA-8080-9A86F7035204}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>NST.Noida.ERP.PMS.Models</RootNamespace>
+    <AssemblyName>NST.Noida.ERP.PMS.Models</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdminModel\ApplicationMaster.cs" />
+    <Compile Include="AdminModel\CurrentUserDetail.cs" />
+    <Compile Include="AdminModel\DepartmentMaster.cs" />
+    <Compile Include="AdminModel\MenuMaster.cs" />
+    <Compile Include="AdminModel\PMSLoginViewModel.cs" />
+    <Compile Include="AdminModel\UmApplicationMaster.cs" />
+    <Compile Include="AdminModel\UmDepartmentMaster.cs" />
+    <Compile Include="AdminModel\UmMenuMaster.cs" />
+    <Compile Include="AdminModel\UmRoleAppTran.cs" />
+    <Compile Include="AdminModel\UmRoleMasterTran.cs" />
+    <Compile Include="AdminModel\UmRoleModel.cs" />
+    <Compile Include="AdminModel\UmUserDepartmentTran.cs" />
+    <Compile Include="AdminModel\UmUserMaster.cs" />
+    <Compile Include="AdminModel\UmUserMasterRole.cs" />
+    <Compile Include="Authority\PartyInfoViewModel.cs" />
+    <Compile Include="Authority\ProjectInformationViewModel.cs" />
+    <Compile Include="Authority\ProjectInvoiceViewModel.cs" />
+    <Compile Include="Authority\WorkAndSupplyOrderViewModel.cs" />
+    <Compile Include="BusinessModels\ApprovedRejectCommentVM.cs" />
+    <Compile Include="BusinessModels\BankMasterVM.cs" />
+    <Compile Include="BusinessModels\BlockVM.cs" />
+    <Compile Include="BusinessModels\BranchMasterVM.cs" />
+    <Compile Include="BusinessModels\COACategoryMasterVM.cs" />
+    <Compile Include="BusinessModels\COALedgerDetailVM.cs" />
+    <Compile Include="BusinessModels\ConfigurationVM.cs" />
+    <Compile Include="BusinessModels\DivisionMasterVM.cs" />
+    <Compile Include="BusinessModels\ProjectReportVM.cs" />
+    <Compile Include="BusinessModels\VillageVM.cs" />
+    <Compile Include="BusinessModels\PartyMasterVM.cs" />
+    <Compile Include="BusinessModels\ContractorVM.cs" />
+    <Compile Include="BusinessModels\ContractorWithPDFVM.cs" />
+    <Compile Include="BusinessModels\DashBoardChartsVM.cs" />
+    <Compile Include="BusinessModels\DepartmentVM.cs" />
+    <Compile Include="BusinessModels\InvoiceDetailVM.cs" />
+    <Compile Include="BusinessModels\InvoiceHeaderVM.cs" />
+    <Compile Include="BusinessModels\MasterDataConfigVM.cs" />
+    <Compile Include="BusinessModels\NegotiationRateVM.cs" />
+    <Compile Include="BusinessModels\OverviewStatusDetailVM.cs" />
+    <Compile Include="BusinessModels\PaymentReportModel.cs" />
+    <Compile Include="BusinessModels\PIMSUserVM.cs" />
+    <Compile Include="BusinessModels\ProjectClosureVM.cs" />
+    <Compile Include="BusinessModels\ProjectImageVM.cs" />
+    <Compile Include="BusinessModels\ProjectInfoVM.cs" />
+    <Compile Include="BusinessModels\ProjectInfo_NITVM.cs" />
+    <Compile Include="BusinessModels\ProjectInfo_TeamVM.cs" />
+    <Compile Include="BusinessModels\ProjectMaster.cs" />
+    <Compile Include="BusinessModels\ProjectMilestoneTasksVM.cs" />
+    <Compile Include="BusinessModels\ProjectMilestoneVariationVM.cs" />
+    <Compile Include="BusinessModels\ProjectMileStoneVM.cs" />
+    <Compile Include="BusinessModels\ProjectOverViewImageVM.cs" />
+    <Compile Include="BusinessModels\ProjectOverViewsVM.cs" />
+    <Compile Include="BusinessModels\ProjectRiskVM.cs" />
+    <Compile Include="BusinessModels\ProjectSubCategoryVM.cs" />
+    <Compile Include="BusinessModels\ProjectTaskVM.cs" />
+    <Compile Include="BusinessModels\pro_ApprovedLogHistoryVM.cs" />
+    <Compile Include="BusinessModels\pro_Tran_NITVM.cs" />
+    <Compile Include="BusinessModels\pro_Tran_ProjectVM.cs" />
+    <Compile Include="BusinessModels\pro_Tran_ScopeOfWorkVM.cs" />
+    <Compile Include="BusinessModels\pro_Tran_WorkCodeVM.cs" />
+    <Compile Include="BusinessModels\SectorVM.cs" />
+    <Compile Include="BusinessModels\StateMasterVM.cs" />
+    <Compile Include="BusinessModels\StatusVM.cs" />
+    <Compile Include="BusinessModels\TentativeVariationVM.cs" />
+    <Compile Include="BusinessModels\WorkCircleDetailsVM.cs" />
+    <Compile Include="BusinessModels\WorkCircleMasterVM.cs" />
+    <Compile Include="BusinessModels\WorkCircleVM.cs" />
+    <Compile Include="BusinessModels\WorkCodeVM.cs" />
+    <Compile Include="Common\CommonViewModel.cs" />
+    <Compile Include="Common\DocumentNomenclatureVM.cs" />
+    <Compile Include="Common\DocumentNumberingSchemeVM.cs" />
+    <Compile Include="Common\FinancialYearVM.cs" />
+    <Compile Include="Common\UploadedFile.cs" />
+    <Compile Include="Common\USP_InformationViewModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Reports\ProjectMilestoneTaskReportModel.cs" />
+    <Compile Include="Reports\ProjectReportVM.cs" />
+    <Compile Include="Reports\USPReportsModel.cs" />
+    <Compile Include="Reports\ViewReportsModel.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

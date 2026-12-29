@@ -1,0 +1,60 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .jumbotron{
+        position: absolute !important;
+        border-radius: 0 !important;
+        min-width: 180px !important;
+        text-align: center !important;
+        text-transform: uppercase;
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0" id="breadCrumb">
+        <ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">
+            <li class="breadcrumb-item"><a href="/Home/">Home</a></li>
+            <li class="breadcrumb-item active"><a href="/Authority/Setup/">Setup</a></li>
+        </ol>
+    </div>
+</div>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block pb-0 pr-3">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2 pb-2">Master data Setup</h1>
+            <div class="text-right d-inline-block float-right">
+
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-2">
+                <a class="jumbotron" href="/Authority/Setup/ManageConfiguration">Configuration</a>
+            </div>
+            <div class="col-md-2">
+                <a class="jumbotron" href="/Authority/Setup/ManageWorkcode">WorkCode</a>
+            </div>
+            <div class="col-md-2">
+                <a class="jumbotron" href="/Authority/Setup/ManageParty">Manage Party</a>
+            </div>
+            <div class="col-md-2">
+                <a class="jumbotron" href="/Authority/Project/ManageSpecification">Specification</a>
+            </div>
+            @*<div class="col-md-2">
+                <a class="jumbotron" href="/Authority/Setup/SectorVillage">Sectors & Villages</a>
+            </div>*@
+            <div class="col-md-2">
+                <a class="jumbotron" href="/Authority/Setup/ChangePassword">Change Password</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    SetMenuAsSelected("Setup");
+</script>

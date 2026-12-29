@@ -1,0 +1,313 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+@Scripts.Render("~/bundles/TentativeVariation")
+@using NST.Noida.ERP.PMS.Common.Constants;
+@{
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var projectType = ViewBag.ProjectType;
+}
+@{
+    var APIUrl = ViewBag.ApiUrl;
+    //var APIUrl = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["ApiUrl"]) ? ConfigurationManager.AppSettings["ApiUrl"] : string.Empty;
+}
+@{
+
+    var menuID = MenuMaster.TentativeVariation;
+    var IsEditUpdate = false; var loginUserId = 0; var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+
+<div id="TenTativeDiv">
+
+    <form id="tentativeVariation">
+        <div class="row mx-0">
+            <div class="col-12 mb-3 ">
+                <div class="d-block bdr-btm-green pb-1 pr-3">
+                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Tentative Variation</h2>  @*/ Hurdle*@
+                </div>
+            </div>
+            <div class="col-4">
+                <label>Variation Amount</label>
+                <input maxlength="15" class="form-control rounded-0 mb-1 validate[custom[price], min[1], maxSize[15]]" type="text" data-bind="value:variationKOVM.TentativeVariationData().pro_VariationAmount" />
+            </div>
+            <div id="ApprovedBy" class="col-4">
+                <label class="required">To be Approved By</label>
+                <div class="k-content">
+                    <label type="hidden" class="full-width" data-bind="value: variationKOVM.TentativeVariationData().pro_Variation_Approved_By" />
+                    <input id="projectDriven" 
+                           class="form-control full-width rounded-0 mb-1 " 
+                           data-bind="kendoDropDownList: { data: variationKOVM.ProjectVariationApprovedByList, dataTextField: 'text', dataValueField: 'id',value: variationKOVM.TentativeVariationData().pro_Variation_Approved_By,  optionLabel : 'Choose Approver'}" />
+                </div>
+            </div>
+            
+            <div class="col-4">
+                <label>Project Extended Date of Completion</label>
+                <div type="hidden" class="validate[custom[date],funcCall[checkUpdateExtendeddDate[$this.id]]]" data-bind="value: variationKOVM.TentativeVariationData().pro_Extended_Date_Completion()!=null? moment(variationKOVM.TentativeVariationData().pro_Extended_Date_Completion()).format('DD-MM-YYYY'):variationKOVM.TentativeVariationData().pro_Extended_Date_Completion(), attr: { id: 'Extended_Date_Completion_' + '1' }">
+                    <div class="k-content" data-provide="datepicker">
+                        <input id="projectStartDate" class="full-width" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: variationKOVM.TentativeVariationData().pro_Extended_Date_Completion, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-4">
+                <label>Date of Initiation</label>
+                <div type="hidden" class="validate[custom[date]" data-bind="value: variationKOVM.TentativeVariationData().pro_Variation_Initiation_Date()!=null? moment(variationKOVM.TentativeVariationData().pro_Variation_Initiation_Date()).format('DD-MM-YYYY'):variationKOVM.TentativeVariationData().pro_Variation_Initiation_Date(), attr: { id: 'Variation_Initial_Date_' + '1' }">
+                    <div class="k-content" data-provide="datepicker">
+                        <input id="TentativeInitiation" class="full-width" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: variationKOVM.TentativeVariationData().pro_Variation_Initiation_Date, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="row mx-0 mt-3">
+            <div class="col-12 text-center page-spacing">
+                <div class="btn-wrap pb-3">
+                    @*<input id="btn-prjct-bck" type="button" value="Back" class="btn btn-custom btn-bck di-none" />*@
+                    <input type="button" value="Cancel" data-bind="click:variationKOVM.btnCancel" class="btn btn-custom btn-cancel" />
+                    <input type="button" id="btnVariationSave" value="Save As Draft" class="btn btn-custom btn-submit" data-bind="click : variationKOVM.SaveVariation" />
+                    <input type="button" id="btnVariationSubmit" value="Submit" class="btn btn-custom btn-submit"/> @*data-bind="click : variationKOVM.SubmitVariation" />*@
+                    <input type="button" id="btnApprovedTentative" data-toggle="modal" data-target="#ApprovedPopUpTentative" value="Approve" class="btn btn-custom btn-submit" data-bind="click : variationKOVM.btnApprove" />
+                    <input type="button" id="btnRejectTentative" data-toggle="modal" data-target="#ApprovedPopUpTentative" value="Reject" class="btn btn-custom btn-submit" data-bind="click : variationKOVM.btnReject" />
+                </div>
+            </div>
+        </div>
+
+
+    </form>
+
+    <div class="row">
+        <div class="col-sm-8 col-sm-offset-4">
+            <div class="modal fade" id="ApprovedPopUpTentative" role="dialog">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="modal-dialog modal-md">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    @*<h4 class="modal-title">Select Approver (s)</h4>*@
+                                    <label>Remark</label>
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                </div>
+                                <div class="modal-body" style="overflow: auto;">
+                                    <div class="forms">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <textarea class="form-control closure-txtarea rounded-0 mb-2 validate[maxSize[500]" data-bind="value: variationKOVM.TentativeVariationData().Remark"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mx-0 mt-3">
+                                        <div class="col-12 text-center page-spacing">
+                                            <div class="btn-wrap pb-3">
+                                                <input type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" />
+                                                <input type="button" value="Save" class="btn btn-custom btn-submit" data-bind="click:variationKOVM.saveTentativeRemark" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mx-0 mt-3">
+                                        <div class="col-12 text-center page-spacing">
+                                            <a href="" data-toggle="modal" data-target="#AllRemarksPopUpVariation">View Previous Remarks</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="AllRemarksPopUpVariation" role="dialog">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1>Previous Remark</h1>
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+                        <div class="modal-body" style="overflow: auto;">
+
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    @*@{ Html.RenderPartial("_AllProjectRemarks");}*@
+
+                                    <div class="col-md-12 my-3">
+                                        @(Html.Kendo().Grid<ApprovedRejectCommentVM>()
+                                                                                                                             .Name("gridRemarksDataVariation")
+                                                                                                                             .Columns(columns =>
+                                                                                                                             {
+                                                                                                                                 columns.Bound(c => c.Remark).Width(120).Title("Remark").Filterable(true);
+                                                                                                                                 columns.Bound(c => c.ApproveDate).Width(110).Title("Date").ClientTemplate("#= kendo.toString(ApproveDate==null?'':ApproveDate, \"dd-MMM-yyyy\") #");
+                                                                                                                             })
+                                                                                                                             .Pageable(pageable =>
+                                                                                                                             {
+                                                                                                                                 pageable.Refresh(true);
+                                                                                                                                 pageable.PageSizes(new[] { 10, 20, 50, 100 });
+                                                                                                                                 pageable.Messages(messages => messages.Empty("No data found"));
+                                                                                                                             })
+                                                                                                                             .Sortable()
+                                                                                                                             .Scrollable()
+                                                                                                                             .Filterable(f => f.Operators(o => o.ForString(fs =>
+                                                                                                                             {
+                                                                                                                                 fs.Clear().Contains("Contains");
+                                                                                                                                 fs.DoesNotContain("Does not contain");
+                                                                                                                                 fs.IsEqualTo("Is Equal to");
+                                                                                                                                 fs.IsNotEqualTo("Not equal to");
+                                                                                                                                 fs.StartsWith("Starts with");
+                                                                                                                                 fs.EndsWith("Ends with");
+                                                                                                                             })))
+                                                                                                                             .Resizable(resize => resize.Columns(true))
+                                                                                                                             .HtmlAttributes(new { style = "height:405px;" })
+                                                                                                                             .DataSource(dataSource => dataSource
+                                                                                                                             .WebApi()
+                                                                                                                             .ServerOperation(true)
+                                                                                                                             .PageSize(10)
+                                                                                                                             .ServerOperation(false)
+                                                                                                                             .Model(model =>
+                                                                                                                             {
+                                                                                                                                 model.Id(p => p.ApproveLog_Id);
+                                                                                                                             })
+                                                                                                                             .Read(read => read.Url(APIUrl + "/Project/ApproveRejectComments").Data("ProjectIdWiseRemark")
+
+                                                                                                                                 //.Data("AdditionalValue")
+                                                                                                                                 .Type(HttpVerbs.Get)
+                                                                                                                                 ))
+                                        )
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<script type="text/javascript">
+    var variationKOVM = new TentativeVariationKOVM();
+    ko.cleanNode(document.getElementById("TenTativeDiv"));
+    ko.applyBindings(variationKOVM, document.getElementById("TenTativeDiv"));
+
+    $("#btnVariationSave").click(function ()
+    {
+             var mycodition = true; var roleType = '@RoleType';
+            var vglobalCreateBy = $("#hdnCreatedBy").val();
+            var vgloablLoginUserId = $("#hdnLoginUserId").val();
+
+            var selectedValue = $("#projectDriven").val();
+
+            variationKOVM.UserType(roleType);
+            if (roleType == 'A')
+            {
+                variationKOVM.IsWork(true);
+                variationKOVM.SaveVariationAdmin();
+            }
+            else
+            {
+                if (selectedValue == "0" || selectedValue == undefined || selectedValue == "") {
+                    alertify.success("Select approved by from list."); //Data saved successfully
+                    variationKOVM.IsWork(false);
+                    return false;
+                }
+                else {
+                    variationKOVM.IsWork(true);
+                    variationKOVM.SaveVariation();
+                }
+            }
+
+    })
+
+    $("#btnVariationSubmit").click(function ()
+    {
+             var mycodition = true; var roleType = '@RoleType';
+            var vglobalCreateBy = $("#hdnCreatedBy").val();
+            var vgloablLoginUserId = $("#hdnLoginUserId").val();
+
+            var selectedValue = variationKOVM.TentativeVariationData().pro_Variation_Approved_By();
+
+            variationKOVM.UserType(roleType);
+            if (roleType == 'A')
+            {
+                variationKOVM.IsWork(true);
+                variationKOVM.TentativeVariationData().pro_Variation_Approved_By(vgloablLoginUserId);
+                variationKOVM.SubmitVariationAdmin();
+            }
+            else
+            {
+                if (selectedValue == "0" || selectedValue == undefined || selectedValue == "") {
+                    alertify.success("Select approved by from list."); //Data saved successfully
+                    variationKOVM.IsWork(false);
+                    return false;
+                }
+                else {
+                    variationKOVM.IsWork(true);
+                    variationKOVM.SubmitVariation();
+                }
+            }
+
+    })
+
+
+    $(document).ready(function () {
+        $("#gridRemarksDataVariation").data("kendoGrid").wrapper.find(".k-grid-header-wrap").off("scroll.kendoGrid");
+        $("#tentativeVariation").validationEngine({});
+
+        var projectid = $("#hdnProjectId").val();
+        variationKOVM.projectID(projectid);
+
+        // 22 jan 2019
+        var _UserID = LoggedIn_userId != null && LoggedIn_userId != '' ? parseInt(LoggedIn_userId) : 0;
+        if (_UserID > 0) {
+            variationKOVM.getPimsUsersData(_UserID, _appid);
+        }// 22 jan 2019
+        $("#btnVariationSubmit").hide();
+
+         var mycodition = true; var roleType = '@RoleType';
+         var vglobalCreateBy = $("#hdnCreatedBy").val();
+         var vgloablLoginUserId = $("#hdnLoginUserId").val();
+        if (roleType == 'A')
+        {
+            $("#ApprovedBy").hide();
+        }
+    });
+
+    function _EnabledDisabledButton() {
+        var approvedby = $("#projectDriven").val();
+        var mycodition = true; var roleType = '@RoleType';
+        var vglobalCreateBy = $("#hdnCreatedBy").val();
+        var vgloablLoginUserId = $("#hdnLoginUserId").val();
+
+
+        if (vglobalCreateBy == vgloablLoginUserId && roleType=='A')
+        {
+            variationKOVM.TentativeVariationData().ApprovedBy(vgloablLoginUserId);
+            $("#btnVariationSubmit").show();
+        }
+        else
+        {
+            if (approvedby == 0)
+            {
+            $("#btnVariationSubmit").hide();
+        }
+            else {
+                $("#btnVariationSubmit").show();
+            }
+        }
+    }
+
+</script>

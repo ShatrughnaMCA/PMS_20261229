@@ -1,0 +1,199 @@
+﻿
+@{
+    ViewBag.Title = "Manage Work Progress";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Scripts.Render("~/bundles/ProjectStatus")
+@Scripts.Render("~/bundles/commonjs")
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/ProjectStatus/ManageProjectStatus">Project Status</a></li></ol>');
+</script>
+
+<section class="container-fluid flex-grow">
+    <!-- inner content wrapper starts here  -->
+    <div class="content-area">
+        <div class="row m-0">
+            <div class="col-12 page-spcaing" id="projectStatusHead">
+                <div class="d-block bdr-btm-green pb-1 pr-3">
+                    <h1 class="page-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2">Manage Work Progress</h1>
+                </div>
+            </div>
+        </div>
+        <div id="PartialView" class="col-12 page-spcaing">
+            @Html.Partial("~/Areas/General/Views/Shared/ProjectPMS_PartialView.cshtml")
+        </div>
+
+        <div id="projectStatus">
+            <form id="projectStatusFormID" method="post" action="submit.action">
+                <div class="row mt-4 mx-0">
+                    <div class="col-12 page-spcaing mb-3" id="projectStatus_Charts">
+                        <div class="row m-0">
+                            <div class="col-4 pr-2">
+                                <h2 class="sub-title bdr-btm-green pb-2 ">Milestone Progress</h2>
+                                <div id="chart_div"></div>
+                            </div>
+                            <div class="col-4 pl-2">
+                                <h2 class="sub-title bdr-btm-green pb-2">Time Duration Progress</h2>
+                                <div id="time_duration"></div>
+                            </div>
+                            <div class="col-4 pl-2">
+                                <h2 class="sub-title bdr-btm-green pb-2">Milestone Work Percentage</h2>
+                                <div id="milestone_percentage"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 page-spcaing mb-3">
+                        <div class="k-content">
+                            <span id="ErrorMsg" class="float-right col-sm-3"></span>
+                            <div id="projectStatusGrid" class="custom-grid" data-bind="kendoGrid: {
+                         data: $root.ProjectStatusList,
+                          columns: [
+                                { field: 'mil_Name()', title: 'Milestone Name', width: '10%' },
+                                { field: 'mil_StartDate()', title: 'Start Date', width: '10%' },
+                                { field: 'mil_EndDate()', title: 'End Date', width: '10%' },
+                                { field: 'mil_ActualWorkPercentage()', title: '% of Total Work', width: '10%' },
+                                { field: 'mil_InspectedDate()' , title: 'Inspected Date', width: '10%' },
+                                { field: 'mil_InspectedStatus()' , title: 'Inspected Status', width: '10%' },
+                                { field: 'mil_CompletionPercentage_Name()' , title: 'Completion (In %)', width: '10%' },
+                                { field: 'mil_InspectedBy_Name()' , title: 'Inspected By', width: '10%' },
+                                { field: 'mil_Remarks()' , title: 'Remarks', width: '10%' },
+                                { title: 'Actions', width: '10%' },
+                         ],
+                         rowTemplate: 'rowTmpl',
+                         useKOTemplates: true ,
+                         scrollable: true,
+                         filterable: true,
+                         sortable: true,
+                         pageable: { pageSize: 5 } }"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 text-center page-spacing">
+                    <div class="btn-wrap pb-3">
+                        <input type="submit" data-bind="click:$root.btnCancel" value="Cancel" class="btn btn-custom btn-cancel" />
+                        <input type="submit" data-bind="click:$root.btnSubmit" value="Save" class="btn btn-custom btn-submit" />
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- inner content wrapper ends here  -->
+</section>
+
+<!-- Api Url -->
+<script type="text/javascript">
+    var api = APIUrl;
+    var assignedTo_MasterType = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeName.AssignedTo';
+    var mil_Completion_Percentage_MasterType = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeName.MIL_Completion_Percentage';
+    var mil_IStatus_MasterType = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeName.MIL_IStatus';
+    var inpectedStatus_Completed = '@NST.Noida.ERP.PMS.Common.Constants.MilestoneInspectedStatus.completed';
+    var milestoneProgress_Id = 'chart_div';
+    var milestoneTimeProgress_Id = 'time_duration';
+    var milestonePercentage_Id = 'milestone_percentage';
+</script>
+
+<script id="rowTmpl" type="text/html">
+    <tr data-bind="visible:mil_IsEdited()!='deleted'">
+        <td>
+            <label data-bind="visible:false,value:isClosedTask(), attr: { id: 'isClosedTask_' + mil_Id() }"></label>
+            <span class="truncate" data-toggle="tooltip" data-placement="top" data-bind="text:mil_Name, visible : true,attr:{title:mil_Name()}"></span>
+        </td>
+        <td>
+            <div id="" style="visibility:hidden" data-bind="value:mil_StartDate()!=null?moment(mil_StartDate()).format('DD-MM-YYYY'):mil_StartDate, attr: { id: 'StartDate_' + mil_Id() }" />
+            <label data-bind="text:moment(mil_StartDate()).format('DD-MMM-YYYY'),visible: true"></label>
+        </td>
+        <td>
+            <label data-bind="text:moment(mil_EndDate()).format('DD-MMM-YYYY'),visible: true"></label>
+        </td>
+        <td>
+            <span data-bind="text: mil_TotalWorkPercentage, visible: false"></span>
+            <span data-bind="text: mil_ActualWorkPercentage, visible: true"></span>
+        </td>
+        <td>
+            <div id="" class="" style="visibility:hidden" data-bind="value:mil_InspectedDate()!=null? moment(mil_InspectedDate()).format('DD-MM-YYYY'):mil_InspectedDate(), attr: { id: 'inspectedDate_' + mil_Id()  },css:{ 'validate[required,custom[date],funcCall[checkDateRange_date[StartDate]]]': mil_IsDone()==true }" />
+            <div class="input-group date " data-provide="datepicker" data-bind="visible: mil_IsDone()==true">
+                <input class="rounded-0 datepicker" type="datetime" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: { value: mil_InspectedDate, format: 'dd-MMM-yyyy' } " />
+            </div>
+            <span data-bind="if:mil_InspectedDate()!=null">
+                <label data-bind="visible:mil_IsDone()!=true,text:moment(mil_InspectedDate()).format('DD-MMM-YYYY')"></label>
+            </span>
+        </td>
+        <td>
+            <div style="visibility:hidden" class="" data-bind="value: mil_InspectedStatus,css:{ 'validate[required]': mil_IsDone()==true }, attr: { id: 'mil_InspectedStatus_' + mil_Id()  }" />
+            <div class="k-content" data-bind="visible: mil_IsDone()==true">
+                <input class="form-control rounded-0 col-md-12" style="width:85px"  data-bind="kendoDropDownList: { dataTextField: 'Text', dataValueField: 'Value', data: $root.MilestoneInspectedStatusList(), value: mil_InspectedStatus, optionLabel:'select' }" />
+            </div>
+            <label data-bind="visible:mil_IsDone()!=true,text:mil_InspectedStatus_Name()"></label>
+        </td>
+        <td>
+            <div style="visibility:hidden" class="" data-bind="value: mil_CompletionPercentage,css:{ 'validate[required]': mil_IsDone()==true }, attr: { id: 'mil_CompletionPercentage_' + mil_Id()  }" />
+            <div class="k-content " data-bind="visible: mil_IsDone()==true">
+                <input class="form-control rounded-0 col-md-12" style="width:85px" data-bind="kendoDropDownList: { dataTextField: 'Text', dataValueField: 'Value', data: $root.MilestoneCompletionPercentageList(), value: mil_CompletionPercentage, optionLabel:'select' }" />
+            </div>
+            <label data-bind="visible:mil_IsDone()!=true,text:mil_CompletionPercentage_Name()"></label>
+        </td>
+        <td>
+            <div style="visibility:hidden" class="" data-bind="value: mil_InspectedBy,css:{ 'validate[required]': mil_IsDone()==true }" />
+            <div class="k-content " data-bind="visible: mil_IsDone()==true">
+                <input class="form-control rounded-0 col-md-12" style="width:85px" data-bind="kendoDropDownList: { dataTextField: 'Text', dataValueField: 'Value', data: $root.MilestoneInspectedBy(), value: mil_InspectedBy,optionLabel:'select' }" />
+            </div>
+            <label data-bind="visible:mil_IsDone()!=true,text:mil_InspectedBy_Name()"></label>
+        </td>
+        <td>
+            <textarea rows="1" data-bind="visible:mil_IsDone()==true,value:mil_Remarks" class="form-control rounded-0 validate[maxSize[50]]"></textarea>
+            <label class="truncate" data-toggle="tooltip" data-placement="top" data-bind="visible:mil_IsDone()!=true,text:mil_Remarks(),attr:{title:mil_Remarks()}"></label>
+        </td>
+        <td class="action">
+            <span data-bind="visible:mil_InspectedStatus()!=inpectedStatus_Completed">
+                <a class="edit" data-icon="edit" data-bind="visible:mil_IsDone()!=true,click:$root.savetask"></a>
+            </span>
+            <a class="" data-icon="cancel" data-bind="visible:mil_IsDone()==true,click:$root.removeTask"></a>
+        </td>
+    </tr>
+</script>
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        SetMenuAsSelected("ProjectStatus");
+        $("#projectStatusFormID").validationEngine();
+        google.charts.load('current', { packages: ['corechart', 'bar'] });
+        $("#projectStatus_Charts").hide();
+    });
+
+    var completion_percentage_100 = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeID.completion_percentage_100';
+    var milestoneInspectedStatus_completed = '@NST.Noida.ERP.PMS.Common.Constants.MilestoneInspectedStatus.completed';
+
+    var checkCompletionPercentage = function (field, rules, i, options) {
+        var _completion = rules[i + 2];
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var milIndex = name[2]; // Get ID
+            if (milIndex != '') {
+                var completionPercentage = (jQuery("#" + _completion + "_" + milIndex).val());
+                var isClosedTask = $("#isClosedTask_" + milIndex).val();
+                var completionStatus = (field.val());
+
+                if (completionStatus == milestoneInspectedStatus_completed) {
+                    if (isClosedTask == false) {
+                        return "close all tasks for this milestone."
+                    }
+                    if (completionPercentage!=completion_percentage_100) {
+                        return "completion should be equal to 100% to complete a milestone."
+                    }
+                }
+            }
+        }
+    };
+
+    var projectStatusKOVM = new ProjectStatusKOVM();
+    ko.cleanNode(document.getElementById("projectStatus"));
+    ko.applyBindings(projectStatusKOVM, document.getElementById("projectStatus"));
+
+</script>
+
+@Scripts.Render("~/bundles/multiseriesChart")

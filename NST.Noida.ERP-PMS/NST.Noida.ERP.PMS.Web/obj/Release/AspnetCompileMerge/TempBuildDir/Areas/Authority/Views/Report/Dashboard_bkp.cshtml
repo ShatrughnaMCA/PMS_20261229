@@ -1,0 +1,153 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Models
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var api = ViewBag.ApiUrl;
+}
+<style>
+    .hyperlink {
+        color: blue;
+        cursor: pointer;
+    }
+
+    .k-grid .k-grid-header .k-header .k-link {
+        overflow: visible !important;
+        white-space: normal !important;
+        text-align: center;
+    }
+
+    .k-grid tr td {
+        text-align: center;
+    }
+
+    .head_cls {
+        color: white;
+    }
+</style>
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Report/Report/ProjectReport">Project Report</a></li></ol>');
+</script>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block pb-0 pr-3">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2 pb-2">Dashboard</h1>
+            <div class="text-right d-inline-block float-right">
+
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <input type="hidden" id="Category_Id" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 my-3" style="">
+                @(Html.Kendo().Grid<WebAppProjectReportVM>()
+                        .Name("gridMasterData")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(c => c.WorkCircleId).Hidden(true);
+                            columns.Bound(c => c.WorkCircleName).Title("Department").ClientTemplate("<label style='font-weight:bold;'>#= WorkCircleName #</label>").ClientFooterTemplate("Total Count:");
+                            columns.Bound(c => c.WorkCircleCount).Title("Total Project").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= WorkCircleId #,1,\"#= WorkCircleName #\")'>#= WorkCircleCount #</label>").ClientFooterTemplate("#=sum#").HeaderHtmlAttributes(new { style = "background-color:aqua;" }); //1
+                            columns.Bound(c => c.projectOnClosed).Title("Closed Project").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= WorkCircleId #,2,\"#= WorkCircleName #\")'>#= projectOnClosed #</label>").ClientFooterTemplate("#=sum#").HeaderHtmlAttributes(new { style = "background-color:greenyellow;" }); //2
+                            columns.Bound(c => c.DelayedProject).Title("Delayed Project").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= WorkCircleId #,3,\"#= WorkCircleName #\")'>#= DelayedProject #</label>").ClientFooterTemplate("#=sum#").HeaderHtmlAttributes(new { style = "background-color:orange;" }); //3
+                            columns.Bound(c => c.LatestInspection).Title("Latest Inspected Project").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= WorkCircleId #,4,\"#= WorkCircleName #\")'>#= LatestInspection #</label>").ClientFooterTemplate("#=sum#").HeaderHtmlAttributes(new { style = "background-color:lawngreen;" }); //4
+                            columns.Bound(c => c.NonInspectedProjects).Title("Non Inspected Project").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= WorkCircleId #,5,\"#= WorkCircleName #\")'>#= NonInspectedProjects #</label>").ClientFooterTemplate("#=sum#").HeaderHtmlAttributes(new { style = "background-color:yellow;" }); //5
+                            columns.Bound(c => c.PendingStatus).Title("Pending Project").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= WorkCircleId #,6,\"#= WorkCircleName #\")'>#= PendingStatus #</label>").ClientFooterTemplate("#=sum#").HeaderHtmlAttributes(new { style = "background-color:red;" }); //6
+                            columns.Bound(c => c.projectOnHold).Title("project On Hold").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= WorkCircleId #,7,\"#= WorkCircleName #\")'>#= projectOnHold #</label>").ClientFooterTemplate("#=sum#").HeaderHtmlAttributes(new { style = "background-color:orangered;" });//7
+                        })
+                        .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .ServerOperation(true)
+                            .Read(read => read.Action("GetAllProjectsReportTotalCount", "Report",new { area="Report"}))
+                            .Aggregates(aggregates =>
+                            {
+                                aggregates.Add(p => p.WorkCircleCount).Sum();
+                                aggregates.Add(p => p.projectOnClosed).Sum();
+                                aggregates.Add(p => p.DelayedProject).Sum();
+                                aggregates.Add(p => p.LatestInspection).Sum();
+                                aggregates.Add(p => p.NonInspectedProjects).Sum();
+                                aggregates.Add(p => p.PendingStatus).Sum();
+                                aggregates.Add(p => p.projectOnHold).Sum();
+                            })
+                        )
+                )
+
+            </div>
+        </div>
+        <div class="row m-0" id="projectDetails_row">
+            <div class="col-12">
+                <div class="d-block bdr-btm-green pb-1 pr-3">
+                    <h1 class="page-title d-inline-block text-uppercase mb-0 p-15 pt-4 pb-2" id="detailHeading">Project Details</h1>
+                </div>
+            </div>
+        </div>
+        <div class="row" id="ProjectDetailCatWise">
+            <div class="col-12 my-3">
+                <input type="hidden" id="hdType" />
+                @(Html.Kendo().Grid<ProjectViewModel>()
+                    .Name("gridDetailProject")
+                    .Columns(columns =>
+                    {
+                        columns.Bound(c => c.pro_ProjectId).Hidden(true);
+                        columns.Bound(c => c.ProjectName).Title("Project").Width(400).ClientTemplate("<a href='javascript: void(0);' onclick=\"ViewProject(event,'#= pro_ProjectId#');\">#= ProjectName #</a>");
+                        columns.Bound(c => c.StartDate).Width(110).Title("Start Date").Format("{0:dd-MMM-yyyy}");
+                        columns.Bound(c => c.EndDate).Width(140).Title("Completion Date").Format("{0:dd-MMM-yyyy}");
+                        columns.Bound(c => c.VendorName).Width(200).Title("Contractor");
+                        columns.Bound(c => c.is_Draft_Name).Width(70).Title("Type");
+                        columns.Bound(c => c.pro_Status_Name).Width(70).Title("Status");//.ClientTemplate("#if(pro_Status_Name == 'active' && is_Draft_Name != 'Rejected'){# <span class='badge badge-success white' >Active</span> #}else if(pro_Status_Name == 'monitored' && is_Draft_Name != 'Rejected'){# <span class='badge badge-warning white' >Monitored</span> #}else if(pro_Status_Name == 'Under Tender Process' && is_Draft_Name != 'Rejected'){# <span class='badge badge-info white' >Tentative</span> #}else if(pro_Status_Name == 'closed'){# <span class='badge badge-danger white' >Closed</span> #}else{# <span class='badge badge-danger white' >Closed</span> #}#");
+                    })
+                    .Pageable(pageable => pageable.Refresh(true))
+                    .DataSource(dataSource => dataSource
+                        .Ajax()
+                        .ServerOperation(true)
+                        .PageSize(10)
+                        .Read(read => read.Action("GetProjectReportByWorkCircle", "Report",new { area="Report"}).Data("AdditionalValue"))
+                    )
+                )
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#ProjectDetailCatWise').hide();
+        $('#projectDetails_row').hide();
+    });
+    function ChangeGrid() {
+        $('#gridMasterData').data('kendoGrid').dataSource.read();
+    }
+    function AdditionalValue() {
+        return {
+            CircleCodeUID: $('#Category_Id').val(),
+            ActionType: $('#hdType').val()
+        }
+    }
+
+    function AdditionalValueII() {
+        return {
+            categoryId: 93
+        };
+    }
+    function ViewProject(evt, Id) {
+        // evt.preventDefault();
+        window.location = '@Url.Action("ViewProject", "Project", new { Area = "Project" })/' + Id;
+    }
+    function ProjectDetailsByCatId(catId, type, cat_Name) {
+        $('#Category_Id').val(catId);
+        $('#hdType').val(type);
+        $('#gridDetailProject').data("kendoGrid").dataSource.read();
+        $('#ProjectDetailCatWise').show();
+        $('#projectDetails_row').show();
+        $('#detailHeading').html('Project Details (' + cat_Name + ')');
+        location.href = "#gridDetailProject";
+    }
+</script>

@@ -1,0 +1,928 @@
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x64\msvcr120.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x64\SqlServerSpatial140.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x86\msvcr120.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x86\SqlServerSpatial140.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Web.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Web.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Web.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Antlr3.Runtime.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ClosedXML.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\DocumentFormat.OpenXml.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.SqlServer.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ExcelNumberFormat.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\FastMember.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Kendo.Mvc.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Core.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Owin.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Host.SystemWeb.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Cookies.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Facebook.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Google.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.MicrosoftAccount.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.OAuth.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Twitter.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.Common.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.DataVisualization.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.Design.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.ProcessingObjectModel.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.WebDesign.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.WebForms.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.SqlServer.Types.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Web.Infrastructure.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.WebActivator.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Newtonsoft.Json.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.BusinessLogics.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Common.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Models.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Owin.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ReportViewerForMvc.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Helpers.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Mvc.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Optimization.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Razor.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Deployment.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Razor.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\WebActivatorEx.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\WebGrease.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.DataAccess.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\log4net.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\AutoMapper.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Http.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EnvDTE.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.Shell.Interop.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.WinForms.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.Shell.Interop.8.0.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Web.Administration.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Entities.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Net.Http.Formatting.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\stdole.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.OLE.Interop.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.TextManager.Interop.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.TextManager.Interop.8.0.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.MSXML.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.BusinessLogics.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Common.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Models.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Antlr3.Runtime.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ClosedXML.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ClosedXML.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\DocumentFormat.OpenXml.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ExcelNumberFormat.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.WebActivator.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Newtonsoft.Json.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Helpers.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Mvc.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Razor.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Deployment.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Razor.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Optimization.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.SqlServer.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Core.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Owin.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Host.SystemWeb.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Facebook.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Cookies.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.OAuth.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Google.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Twitter.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.MicrosoftAccount.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.DataAccess.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.DataAccess.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\log4net.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\AutoMapper.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Http.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Entities.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Entities.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Net.Http.Formatting.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.Common.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.Common.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.Common.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.Common.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.Common.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.Common.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.Common.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.Common.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.Common.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.Common.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.Design.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.Design.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.Design.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.Design.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.Design.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.Design.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.Design.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.Design.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.Design.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.Design.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.WebForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.WebForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.WebForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.WebForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.WebForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.WebForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.WebForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.WebForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.WebForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.WebForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.WinForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.WinForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.WinForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.WinForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.WinForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.WinForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.WinForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.WinForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.WinForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.WinForms.resources.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.csprojAssemblyReference.cache
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\RdlCompile.cache
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\RdlCompile.compiled
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.csproj.CoreCompileInputs.cache
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.csproj.CopyComplete
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.pdb
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x64\msvcr120.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x64\SqlServerSpatial140.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x86\msvcr120.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x86\SqlServerSpatial140.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Web.dll.config
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Web.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Web.pdb
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Antlr3.Runtime.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ClosedXML.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\DocumentFormat.OpenXml.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.SqlServer.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ExcelNumberFormat.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\FastMember.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Kendo.Mvc.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Core.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Owin.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Host.SystemWeb.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Cookies.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Facebook.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Google.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.MicrosoftAccount.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.OAuth.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Twitter.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.Common.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.DataVisualization.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.Design.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.ProcessingObjectModel.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.WebDesign.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.WebForms.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.SqlServer.Types.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Web.Infrastructure.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.WebActivator.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Newtonsoft.Json.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.BusinessLogics.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Common.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Models.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Owin.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ReportViewerForMvc.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Helpers.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Mvc.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Optimization.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Razor.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Deployment.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Razor.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\WebActivatorEx.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\WebGrease.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.DataAccess.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\log4net.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\AutoMapper.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EnvDTE.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.Shell.Interop.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.WinForms.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.Shell.Interop.8.0.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Web.Administration.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Entities.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\stdole.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.OLE.Interop.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.TextManager.Interop.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.TextManager.Interop.8.0.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.MSXML.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.BusinessLogics.pdb
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Common.pdb
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Models.pdb
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Antlr3.Runtime.pdb
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ClosedXML.pdb
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ClosedXML.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\DocumentFormat.OpenXml.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ExcelNumberFormat.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.WebActivator.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Newtonsoft.Json.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Helpers.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Mvc.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Razor.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Deployment.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Razor.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Optimization.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.SqlServer.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Core.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Owin.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Host.SystemWeb.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Facebook.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Cookies.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.OAuth.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Google.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Twitter.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.MicrosoftAccount.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.DataAccess.pdb
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.DataAccess.dll.config
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\log4net.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\AutoMapper.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Entities.pdb
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Entities.dll.config
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.Common.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.Common.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.Common.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.Common.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.Common.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.Common.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.Common.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.Common.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.Common.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.Common.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.Design.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.Design.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.Design.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.Design.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.Design.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.Design.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.Design.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.Design.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.Design.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.Design.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.csprojAssemblyReference.cache
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\RdlCompile.cache
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\RdlCompile.compiled
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.csproj.CoreCompileInputs.cache
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.csproj.CopyComplete
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x64\msvcr120.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x64\SqlServerSpatial140.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x86\msvcr120.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x86\SqlServerSpatial140.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Web.dll.config
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Web.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Web.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Antlr3.Runtime.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ClosedXML.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\DocumentFormat.OpenXml.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.SqlServer.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ExcelNumberFormat.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\FastMember.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Kendo.Mvc.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Core.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Owin.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Host.SystemWeb.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Cookies.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Facebook.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Google.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.MicrosoftAccount.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.OAuth.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Twitter.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.Common.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.DataVisualization.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.Design.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.ProcessingObjectModel.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.WebDesign.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.WebForms.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.SqlServer.Types.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Web.Infrastructure.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.WebActivator.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Newtonsoft.Json.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.BusinessLogics.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Common.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Models.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Owin.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ReportViewerForMvc.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Helpers.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Mvc.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Optimization.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Razor.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Deployment.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Razor.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\WebActivatorEx.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\WebGrease.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.DataAccess.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\log4net.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\AutoMapper.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EnvDTE.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.Shell.Interop.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.WinForms.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.Shell.Interop.8.0.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Web.Administration.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Entities.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\stdole.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.OLE.Interop.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.TextManager.Interop.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.TextManager.Interop.8.0.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.MSXML.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.BusinessLogics.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Common.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Models.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Antlr3.Runtime.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ClosedXML.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ClosedXML.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\DocumentFormat.OpenXml.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ExcelNumberFormat.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.WebActivator.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Newtonsoft.Json.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Helpers.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Mvc.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Razor.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Deployment.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Razor.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Optimization.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.SqlServer.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Core.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Owin.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Host.SystemWeb.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Facebook.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Cookies.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.OAuth.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Google.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Twitter.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.MicrosoftAccount.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.DataAccess.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.DataAccess.dll.config
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\log4net.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\AutoMapper.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Entities.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Entities.dll.config
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.Common.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.Common.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.Common.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.Common.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.Common.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.Common.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.Common.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.Common.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.Common.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.Common.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.DataVisualization.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.Design.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.Design.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.Design.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.Design.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.Design.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.Design.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.Design.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.Design.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.Design.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.Design.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.WebDesign.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.WebForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.WinForms.resources.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.csprojAssemblyReference.cache
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\RdlCompile.cache
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\RdlCompile.compiled
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.csproj.CoreCompileInputs.cache
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.csproj.CopyComplete
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Http.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Http.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Cors.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Cors.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Cors.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\CommonServiceLocator.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Abstractions.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Configuration.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Container.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Interception.Configuration.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Interception.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Mvc5.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.RegistrationByConvention.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.ServiceLocation.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.BusinessLogics.dll.config
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\CommonServiceLocator.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Abstractions.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Configuration.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Container.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Interception.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Interception.Configuration.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.RegistrationByConvention.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.ServiceLocation.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x64\msvcr120.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x64\SqlServerSpatial140.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x86\msvcr120.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x86\SqlServerSpatial140.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Web.dll.config
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Web.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Web.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Antlr3.Runtime.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ClosedXML.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\CommonServiceLocator.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\DocumentFormat.OpenXml.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.SqlServer.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ExcelNumberFormat.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\FastMember.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Kendo.Mvc.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\log4net.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Core.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Owin.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Cors.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Host.SystemWeb.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Cookies.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Facebook.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Google.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.MicrosoftAccount.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.OAuth.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Twitter.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.Common.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.DataVisualization.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.Design.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.ProcessingObjectModel.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.WebDesign.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.WebForms.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.SqlServer.Types.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Web.Infrastructure.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.WebActivator.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Newtonsoft.Json.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.BusinessLogics.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Common.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Models.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Owin.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ReportViewerForMvc.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Cors.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Helpers.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Http.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Mvc.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Optimization.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Razor.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Deployment.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Razor.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Abstractions.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Configuration.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Container.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Interception.Configuration.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Interception.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Mvc5.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.RegistrationByConvention.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.ServiceLocation.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\WebActivatorEx.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\WebGrease.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.DataAccess.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\AutoMapper.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EnvDTE.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.Shell.Interop.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.WinForms.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.Shell.Interop.8.0.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Entities.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\stdole.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.OLE.Interop.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.TextManager.Interop.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.TextManager.Interop.8.0.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.MSXML.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.BusinessLogics.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.BusinessLogics.dll.config
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Common.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Models.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Antlr3.Runtime.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ClosedXML.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ClosedXML.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\CommonServiceLocator.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\DocumentFormat.OpenXml.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ExcelNumberFormat.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\log4net.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Cors.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.WebActivator.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Newtonsoft.Json.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Helpers.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Http.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Mvc.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Razor.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Deployment.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Razor.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Optimization.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Abstractions.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Configuration.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Container.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Interception.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Interception.Configuration.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.RegistrationByConvention.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.ServiceLocation.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.SqlServer.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Core.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Owin.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Host.SystemWeb.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Facebook.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Cookies.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.OAuth.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Google.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Twitter.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.MicrosoftAccount.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.DataAccess.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.DataAccess.dll.config
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\AutoMapper.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Entities.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Entities.dll.config
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.Common.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.Common.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.Common.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.Common.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.Common.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.Common.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.Common.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.Common.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.Common.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.Common.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.Design.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.Design.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.Design.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.Design.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.Design.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.Design.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.Design.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.Design.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.Design.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.Design.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Common.dll.config
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\RdlCompile.cache
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\RdlCompile.compiled
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.csprojAssemblyReference.cache
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.csproj.CoreCompileInputs.cache
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.csproj.CopyComplete
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.csprojAssemblyReference.cache
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\RdlCompile.cache
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\RdlCompile.compiled
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.csproj.CoreCompileInputs.cache
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x64\msvcr120.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x64\SqlServerSpatial140.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x86\msvcr120.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\SqlServerTypes\x86\SqlServerSpatial140.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Web.dll.config
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Web.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Web.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Antlr3.Runtime.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ClosedXML.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\CommonServiceLocator.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\DocumentFormat.OpenXml.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.SqlServer.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ExcelNumberFormat.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\FastMember.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Kendo.Mvc.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\log4net.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Core.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Owin.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Cors.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Host.SystemWeb.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Cookies.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Facebook.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Google.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.MicrosoftAccount.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.OAuth.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Twitter.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.Common.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.DataVisualization.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.Design.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.ProcessingObjectModel.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.WebDesign.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.WebForms.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.SqlServer.Types.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Web.Infrastructure.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.WebActivator.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Newtonsoft.Json.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.BusinessLogics.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Common.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Models.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Owin.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ReportViewerForMvc.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Cors.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Helpers.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Http.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Mvc.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Optimization.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Razor.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Deployment.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Razor.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Abstractions.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Configuration.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Container.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Interception.Configuration.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Interception.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Mvc5.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.RegistrationByConvention.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.ServiceLocation.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\WebActivatorEx.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\WebGrease.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.DataAccess.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\AutoMapper.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\EnvDTE.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.Shell.Interop.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.ReportViewer.WinForms.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.Shell.Interop.8.0.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Entities.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\stdole.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.OLE.Interop.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.TextManager.Interop.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.VisualStudio.TextManager.Interop.8.0.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.MSXML.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.BusinessLogics.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.BusinessLogics.dll.config
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Common.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Common.dll.config
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Models.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Antlr3.Runtime.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ClosedXML.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ClosedXML.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\CommonServiceLocator.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\DocumentFormat.OpenXml.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ExcelNumberFormat.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\log4net.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Cors.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\MvcSiteMapProvider.WebActivator.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Newtonsoft.Json.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Helpers.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Http.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Mvc.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Razor.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Deployment.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.WebPages.Razor.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\System.Web.Optimization.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Abstractions.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Configuration.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Container.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Interception.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.Interception.Configuration.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.RegistrationByConvention.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Unity.ServiceLocation.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\EntityFramework.SqlServer.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Core.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.Owin.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Host.SystemWeb.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Facebook.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Cookies.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.OAuth.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Google.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.Twitter.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\Microsoft.Owin.Security.MicrosoftAccount.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.DataAccess.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.DataAccess.dll.config
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\AutoMapper.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Entities.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\NST.Noida.ERP.PMS.Entities.dll.config
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.Common.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.Common.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.Common.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.Common.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.Common.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.Common.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.Common.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.Common.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.Common.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.Common.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.DataVisualization.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.Design.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.Design.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.Design.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.Design.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.Design.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.Design.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.Design.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.Design.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.Design.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.Design.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.WebDesign.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.WebForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\de\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\es\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\fr\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\it\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ja\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ko\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\pt\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\ru\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHS\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\bin\zh-CHT\Microsoft.ReportViewer.WinForms.resources.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.csproj.CopyComplete
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Web\obj\Debug\NST.Noida.ERP.PMS.Web.pdb

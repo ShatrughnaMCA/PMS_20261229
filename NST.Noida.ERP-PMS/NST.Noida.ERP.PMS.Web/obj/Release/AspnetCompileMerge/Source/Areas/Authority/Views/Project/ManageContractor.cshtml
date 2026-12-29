@@ -1,0 +1,138 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "Manage Contractor";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var api = ViewBag.ApiUrl;
+}
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/General/ManageContractor/ManagePartyMaster">Manage Contractor</a></li></ol>');
+</script>
+
+<style>
+    .k-grid-header{
+        padding-right:0px !important;
+    }
+    .k-grid-content {
+        height: auto !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+    }
+    .col-md-3.col-20 {
+        width: 20% !important;
+        flex: 0 0 20% !important;
+        /*max-width: 20% !important;*/
+    }
+    .btn-custom {
+        border-radius: 0;
+        padding: 4px 35px;
+        color: #fff;
+        font-size: .85rem;
+        margin-top: 0px !important;
+    }
+    .k-grid{
+        font-size: 12px !important;
+    }
+    .td-address{
+        font-size:9px !important;
+    }
+    th {
+        text-transform: uppercase !important;
+        font-weight: bold !important;
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block pt-2 mb-2">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-0 pt-2 pb-2 px-0">Manage Contractor/Party Master</h2>
+            <div class="text-right d-inline-block float-right">
+                <a class="btn btn-success btn-primary btn-custom btn-custom text-uppercase" href="/Authority/Project/Contractor" target="_blank">Add Contractor</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0" style="border:1px solid #c5c5c5;">
+        <div class="row pb-3 m-0">
+            <div class="col-md-3 col-20">
+                <label class="full-width">Party Code</label>
+                <input type="text" id="PartyCode" class="form-control full-width rounded-0" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="full-width">Mobile No</label>
+                <input type="number" id="MobileNo" class="form-control full-width rounded-0" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="full-width">PAN</label>
+                <input type="text" id="PAN" class="form-control full-width rounded-0" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="full-width">Account No</label>
+                <input type="text" id="AccountNo" class="form-control full-width rounded-0" />
+            </div>
+            <div class="col-md-3 col-20 text-right">
+                <label class="full-width mb-0" style="visibility:hidden">Search Button</label>
+                <input id="btn-search-party" type="button" class="btn btn-success btn-primary btn-custom btn-sm text-uppercase" value="Search" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 mb-3 p-0 tableoverflowhidden">
+        @(Html.Kendo().Grid<NST.Noida.ERP.PMS.Models.PartyInfoViewModel>()
+                .Name("PartyKendoGrid")
+                .Columns(columns =>
+                {
+                    columns.Bound(e => e.PartyId).Hidden(true);
+                    columns.Bound(e => e.PartyType).Width(110).Title("Type").HtmlAttributes(new { style = "text-transform: uppercase;" });
+                    columns.Bound(e => e.PartyCode).Width(115).Title("Party Code").Sortable(false).HtmlAttributes(new { style="text-align:center;"});
+                    columns.Bound(e => e.PartyName).Width(250).Title("Party Name");
+                    columns.Bound(e => e.MobileNo).Width(120).Title("Mobile No");
+                    columns.Bound(e => e.Email).Width(180).Title("Email Id");
+                    columns.Bound(e => e.PAN).Width(120).Title("PAN");
+                    columns.Bound(e => e.GSTNo).Width(150).Title("GST No.");
+                    columns.Bound(e => e.CorrespondAddress).Width(220).Title("Party Address").HtmlAttributes(new { @class="td-address"});
+                    columns.Bound(e => e.BankName).Width(150).Title("Bank Name");
+                    //columns.Bound(e => e.BranchName).Width(150).Title("Branch Address");
+                    columns.Bound(e => e.IFSC).Width(120).Title("IFSC");
+                    columns.Bound(e => e.AccountNo).Width(150).Title("Account No");
+                    columns.Bound(e => e.PartyId).Title("").Sortable(false).Filterable(false).ClientTemplate("<a  href='/Authority/Project/Contractor/#=PartyId#'><i class='fa fa-edit'></i></a>").Width(50);
+                })
+                .Pageable(pageable =>
+                {
+                    pageable.Refresh(true);
+                    pageable.PageSizes(new[] { 10, 20, 50, 100 });
+                    pageable.ButtonCount(5);
+                    pageable.Input(true);
+                    pageable.Messages(messages => messages.Empty("No data found"));
+                })
+                .Sortable().Scrollable().Filterable()
+                .Resizable(resize => resize.Columns(true))
+                .DataSource(dataSource => dataSource
+                .Ajax()
+                .ServerOperation(true)
+                .PageSize(10)
+                .Sort(m => m.Add("PartyId").Descending())
+                .Model(model => model.Id(p => p.PartyId))
+                .Read(read => read.Action("GetContractorListAsDataSource", "Project", new { area = "Authority" }).Data("FilterSearchParameter"))
+                )
+        )
+    </div>
+   
+</div>
+
+<script>
+    SetMenuAsSelected("ManageContractor");
+
+    function FilterSearchParameter() {
+        return {
+            PartyCode: $('#PartyCode').val(),
+            MobileNo: $('#MobileNo').val(),
+            PanNo: $('#PAN').val(),
+            PartyAccountNo: $('#AccountNo').val()
+        };
+    }
+
+    $('#btn-search-party').click(function () {
+        $('#PartyKendoGrid').data("kendoGrid").dataSource.read();
+    });
+
+</script>

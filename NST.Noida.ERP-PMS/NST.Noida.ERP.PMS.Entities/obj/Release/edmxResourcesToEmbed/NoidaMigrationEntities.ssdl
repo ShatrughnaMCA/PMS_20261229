@@ -1,0 +1,183 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="NoidaMigrationUatModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="UmRoleAppTrans">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RoleId" Type="int" />
+    <Property Name="ApplicationId" Type="int" />
+    <Property Name="CreatedBy" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="ModifiedBy" Type="varchar" MaxLength="15" />
+    <Property Name="ModifiedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="UmRoleMaster">
+    <Key>
+      <PropertyRef Name="RoleId" />
+    </Key>
+    <Property Name="RoleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RoleName" Type="varchar" MaxLength="100" />
+    <Property Name="RoleType" Type="varchar" MaxLength="2" />
+    <Property Name="RoleInDepartment" Type="varchar" MaxLength="50" />
+    <Property Name="RoleDescription" Type="varchar(max)" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedBy" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="ModifiedBy" Type="varchar" MaxLength="15" />
+    <Property Name="ModifiedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="UmRoleMasterTrans">
+    <Key>
+      <PropertyRef Name="RefId" />
+    </Key>
+    <Property Name="RefId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RoleId" Type="int" Nullable="false" />
+    <Property Name="ApplicationId" Type="int" Nullable="false" />
+    <Property Name="MenuId" Type="int" Nullable="false" />
+    <Property Name="IsRead" Type="bit" />
+    <Property Name="IsWrite" Type="bit" />
+    <Property Name="IsUpdate" Type="bit" />
+    <Property Name="Isdelete" Type="bit" />
+    <Property Name="CreatedBy" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="ModifiedBy" Type="varchar" MaxLength="15" />
+    <Property Name="ModifiedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="UmUserDepartmentTrans">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserRefId" Type="int" />
+    <Property Name="DepartmentId" Type="int" />
+    <Property Name="Status" Type="bit" />
+    <Property Name="CreatedBy" Type="varchar" MaxLength="15" />
+    <Property Name="CreateDate" Type="datetime" />
+    <Property Name="ModifiedBy" Type="varchar" MaxLength="15" />
+    <Property Name="ModifiedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="UmUserMaster">
+    <Key>
+      <PropertyRef Name="UserRefId" />
+    </Key>
+    <Property Name="UserRefId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserName" Type="varchar" MaxLength="15" />
+    <Property Name="FirstName" Type="varchar" MaxLength="100" />
+    <Property Name="MiddleName" Type="varchar" MaxLength="100" />
+    <Property Name="LastName" Type="varchar" MaxLength="100" />
+    <Property Name="Email" Type="varchar" MaxLength="150" />
+    <Property Name="Mobile" Type="varchar" MaxLength="10" />
+    <Property Name="Password" Type="varchar" MaxLength="100" />
+    <Property Name="Comments" Type="varchar(max)" />
+    <Property Name="UserProfile" Type="varchar" MaxLength="100" />
+    <Property Name="UserProfileId" Type="int" />
+    <Property Name="OptionalId" Type="int" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="CreatedBy" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="ModifiedBy" Type="varchar" MaxLength="15" />
+    <Property Name="ModifiedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="UmUserMasterRole">
+    <Key>
+      <PropertyRef Name="RefId" />
+    </Key>
+    <Property Name="RefId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserRefId" Type="int" />
+    <Property Name="RoleId" Type="int" />
+    <Property Name="isActive" Type="bit" />
+    <Property Name="CreatedBy" Type="varchar" MaxLength="15" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="ModifiedBy" Type="varchar" MaxLength="15" />
+    <Property Name="ModifiedDate" Type="datetime" />
+  </EntityType>
+  <Association Name="FK_UmRoleAppTrans_UmRoleMaster">
+    <End Role="UmRoleMaster" Type="Self.UmRoleMaster" Multiplicity="0..1" />
+    <End Role="UmRoleAppTrans" Type="Self.UmRoleAppTrans" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UmRoleMaster">
+        <PropertyRef Name="RoleId" />
+      </Principal>
+      <Dependent Role="UmRoleAppTrans">
+        <PropertyRef Name="RoleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UmRoleMasterTrans_UmRoleMaster">
+    <End Role="UmRoleMaster" Type="Self.UmRoleMaster" Multiplicity="1" />
+    <End Role="UmRoleMasterTrans" Type="Self.UmRoleMasterTrans" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UmRoleMaster">
+        <PropertyRef Name="RoleId" />
+      </Principal>
+      <Dependent Role="UmRoleMasterTrans">
+        <PropertyRef Name="RoleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UmUserDepartmentTrans_UmUserMaster">
+    <End Role="UmUserMaster" Type="Self.UmUserMaster" Multiplicity="0..1" />
+    <End Role="UmUserDepartmentTrans" Type="Self.UmUserDepartmentTrans" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UmUserMaster">
+        <PropertyRef Name="UserRefId" />
+      </Principal>
+      <Dependent Role="UmUserDepartmentTrans">
+        <PropertyRef Name="UserRefId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UmUserMasterRole_UmRoleMaster">
+    <End Role="UmRoleMaster" Type="Self.UmRoleMaster" Multiplicity="0..1" />
+    <End Role="UmUserMasterRole" Type="Self.UmUserMasterRole" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UmRoleMaster">
+        <PropertyRef Name="RoleId" />
+      </Principal>
+      <Dependent Role="UmUserMasterRole">
+        <PropertyRef Name="RoleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UmUserMasterRole_UmUserMaster">
+    <End Role="UmUserMaster" Type="Self.UmUserMaster" Multiplicity="0..1" />
+    <End Role="UmUserMasterRole" Type="Self.UmUserMasterRole" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UmUserMaster">
+        <PropertyRef Name="UserRefId" />
+      </Principal>
+      <Dependent Role="UmUserMasterRole">
+        <PropertyRef Name="UserRefId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="NoidaMigrationUatModelStoreContainer">
+    <EntitySet Name="UmRoleAppTrans" EntityType="Self.UmRoleAppTrans" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UmRoleMaster" EntityType="Self.UmRoleMaster" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UmRoleMasterTrans" EntityType="Self.UmRoleMasterTrans" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UmUserDepartmentTrans" EntityType="Self.UmUserDepartmentTrans" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UmUserMaster" EntityType="Self.UmUserMaster" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UmUserMasterRole" EntityType="Self.UmUserMasterRole" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_UmRoleAppTrans_UmRoleMaster" Association="Self.FK_UmRoleAppTrans_UmRoleMaster">
+      <End Role="UmRoleMaster" EntitySet="UmRoleMaster" />
+      <End Role="UmRoleAppTrans" EntitySet="UmRoleAppTrans" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UmRoleMasterTrans_UmRoleMaster" Association="Self.FK_UmRoleMasterTrans_UmRoleMaster">
+      <End Role="UmRoleMaster" EntitySet="UmRoleMaster" />
+      <End Role="UmRoleMasterTrans" EntitySet="UmRoleMasterTrans" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UmUserDepartmentTrans_UmUserMaster" Association="Self.FK_UmUserDepartmentTrans_UmUserMaster">
+      <End Role="UmUserMaster" EntitySet="UmUserMaster" />
+      <End Role="UmUserDepartmentTrans" EntitySet="UmUserDepartmentTrans" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UmUserMasterRole_UmRoleMaster" Association="Self.FK_UmUserMasterRole_UmRoleMaster">
+      <End Role="UmRoleMaster" EntitySet="UmRoleMaster" />
+      <End Role="UmUserMasterRole" EntitySet="UmUserMasterRole" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UmUserMasterRole_UmUserMaster" Association="Self.FK_UmUserMasterRole_UmUserMaster">
+      <End Role="UmUserMaster" EntitySet="UmUserMaster" />
+      <End Role="UmUserMasterRole" EntitySet="UmUserMasterRole" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

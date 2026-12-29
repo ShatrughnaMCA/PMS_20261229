@@ -1,0 +1,950 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+
+@{
+    ViewBag.Title = "Project Detail";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var proId = ViewBag.ProjectId;
+    var proTY = ViewBag.PageTitle;
+}
+
+<link href="~/Areas/Authority/Content/Style/ProjectSidebarStyle.css" rel="stylesheet" />
+
+<style>
+    body {
+        overflow-y: hidden;
+    }
+
+    li {
+        text-transform: uppercase !important;
+        font-weight: bold;
+    }
+
+    .k-datepicker, .k-picker-wrap, .k-dropdown, .k-dropdown-wrap {
+        border-radius: 0px !important;
+    }
+
+    .btn {
+        text-transform: uppercase !important;
+    }
+    .lbl-gray {
+        min-height: 26px;
+        background-color: #f1f1f1;
+        padding: 4px;
+    }
+
+    #PaymentKendoGrid .k-grid-content{
+        overflow-x: scroll !important;
+        overflow-y: hidden;
+    }
+    #PaymentKendoGrid .k-grid-header{
+        padding-right: 0 !important;
+    }
+    #Milestone-K-Grid .k-grid-content {
+        overflow-y: hidden !important;
+    }
+
+    #Milestone-K-Grid .k-grid-header {
+        padding-right: 0px !important;
+    }
+    #Variation-K-Grid .k-grid-content {
+        overflow-y: hidden !important;
+    }
+
+    #Variation-K-Grid .k-grid-header {
+        padding-right: 0px !important;
+    }
+</style>
+
+
+<div class="col-12 page-spcaing" id="breadCrumb">
+    <ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item"><a href="/Authority/Project/ManageProject">Manage Project</a></li>
+        <li class="breadcrumb-item active"><a href="#">Project Detail</a></li>
+    </ol>
+</div>
+
+<div id="ProjectDetail" class="content-area page-spcaing" style="overflow-y:scroll; height:70vh;">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block pb-1">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2">Project Details</h1>
+            <div class="text-right d-inline-block float-right">
+                <h5 class="page-title d-inline-block text-uppercase mb-0 pt-2" style="color:blue;" data-bind="text: 'CB No: '+ _vvm.ProjectVM().ContractBondNo()"></h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 mt-2">
+        <div class="row mx-0">
+            <div class="col-sm-3 col-md-2 col-lg-2 p-0" style="background: #c6d9e8;">
+                <div class="sidebar">
+                    <ul class="nav nav-tabs full-width tabs custom-tabs p-0">
+                        <li><a class="full-width float-left active show" id="iconChange1" data-toggle="tab" href="#tab1" role="tab" aria-controls="tab1"><span class="">Information</span><span style="text-align:right" class="float-right addIcon1 fa fa-chevron-down" aria-hidden="true"></span></a>
+                        <li><a class="full-width float-left" id="iconChange2" data-toggle="tab" href="#tab2" role="tab" aria-controls="tab2"><span class="">Contract Bond</span><span style="text-align:right" class="float-right addIcon2 fa fa-chevron-down" aria-hidden="true"></span></a></li>
+                        <li><a class="full-width float-left" id="iconChange3" data-toggle="tab" href="#tab3" role="tab" aria-controls="tab3"><span class="">Document</span><span style="text-align:right" class="float-right addIcon3 fa fa-chevron-down" aria-hidden="true"></span></a></li>
+                        <li><a class="full-width float-left" id="iconChange4" data-toggle="tab" href="#tab4" role="tab" aria-controls="tab4"><span class="">GIS (Location)</span><span style="text-align:right" class="float-right addIcon4 fa fa-chevron-down" aria-hidden="true"></span></a></li>
+                        <li><a class="full-width float-left" id="iconChange5" data-toggle="tab" href="#tab5" role="tab" aria-controls="tab5"><span class="">Milestone</span><span style="text-align:right" class="float-right addIcon5 fa fa-chevron-down" aria-hidden="true"></span></a></li>
+                        <li><a class="full-width float-left" id="iconChange6" data-toggle="tab" href="#tab6" role="tab" aria-controls="tab6"><span class="">Variation</span><span style="text-align:right" class="float-right addIcon6 fa fa-chevron-down" aria-hidden="true"></span></a></li>
+                        <li><a class="full-width float-left" id="iconChange7" data-toggle="tab" href="#tab7" role="tab" aria-controls="tab7"><span class="">Time Extension</span><span style="text-align:right" class="float-right addIcon7 fa fa-chevron-down" aria-hidden="true"></span></a></li>
+                        <li><a class="full-width float-left" id="iconChange8" data-toggle="tab" href="#tab8" role="tab" aria-controls="tab8"><span class="">Closure/Completion</span><span style="text-align:right" class="float-right addIcon8 fa fa-chevron-down" aria-hidden="true"></span></a></li>
+                        <li><a class="full-width float-left" id="iconChange9" data-toggle="tab" href="#tab9" role="tab" aria-controls="tab9"><span class="">Submit</span><span style="text-align:right" class="float-right addIcon9 fa fa-chevron-down" aria-hidden="true"></span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-sm-9 col-md-10 col-lg-10 tab-content px-0 pr-0">
+                <div id="tab1" class="tab-pane fade active show" role="tabpanel">
+                    <div class="row m-0">
+                        <div class="col-12 d-block bdr-btm-green">
+                            <h2 class="sub-title d-inline-block text-uppercase mb-0">Project Information</h2>
+                            <div class="text-right d-inline-block float-right">
+                                <h5 class="page-title d-inline-block text-uppercase" style="color:blue;" data-bind="text: _vvm.ProjectVM().ProjectStatus() + ' ['+ _vvm.ProjectVM().ApproverStatus() + ']'"></h5>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row ml-0">
+                        <div class="col-12">
+                            <label class="s-label font-weight-bold">Name of Work</label>
+                            <label id="projectName" class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().ProjectName()"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Division</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().Division(), style: { paddingTop: _vvm.ProjectVM().Division() == null ? '20px' : '' }" />
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Project Type</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().ProjectType(), style: { paddingTop: _vvm.ProjectVM().ProjectType() == null ? '20px' : '' }" />
+                        </div>
+                        <div class="col-3">
+                            <label class="">Work Awarded Through</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().ProjectAwardType(), style: { paddingTop: _vvm.ProjectVM().ProjectAwardType() == null ? '20px' : '' }" />
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Is Special Project</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().IsSpecialProject()==true?'YES':'NO'" />
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Work Code</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().WorkCode(), style: { paddingTop: _vvm.ProjectVM().WorkCode() == null ? '20px' : '' }" />
+                        </div>
+                        <div class="col-9">
+                            <label class="s-label font-weight-bold">Work Code Description</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().WorkCodeDescription(), style: { paddingTop: _vvm.ProjectVM().WorkCodeDescription() == null ? '20px' : '' }" />
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Start Date</label>
+                            <label id="projectStartDate" class="lbl-gray full-width" data-bind="text: moment(_vvm.ProjectVM().StartDate()).format('DD-MMM-YYYY'), style: { paddingTop: _vvm.ProjectVM().StartDate() == null || _vvm.ProjectVM().StartDate() == '' ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">End Date</label>
+                            <label id="projectEndDate" class="lbl-gray full-width" data-bind="text: moment(_vvm.ProjectVM().EndDate()).format('DD-MMM-YYYY'), style: { paddingTop: _vvm.ProjectVM().EndDate() == null || _vvm.ProjectVM().EndDate() == '' ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-6">
+                            <label data-bind="" class="s-label font-weight-bold">Project Location</label>
+                            <label id="villageId" class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().ProjectLocation, style: { paddingTop: _vvm.ProjectVM().ProjectLocation() == undefined ? '20px' : '' }" />
+                        </div>
+                    </div>
+                    <div class="row m-0">
+                        <div class="col-3">
+                            <label class="required">Sanction Officer</label>
+                            <input readonly id="SanctionBy" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.ProjectVM().SanctionBy" />
+                        </div>
+                        <div class="col-3">
+                            <label class="required">Bond No</label>
+                            <input readonly maxlength="4" type="number" max="9999" class="form-control rounded-0 mb-1 validate[required]" data-bind="value:_vvm.ProjectVM().CBRefNo" />
+                        </div>
+                        <div class="col-3">
+                            <label class="required" id="lbl_bond_number">Project Refenrece Code</label>
+                            <input readonly maxlength="50" type="text" class="form-control rounded-0 mb-1 validate[required]" data-bind="value:_vvm.ProjectVM().CBReferenceCode" />
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Job/Tender No</label>
+                            <label id="jobNumber" class="lbl-gray full-width lbl-prjct-name" data-bind="text: _vvm.ProjectVM().JobNo() , attr: {title: _vvm.ProjectVM().JobNo()}, style: { paddingTop: _vvm.ProjectVM().JobNo() == null || _vvm.ProjectVM().JobNo() == '' ? '20px' : '' }"></label>
+                        </div>
+                    </div>
+                    <div class="row ml-0">
+                        <div class="col-12 mt-3">
+                            <div class="d-block bdr-btm-green pb-1 pr-3">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Project Team</h2>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <label class="s-label font-weight-bold">Project Engineer</label>
+                            <label id="ProjectEngineer" class="lbl-gray full-width"
+                                   data-bind="text: _vvm.ProjectVM().SrEngineer(),style: { paddingTop: _vvm.ProjectVM().SrEngineer() == '' ? '10px' : '' }" />
+                        </div>
+                        <div class="col-4">
+                            <label class="s-label font-weight-bold">Assistant Engineer</label>
+                            <label id="AsstEngineer" class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().AsstEngineer(),style: { paddingTop: _vvm.ProjectVM().AsstEngineer() == '' ? '10px' : '' }" />
+                        </div>
+
+                        <div class="col-4">
+                            <label class="s-label font-weight-bold">Junior Engineer</label>
+                            <label id="JrEngineer" class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().JrEngineer(),style: { paddingTop: _vvm.ProjectVM().JrEngineer() == '' ? '10px' : '' }"></label>
+                        </div>
+                        <div class="col-12">
+                            <label class="s-label font-weight-bold">Description</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().Description(),style: { paddingTop: _vvm.ProjectVM().Description() == null || _vvm.ProjectVM().Description() == '' ? '20px' : '' }"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="tab2" role="tabpanel">
+                    <div class="row m-0">
+                        <div class="col-12">
+                            <div class="d-block bdr-btm-green pb-1">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0">CONTRACT BOND/NIT DETAIL</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row ml-0">
+                        <div class="col-6">
+                            <label class="s-label font-weight-bold">Contract Bond No</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.ProjectVM().ContractBondNo(), style: { paddingTop: _vvm.ProjectVM().ContractBondNo() == null || _vvm.ProjectVM().ContractBondNo() == '' ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Estimated Amount(Rs.)</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().EstimatedCost(), style: { paddingTop: _vvm.ProjectVM().EstimatedCost() == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Bill Of Quantity (BOQ)</label>
+                            <label id="BOQ" class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().BOQAmount(),style: { paddingTop: _vvm.ProjectVM().BOQAmount() == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Cess Rate(Rs)</label>
+                            <label id="CessRate" class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().CessRate(),style: { paddingTop: _vvm.ProjectVM().CessRate() == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold" data-bind="">Tender NIT Variance</label>
+                            <label id="NIT_Tender_Variance" class="lbl-gray full-width" data-bind="text: Math.abs(parseFloat(_vvm.ProjectVM().NIT_Tender_Variance())),style: { paddingTop: _vvm.ProjectVM().NIT_Tender_Variance() == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">NIT Amount (Rs)</label>
+                            <label id="NIT_Amount" class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().NIT_Amount(),style: { paddingTop: _vvm.ProjectVM().NIT_Amount() == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">NIT Approval  Date</label>
+                            <label id="NIT_ApprovalDate" class="lbl-gray full-width" data-bind="text: moment(_vvm.ProjectVM().NIT_ApprovalDate()).format('DD-MMM-YYYY'),style: { paddingTop: _vvm.ProjectVM().NIT_ApprovalDate() == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3" data-bind="">
+                            <label class="s-label font-weight-bold">Tender Amount (Rs)</label>
+                            <label id="TenderAmount" class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().TenderAmount(),style: { paddingTop: _vvm.ProjectVM().TenderAmount() == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Tender Date</label>
+                            <label id="projectTenderDate" class="lbl-gray full-width" data-bind="text:moment(_vvm.ProjectVM().TenderDate()).format('DD-MMM-YYYY'), style: { paddingTop: _vvm.ProjectVM().TenderDate() == null || _vvm.ProjectVM().TenderDate() == '' ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Tender Sancation Date</label>
+                            <label id="TenderSanctionDate" class="lbl-gray full-width" data-bind="text: moment(_vvm.ProjectVM().TenderSanctionDate()).format('DD-MMM-YYYY'), style: { paddingTop: _vvm.ProjectVM().TenderSanctionDate() == '' || _vvm.ProjectVM().TenderSanctionDate() == null ? '20px' : '' }"></label>
+                        </div>
+
+                    </div>
+                    <div class="row m-0">
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">EMD</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.ProjectVM().EMD_Amount(), style: { paddingTop: _vvm.ProjectVM().EMD_Amount() == null || _vvm.ProjectVM().EMD_Amount() == '' ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3 emd-amount">
+                            <label class="s-label font-weight-bold">Transaction/UTR No.</label>
+                            <label class="lbl-gray rounded-0 full-width "
+                                   data-toggle="tooltip" data-placement="top" data-bind="text:_vvm.ProjectVM().EMD_TransactionNo(), attr:{title:_vvm.ProjectVM().EMD_TransactionNo()},style: { paddingTop: _vvm.ProjectVM().EMD_TransactionNo()== null || _vvm.ProjectVM().EMD_TransactionNo()== '' ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3 emd-amount">
+                            <label class="s-label font-weight-bold">Deposit Date</label>
+                            <label class="lbl-gray full-width" data-bind="text: moment(_vvm.ProjectVM().EMD_DepositDate()).format('DD-MMM-YYYY'), style: { paddingTop: _vvm.ProjectVM().EMD_DepositDate() == null || _vvm.ProjectVM().EMD_DepositDate() == '' ? '20px' : '' }"></label>
+                        </div>
+                    </div>
+                    <div class="row m-0">
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Bond Amount</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.ProjectVM().BondAmount(), style: { paddingTop: _vvm.ProjectVM().BondAmount() == null || _vvm.ProjectVM().TotalBondAmount() == '' ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">GST Amount</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.ProjectVM().GSTAmount(), style: { paddingTop: _vvm.ProjectVM().GSTAmount() == null || _vvm.ProjectVM().TotalBondAmount() == '' ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Total Bond Amount</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.ProjectVM().TotalBondAmount,style: { paddingTop: _vvm.ProjectVM().TotalBondAmount() == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Revised Bond Amount</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.ProjectVM().RevisedBondAmount,style: { paddingTop: _vvm.ProjectVM().RevisedBondAmount() == null ? '20px' : '' }"></label>
+                        </div>
+                    </div>
+                    <div class="row ml-0">
+                        <div class="col-12 mb-1 mt-2">
+                            <div class="d-block bdr-btm-green pb-1 pr-3">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Contractor/Party DETAIL</h2>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <label class="s-label d-block font-weight-bold">Contractor</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.PartyVM().PartyName, style: { paddingTop: _vvm.PartyVM().PartyName == null ? '20px' : '' }" />
+                        </div>
+                        <div class="col-6">
+                            <label class="s-label d-block font-weight-bold">Address</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.PartyVM().PartyAddress, style: { paddingTop: _vvm.PartyVM().PartyAddress == null ? '20px' : '' }" />
+                        </div>
+
+                        <div class="col-3">
+                            <label class="s-label d-block font-weight-bold">Bank Name</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.PartyVM().BankName, style: { paddingTop: _vvm.PartyVM().BankName == null ? '20px' : '' }" />
+                        </div>
+                        <div class="col-6">
+                            <label class="s-label d-block font-weight-bold">Bank Branch</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.PartyVM().BranchName, style: { paddingTop: _vvm.PartyVM().BranchName == null ? '20px' : '' }" />
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label d-block font-weight-bold">A/c No.</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.PartyVM().PartyAcno, style: { paddingTop: _vvm.PartyVM().PartyAcno == null ? '20px' : '' }" />
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label d-block font-weight-bold">IFSC Code</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.PartyVM().IFSCode, style: { paddingTop: _vvm.PartyVM().IFSCode == null ? '20px' : '' }" />
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label d-block font-weight-bold">PAN No</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.PartyVM().PanNo, style: { paddingTop: _vvm.PartyVM().PanNo == null ? '20px' : '' }" />
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label d-block font-weight-bold">GST No</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.PartyVM().GSTNo, style: { paddingTop: _vvm.PartyVM().GSTNo == null ? '20px' : '' }" />
+                        </div>
+
+                        <div class="col-3">
+                            <label class="s-label d-block font-weight-bold">Mobile No</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.PartyVM().PhoneNo, style: { paddingTop: _vvm.PartyVM().PhoneNo == null ? '20px' : '' }" />
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label d-block font-weight-bold">Email Id</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.PartyVM().EmailId, style: { paddingTop: _vvm.PartyVM().EmailId == null ? '20px' : '' }" />
+                        </div>
+
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Party Code</label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.PartyVM().PartyCode(),style: { paddingTop: _vvm.PartyVM().PartyCode() == null || _vvm.PartyVM().PartyCode() == '' ? '20px' : '' }"></label>
+                        </div>
+                    </div>
+
+                    <div class="row ml-0">
+                        <div class="col-12 mb-1 mt-2">
+                            <div class="d-block bdr-btm-green pb-1 pr-3">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">
+                                    TENDER APPROVER COMMITTEE TEAM
+                                </h2>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <label class="s-label font-weight-bold">First Member</label>
+                            <label id="NIT_MemberI" class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().NIT_MemberI(),style: { paddingTop: _vvm.ProjectVM().NIT_MemberI() == null ? '20px' : '' }" />
+                        </div>
+                        <div class="col-4">
+                            <label class="s-label font-weight-bold">Second Member</label>
+                            <label id="NIT_MemberII" class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().NIT_MemberII(),style: { paddingTop: _vvm.ProjectVM().NIT_MemberII() == null ? '20px' : '' }" />
+                        </div>
+
+                        <div class="col-4">
+                            <label class="s-label font-weight-bold">Third Member</label>
+                            <label id="NIT_MemberIII" class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().NIT_MemberIII(),style: { paddingTop: _vvm.ProjectVM().NIT_MemberIII() == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-4">
+                            <label class="s-label font-weight-bold">Fourth Member</label>
+                            <label id="NIT_MemberIV" class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().NIT_MemberIV(),style: { paddingTop: _vvm.ProjectVM().NIT_MemberIV() == null ? '20px' : '' }" />
+                        </div>
+                        <div class="col-4">
+                            <label class="s-label font-weight-bold">Fifth Member</label>
+                            <label id="NIT_MemberV" class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().NIT_MemberV(),style: { paddingTop: _vvm.ProjectVM().NIT_MemberV() == null ? '20px' : '' }" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="tab3" role="tabpanel">
+                    <div class="row m-0">
+                        <div class="col-12 mb-3 bdr-btm-green">
+                            <div class="d-block pb-1 pr-3">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Documents</h2>
+                            </div>
+                            <input type="hidden" id="ProjectId" name="ProjectId" />
+                        </div>
+                    </div>
+                    <div class="row m-0 pb-2" data-bind="css: (_vvm.DocumentVM().ProjectDocumentPath() == undefined || _vvm.DocumentVM().ProjectDocumentPath() == '') ? 'di-none' : '' ">
+                        <div class="col-md-6">
+                            <label class=" font-weight-bold">Project Detail Report <small class="note">(Only PDF)</small></label>
+                        </div>
+
+                        <div class="col-md-2">
+                            <a target='_blank' class="pdf-icon" data-bind="attr: { href: '/UploadedFiles/'+ _vvm.DocumentVM().ProjectDocumentPath() }">VIEW</a>
+                        </div>
+                    </div>
+                    <div class="row m-0 pb-2" data-bind="css: (_vvm.DocumentVM().BOQDocumentPath() == undefined || _vvm.DocumentVM().BOQDocumentPath() == '') ? 'di-none' : '' ">
+                        <div class="col-md-6">
+                            <label class=" font-weight-bold">BOQ Document <small class="note">(Only EXCEL)</small></label>
+                        </div>
+                        <div class="col-md-2">
+                            <a target='_blank' class="pdf-icon" data-bind="attr: { href: '/UploadedFiles/'+ _vvm.DocumentVM().BOQDocumentPath() }">VIEW</a>
+                        </div>
+                    </div>
+                    <div class="row m-0 pb-2" data-bind="css: (_vvm.DocumentVM().TenderDocumentPath() == undefined || _vvm.DocumentVM().TenderDocumentPath() == '') ? 'di-none' : '' ">
+                        <div class="col-md-6">
+                            <label class=" font-weight-bold">Tender Document <small class="note">(Only PDF)</small></label>
+                        </div>
+                        <div class="col-md-2">
+                            <a target='_blank' class="pdf-icon" data-bind="attr: { href: '/UploadedFiles/'+ _vvm.DocumentVM().TenderDocumentPath() }">VIEW</a>
+                        </div>
+                    </div>
+                    <div class="row m-0 pb-2" data-bind="css: (_vvm.DocumentVM().ExtensionDocumentPath() == undefined || _vvm.DocumentVM().ExtensionDocumentPath() == '') ? 'di-none' : '' ">
+                        <div class="col-md-6">
+                            <label class=" font-weight-bold">Extension Approved Doc <small class="note">(Only PDF)</small></label>
+                        </div>
+                        <div class="col-md-2">
+                            <a target='_blank' class="pdf-icon" data-bind="attr: { href: '/UploadedFiles/'+ _vvm.DocumentVM().ExtensionDocumentPath() }">VIEW</a>
+                        </div>
+                    </div>
+                    <div class="row m-0 pb-2" data-bind="css: (_vvm.DocumentVM().BondDocumentPath() == undefined || _vvm.DocumentVM().BondDocumentPath() == '') ? 'di-none' : '' ">
+                        <div class="col-md-6">
+                            <label class=" font-weight-bold" id="lbl_bond_document">Contract Bond Document <small class="note">(Only PDF)</small></label>
+                        </div>
+                        <div class="col-md-2">
+                            <a target='_blank' class="pdf-icon" data-bind="attr: { href: '/UploadedFiles/'+ _vvm.DocumentVM().BondDocumentPath() }">VIEW</a>
+                        </div>
+                    </div>
+                    <div class="row m-0 pb-2" data-bind="css: (_vvm.DocumentVM().NITDocumentPath() == undefined || _vvm.DocumentVM().NITDocumentPath() == '') ? 'di-none' : '' ">
+                        <div class="col-md-6">
+                            <label class=" font-weight-bold" id="lbl_bond_document">NIT Document <small class="note">(Only EXCEL)</small></label>
+                        </div>
+                        <div class="col-md-2">
+                            <a target='_blank' class="pdf-icon" data-bind="attr: { href: '/UploadedFiles/'+ _vvm.DocumentVM().NITDocumentPath() }">VIEW</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="tab4" role="tabpanel">
+                    <div class="row m-0">
+                        <div class="col-12 mb-3 bdr-btm-green">
+                            <div class="d-block pb-1 pr-3">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">GIS (Location)</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row m-0 pb-2" data-bind="">
+                        <div class="col-md-4">
+                            <label class="font-weight-bold">Longitude</label>
+                            <label class="form-control lbl-gray" data-bind="text: _vvm.GISVM().Longitude"></label>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="font-weight-bold">Latitude</label>
+                            <label class="form-control lbl-gray" data-bind="text: _vvm.GISVM().Latitude"></label>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="font-weight-bold">Altitude</label>
+                            <label class="form-control lbl-gray" data-bind="text: _vvm.GISVM().Altitude"></label>
+                        </div>
+                    </div>
+                    <div class="row m-0 pb-2" data-bind="">
+                        <div class="col-md-4">
+                            <label class="font-weight-bold">Starting Point</label>
+                            <label class="form-control lbl-gray" data-bind="text: _vvm.GISVM().StartingPoint"></label>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="font-weight-bold">Ending Point</label>
+                            <label class="form-control lbl-gray" data-bind="text: _vvm.GISVM().EndingPoint"></label>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="font-weight-bold">Ref Url</label>
+                            <label class="form-control lbl-gray" data-bind="text: _vvm.GISVM().RefUrl"></label>
+                        </div>
+                    </div>
+
+                    <div class="row m-0 pb-2" data-bind="css: (_vvm.GISVM().GISUrl() == undefined || _vvm.GISVM().GISUrl() == '') ? 'di-none' : '' ">
+                        <div class="col-md-2">
+                            <label class=" font-weight-bold" id="lbl_bond_document">GIS Url</label>
+                        </div>
+                        <div class="col-md-10">
+                            <a target='_blank' style="font-size:10px;text-wrap:normal;" data-bind="attr: { href: _vvm.GISVM().GISUrl() },text: _vvm.GISVM().GISUrl()"></a>
+                        </div>
+                    </div>
+                    <div class="row m-0 pb-2" data-bind="">
+                        <div class="col-md-12">
+                            <label class="font-weight-bold">Description</label>
+                            <label class="form-control lbl-gray" data-bind="text: _vvm.GISVM().Description"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="tab5" role="tabpanel">
+                    <div class="row m-0">
+                        <div class="col-12">
+                            <div class="d-block bdr-btm-green pb-1 pr-3">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Milestones</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row ml-0">
+                        <div class="k-content col-12">
+                            <div id="Milestone-K-Grid" class="custom-grid" data-bind="kendoGrid: {
+                                 data : _vvm.ProjectMilestonesKendoGridData,
+                                 columns :[
+                                    { field: 'mil_Name()', title: 'Milestone', width: '25%'},
+                                    { field: 'mil_StartDate()', title: 'Start Date', width: '15%'},
+                                    { field: 'mil_EndDate()', title: 'End Date', width: '15%'},
+                                    { field: 'mil_InspectedDate()', title: 'Inspection', width: '15%'},
+                                    { field :'mil_TotalWorkPercentage()',title: 'Total Work(%)', width: '15%'},
+                                    { field :'mil_ActualWorkPercentage()',title: 'Actual Work(%)', width: '15%'},
+                                ],
+                                noRecords: { template: 'No Records Found.' },
+                                rowTemplate: 'rowMilestroneTemplate',
+                                useKOTemplates: true }">
+                            </div>
+                            <script id="rowMilestroneTemplate" type="text/html">
+                                <tr>
+                                    <td>
+                                        <span data-bind="text:mil_Name"></span>
+                                    </td>
+                                    <td>
+                                        <label data-bind="text:moment(mil_StartDate()).format('DD-MMM-YYYY')"></label>
+                                    </td>
+                                    <td>
+                                        <label data-bind="text:moment(mil_EndDate()).format('DD-MMM-YYYY')"></label>
+                                    </td>
+                                    <td>
+                                        <label data-bind="text:moment(mil_InspectedDate()).format('DD-MMM-YYYY')"></label>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text: mil_TotalWorkPercentage"></span>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text: mil_ActualWorkPercentage"></span>
+                                    </td>
+                                </tr>
+                            </script>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="tab6" role="tabpanel">
+                    <div class="row m-0">
+                        <div class="col-12 mb-3">
+                            <div class="d-block bdr-btm-green pb-1 pr-3">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Tentative Variation</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row m-0">
+                        <div class="col-12 pl-3 pr-0 mb-5">
+                            <div id="Variation-K-Grid" class="custom-grid" data-bind="kendoGrid: {
+                                    data : _vvm.ProjectVariationsKendoGridData,
+                                    columns :[
+                                    { field: 'VariationId', title: 'Id', width: '6%'},
+                                    { field: 'VariationType', title: 'Variation', width: '28%'},
+                                    { field: 'InitiationDate', title: 'Initiation', width: '20%'},
+                                    { field: 'VariationDate', title: 'Approval', width: '20%'},
+                                    { field :'VariationAmount',title: 'Amount', width: '20%'},
+                                    { title: 'Action', width: '6%'}
+                                ],
+                                noRecords: {template: 'No Records Found.'},
+                                rowTemplate: 'rowVariationTemplate',
+                                useKOTemplates: true }">
+                            </div>
+                            <script id="rowVariationTemplate" type="text/html">
+                                <tr>
+                                    <td>
+                                        <span data-bind="text:VariationId"></span>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text:VariationType"></span>
+                                    </td>
+                                    <td>
+                                        <label data-bind="text:moment(InitiationDate()).format('DD-MMM-YYYY')"></label>
+                                    </td>
+                                    <td>
+                                        <label data-bind="text:moment(VariationDate()).format('DD-MMM-YYYY')"></label>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text: VariationAmount"></span>
+                                    </td>
+                                    <td class="action"></td>
+                                </tr>
+
+                            </script>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="tab7" role="tabpanel">
+                    <div class="row m-0">
+                        <div class="col-12 mb-3">
+                            <div class="d-block bdr-btm-green pb-1 pr-3">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Time Extension</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row m-0">
+                        <div class="col-3">
+                            <label class="required">Completion Date</label>
+                            <div data-provide="datepicker" class="k-content validate[required]">
+                                <input id="CompletionDate" disabled class="full-width" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.ProjectVM().EndDate, format: 'dd-MMM-yyyy' }" />
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <label>Time Extension Date</label>
+                            <div data-provide="datepicker" class="k-content" data-bind="value: _vvm.ProjectVM().CompletionExtDate">
+                                <input disabled id="CompletionExtDate" class="full-width rounded-0" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.ProjectVM().CompletionExtDate, format: 'dd-MMM-yyyy' }" />
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <label class="required">Time Ext Penalty</label>
+                            <input disabled type="number" max="99999999999999" class="form-control rounded-0 mb-1 validate[required]" data-bind="value:_vvm.ProjectVM().Closure_TimeExtPenalty" />
+                        </div>
+
+
+                        <div class="col-md-3">
+                            <label class="required">Time Ext. Doc</label>
+
+                            <div data-bind="css: (_vvm.DocumentVM().ExtensionDocumentPath() == undefined || _vvm.DocumentVM().ExtensionDocumentPath() == '') ? 'di-none' : '' ">
+                                <a target='_blank' class="pdf-icon" data-bind="attr: { href: '/UploadedFiles/'+ _vvm.DocumentVM().ExtensionDocumentPath() }">View</a>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="required">Description</label>
+                            <input disabled type="text" maxlength="150" class="form-control rounded-0 mb-1 validate[min[2], maxSize[150]]" data-bind="value:_vvm.ProjectVM().ProjectRemarks" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="tab8" role="tabpanel">
+                    <div class="row mx-0">
+                        <div class="col-12">
+                            <div class="d-block bdr-btm-green pb-1 pr-3 mb-2">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Project Closure</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mx-0">
+
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Total Bond Amount</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().TotalBondAmount(), style: { paddingTop: _vvm.ProjectVM().TotalBondAmount() == null || _vvm.ProjectVM().TotalBondAmount() == '' ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label>Variation Amount</label>
+                            <label class="full-width rounded-0 lbl-gray" data-bind="text: _vvm.ProjectVM().VariationAmount()"></label>
+                        </div>
+
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Completion Date</label>
+                            <label id="CompletionDate" class="lbl-gray full-width" data-bind="text: moment(_vvm.ProjectVM().CompletionDate()).format('DD-MMM-YYYY'), style: { paddingTop: _vvm.ProjectVM().CompletionDate() == null ? '20px' : '' }" />
+                        </div>
+
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Actual Completion Date</label>
+                            <label class="lbl-gray full-width" data-bind="text: moment(_vvm.ProjectVM().Closure_PojectCompletionDate()).format('DD-MMM-YYYY'), style: { paddingTop: _vvm.ProjectVM().Closure_PojectCompletionDate == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Closure Date</label>
+                            <label id="projectCloserDate" class="lbl-gray full-width" data-bind="text: moment(_vvm.ProjectVM().Closure_Date()).format('DD-MMM-YYYY'), style: { paddingTop: _vvm.ProjectVM().Closure_Date() == null ? '20px' : '' }" />
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">WithHeld Amount</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().Closure_WithheldAmount, style: { paddingTop: _vvm.ProjectVM().Closure_WithheldAmount == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Closure Amount</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().Closure_Amount, style: { paddingTop: _vvm.ProjectVM().Closure_Amount == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Time Extension Penalty </label>
+                            <label class="lbl-gray full-width" data-bind="text:_vvm.ProjectVM().Closure_TimeExtPenalty,style: { paddingTop: _vvm.ProjectVM().Closure_TimeExtPenalty == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Default Memo</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().Closure_DefaultMemo, style: { paddingTop: _vvm.ProjectVM().Closure_DefaultMemo == null || _vvm.ProjectVM().Closure_DefaultMemo == '' ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Other Recovery</label>
+                            <label class="lbl-gray full-width"
+                                   data-bind="text: _vvm.ProjectVM().Closure_OtherRecovery, style: { paddingTop: _vvm.ProjectVM().Closure_OtherRecovery == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-3">
+                            <label class="s-label font-weight-bold">Security Amount</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().Closure_SecurityAmount(), style: { paddingTop: _vvm.ProjectVM().Closure_SecurityAmount() == null || _vvm.ProjectVM().Closure_SecurityAmount() == '' ? '20px' : '' }"></label>
+                        </div>
+
+                        <div class="col-3" data-bind="">
+                            <label class="">Milestone</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().Project_Milestone()"></label>
+                        </div>
+                    </div>
+                    <div class="row mx-0">
+                        <div class="col-12 mt-3">
+                            <div class="d-block bdr-btm-green pb-1 pr-3 mb-2">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pl-0">Completion Certificate by Project Team</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mx-0">
+                        <div class="col-4">
+                            <label class="s-label font-weight-bold">Assistant Manager</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().Closure_JrManager, style: { paddingTop: _vvm.ProjectVM().Closure_JrManager == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-4">
+                            <label class="s-label font-weight-bold">Senior Manager</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().Closure_SrManager, style: { paddingTop: _vvm.ProjectVM().Closure_SrManager == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-4">
+                            <label class="s-label font-weight-bold">Manager</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().Closure_Manager, style: { paddingTop: _vvm.ProjectVM().Closure_Manager == null ? '20px' : '' }"></label>
+                        </div>
+                        <div class="col-12">
+                            <label class="s-label font-weight-bold">Remark</label>
+                            <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().Closure_ApproverRemark(), style: { paddingTop: _vvm.ProjectVM().Closure_ApproverRemark() == null ? '20px' : '' }"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="tab9" role="tabpanel">
+                    <form id="submission-form-container">
+                        <div class="col-12 p-0 bdr-btm-green">
+                            <div class="d-block pb-1">
+                                <h2 class="sub-title d-inline-block p-15 text-uppercase mb-0">Submission Info</h2>
+                            </div>
+                        </div>
+                        <div class="col-12 p-0">
+                            <div class="row ml-0">
+                                <div class="col-md-3">
+                                    <label>Approver Name</label>
+                                    <input id="ProjectApprover" type="text" class="form-control rounded-0" data-bind="value: _vvm.ProjectVM().ProjectApprover" readonly />
+                                </div>
+                                <div class="col-6">
+                                    <label>Description</label>
+                                    <input type="text" maxlength="500" class="form-control rounded-0 validate[maxSize[500]]" data-bind="value:_vvm.ProjectVM().Description" />
+                                </div>
+                                <div class="col-3">
+                                    <label class="">Project Status</label>
+                                    <label class="lbl-gray full-width" data-bind="text: _vvm.ProjectVM().ProjectStatus()"></label>
+                                </div>
+                            </div>
+                            <div class="row ml-0">
+                                <div class="col-3" data-bind="">
+                                    <label class="required">Approver Status</label>
+                                    <div class="k-content validate[required]" data-bind="value: _vvm.ApproverStatusId">
+                                        <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: {  data: _vvm.ApproverStatusDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _vvm.ApproverStatusId, optionLabel: '---select--' }" />
+                                    </div>
+                                </div>
+                                <div class="col-9">
+                                    <label class="required">Approver Remarks</label>
+                                    <input type="text" maxlength="500" class="form-control rounded-0  mb-1 validate[required]" data-bind="value:_vvm.ProjectVM().ApproverRemarks" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 p-0 text-center">
+                            <div class="btn-wrap pb-5 pt-3" data-bind="css: ((_vvm.ProjectVM().ApproverStatusId()==2 && _vvm.ProjectVM().ProjectApproverId()==_vvm.ProjectVM().UserRefId()) || _vvm.ProjectVM().UserRefId() == 1613) ? '' : 'di-none'">
+                                @*<input type="button" id="btn-project-reject" class="btn btn-custom btn-cancel btn-success" value="Reject" data-bind="click: _vvm.RejectProjectInformation" />
+                        <input type="button" id="btn-project-approve" class="btn btn-custom btn-submit btn-success" value="Approve" data-bind="click: _vvm.ApproveProjectInformation" />*@
+                                <input type="button" id="btn-approver-submit" class="btn btn-custom btn-submit btn-success" value="Submit" data-bind="click: _vvm.SubmitApproverAction" />
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mx-0 mt-2 mb-3">
+            <div class="col-10 offset-2 text-center page-spacing">
+                <div class="btn-wrap pb-3">
+                    <button id="btn-exit" onclick="ShowSubProjects()" type="button" value="Exit" class="btn btn-custom btn-gray">Exit</button>
+                    <button id="btn-prev" onclick="tabsNavigation('Previous')" type="button" value="Previous" class="btn btn-custom btn-submit"> <i class="fa fa-chevron-left"></i> &nbsp;&nbsp;  Previous</button>
+                    <button id="btn-next" onclick="tabsNavigation('Next')" type="button" value="Next" class="btn btn-custom btn-submit">Next &nbsp;&nbsp; <i class="fa fa-chevron-right"></i> </button>
+
+                </div>
+            </div>
+        </div>
+        <div class="row mx-0 mt-3 mb-2" data-bind="css: ((_vvm.ProjectVM().ApproverStatusId()==1 && _vvm.ProjectVM().ProjectApproverId()==_vvm.ProjectVM().UserRefId()) || _vvm.ProjectVM().UserRefId()==1613) ? '' : 'di-none'">
+            <div class="col-10 offset-2 text-center">
+                <div class="btn-wrap pb-3">
+                    <button type="button" id="btn-download" class="btn btn-custom btn-success btn-default text-uppercase" data-bind="css: _vvm.ProjectVM().UserRefId()==1613 ? '' : 'di-none'">Download</button>
+                    <button type="button" id="btn-download-abstract" class="btn btn-custom btn-success btn-default text-uppercase">Download Abstract</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*<script src="~/Areas/Authority/Content/Script/ProjectInformationKOVM.js"></script>*@
+<script src="~/Areas/Authority/Content/Script/ProjectDetailsKOVM.js"></script>
+<script>
+    var proId = '@ViewBag.ProjectId' != '' ? '@ViewBag.ProjectId' : '';
+
+    var _vvm = new ProjectInfoVVM();
+
+    $(document).ready(function () {
+        SetMenuAsSelected("Project");
+        if (proId != '') {
+            _vvm.InitializeProjectViewPage(proId);
+        }
+
+        ko.applyBindings(_vvm);
+        
+    });
+
+    $('#btn-download').click(function () {
+        window.location.href = "/Authority/Report/DownloadProjectInfoReport?id=" + proId;
+    });
+    $('#btn-download-abstract').click(function () {
+        window.location.href = "/Authority/Report/DownloadContractBondAbstract?id=" + proId;
+    });
+
+    $('#btn-approve').click(function () {
+        _vvm.ProjectVM().ApprovedFlag(true);
+        _vvm.ProjectVM().Remark("Approved");
+        _vvm.UpdateProjectInfoStatus();
+    });
+
+    $('#btn-reject').click(function () {
+        _vvm.ProjectVM().ApprovedFlag(false);
+        _vvm.ProjectVM().Remark("Rejected");
+        _vvm.UpdateProjectInfoStatus();
+    });
+
+    
+    $("#iconChange1").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon1").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon1").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+
+    $("#iconChange2").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon2").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon2").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+
+    $("#iconChange3").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon3").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon3").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+
+    $("#iconChange4").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon4").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon4").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+
+    $("#iconChange5").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon5").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon5").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+
+    $("#iconChange6").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon6").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon6").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+    $("#iconChange7").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon7").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon7").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+    $("#iconChange8").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon8").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon8").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+    $("#iconChange9").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon9").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon9").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+</script>
+
+<script type="text/javascript">
+
+    window.onload = function () {
+        $("#btn-prev").css("display", "none");
+    }
+
+    function ShowSubProjects() {
+        window.location.href = "/Home/Dashboard";
+    };
+
+    var activeTab = "#tab1";
+    function tabsNavigation(btnType) {
+        var Type = btnType;
+        if (activeTab != null) {
+            var tabNo = activeTab.split("#tab")[1];
+
+                if (btnType == 'Previous') {
+                    if (tabNo > 1) {
+                        var noPrevious = parseInt(tabNo) - 1;
+                        $('.nav-tabs a[href="#tab' + noPrevious + '"]').tab('show');
+
+                    }
+                    if (tabNo == 2) {
+                        var noPrevious = parseInt(tabNo) - 1;
+                        $('.nav-tabs a[href="#tab' + noPrevious + '"]').tab('hide');
+                    }
+            }
+
+            if (btnType == 'Next') {
+                if (tabNo < 9) {
+                    var noNext = parseInt(tabNo) + 1;
+                    $('.nav-tabs a[href="#tab' + noNext + '"]').tab('show');
+
+                }
+                if (tabNo == 9) {
+                    var noNext = parseInt(tabNo) + 1;
+                    $('.nav-tabs a[href="#tab' + noNext + '"]').tab('hide');
+
+                }
+            }
+
+        }
+    }
+
+    function btnDirection(activeTab) {
+        var tabNo = activeTab.split("#tab")[1];
+        $("#btn-prev").html(' <i class="fa fa-chevron-left"></i> &nbsp;&nbsp;  Previous');
+        $("#btn-prev").attr('disabled', false);
+
+        $("#btn-next").html('Next &nbsp;&nbsp; <i class="fa fa-chevron-right"></i>');
+        $("#btn-next").attr('disabled', false);
+
+        if (tabNo == '1') {
+            $("#btn-prev").hide();
+            //$("#btn-prev").html('Previous');
+            //$("#btn-prev").attr('visible', false);
+        } else {
+            $("#btn-prev").show();
+        }
+
+        if (tabNo == '9') {
+            $("#btn-next").hide();
+            //$("#btn-next").html('Next');
+            //$("#btn-next").attr('visible', false);
+        } else {
+            $("#btn-next").show();
+        }
+    }
+
+
+    $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+        var target = $(e.target).attr("href") // activated tab
+        activeTab = target;
+        btnDirection(activeTab)
+    });
+
+</script>

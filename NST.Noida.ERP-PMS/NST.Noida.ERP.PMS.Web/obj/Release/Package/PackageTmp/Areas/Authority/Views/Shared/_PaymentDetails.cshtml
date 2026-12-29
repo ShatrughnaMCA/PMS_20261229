@@ -1,0 +1,206 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var projectType = ViewBag.ProjectType;
+    var APIUrl = ViewBag.ApiUrl;
+    //var APIUrl = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["ApiUrl"]) ? ConfigurationManager.AppSettings["ApiUrl"] : string.Empty;
+    var menuID = 121;
+    var IsEditUpdate = false; var loginUserId = 0; var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+
+<script src="~/Areas/Authority/Content/Script/ProjectPaymentKOVM.js"></script>
+<style>
+    #invoiceDetailsGrid{
+        display: block;
+    }
+    #PaymentKendoGrid .k-grid-header {
+        padding-right: 0px !important;
+    }
+    #PaymentKendoGrid .k-grid-content {
+        height: auto !important;
+        width: auto !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+    }
+    
+</style>
+<div id="payment-container" class="content-area">
+    <div class="col-12 p-0  bdr-btm-green">
+        <div class="d-block pb-1">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Payment Details</h2>
+            <div class="text-right d-inline-block float-right">
+              
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 p-0 mb-3">
+        @(Html.Kendo().Grid<NST.Noida.ERP.PMS.Models.PaymentReportVM>()
+            .Name("PaymentKendoGrid")
+            .Columns(columns =>
+            {
+                columns.Bound(c => c.Division).Width(120).Title("Division");
+                columns.Bound(c => c.ExVoucherNo).Width(160).Title("ExVoucher No");
+                columns.Bound(c => c.PyVoucherNo).Width(160).Title("PyVoucher No");
+                columns.Bound(c => c.PyVoucherDate).Width(120).Title("Payment Date").ClientTemplate("#= kendo.toString(PyVoucherDate==null?'':PyVoucherDate, \"dd-MMM-yyyy\") #");
+                columns.Bound(c => c.BankBranchCode).Width(110).Title("Bank Code");
+                columns.Bound(c => c.PartyCode).Width(110).Title("Party Code");
+                columns.Bound(c => c.PartyName).Width(220).Title("Contractor");
+                columns.Bound(c => c.ContractBondNo).Width(200).Title("CB No");
+                columns.Bound(c => c.Workcode).Width(130).Title("Work Code");
+                columns.Bound(c => c.TaxableAmount).Width(130).Title("Taxable");
+                columns.Bound(c => c.CGSTAmount).Width(110).Title("CGST");
+                columns.Bound(c => c.SGSTAmount).Width(110).Title("SGST");
+                columns.Bound(c => c.IGSTAmount).Width(110).Title("IGST");
+                columns.Bound(c => c.GrossAmount).Width(110).Title("Gross");
+                columns.Bound(c => c.TDSAmount).Width(110).Title("TDS");
+                columns.Bound(c => c.LabourCess).Width(110).Title("Labour Cess");
+                columns.Bound(c => c.CGSTTDS).Width(110).Title("CGST1%");
+                columns.Bound(c => c.SGSTTDS).Width(110).Title("SGST1%");
+                columns.Bound(c => c.IGSTTDS).Width(110).Title("IGST2%");
+                columns.Bound(c => c.SecurityAmount).Width(110).Title("Security");
+                columns.Bound(c => c.WithheldAmount).Width(110).Title("Withheld");
+                columns.Bound(c => c.PermanentDeduction).Width(110).Title("Permanent");
+                columns.Bound(c => c.PaidAmount).Width(130).Title("Net Payable");
+            })
+            .Pageable(pageable => pageable.Refresh(true).ButtonCount(5).Input(true).PageSizes(new[] { 10, 20, 50, 100 }).Messages(messages => messages.Empty("No data found")))
+            .Sortable().Scrollable().Filterable()
+            .Resizable(resize => resize.Columns(true))
+            .DataSource(dataSource => dataSource
+            .Ajax()
+            .ServerOperation(true)
+            .PageSize(10)
+            .Model(model => model.Id(p => p.ExVoucherCode))
+            .Read(read => read.Action("GetChecklistReportAsDataSource", "Report", new { area = "Authority" }).Data("FilterProjectIdForPaymentView")))
+            //.Events(e=>e.DataBound("PaymentGridAutoFitColumnWidth"))
+        )
+    </div>
+</div>
+
+<script>
+    function PaymentGridAutoFitColumnWidth() {
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+    }
+
+    function FilterProjectIdForPaymentView() {
+        return { ProjectId: proId };
+    }
+
+    $(document).ready(function () {
+        //$("#gridRemarksDataPayment").data("kendoGrid").wrapper.find(".k-grid-header-wrap").off("scroll.kendoGrid");
+        //$("#InvoiceHeader").hide();
+        //$("#PaymentForm").validationEngine('attach', { 'updatePromptsPosition': true });
+        //$("#PaymentFormHeader").validationEngine('attach', { 'updatePromptsPosition': true });
+
+        //$(".ApproverListApprove").validationEngine({});
+
+        //SetMenuAsSelected("Payment");
+
+        //// 22 jan 2019
+        //var _UserID = LoggedIn_userId != null && LoggedIn_userId != '' ? parseInt(LoggedIn_userId) : 0;
+        //if (_UserID > 0) {
+        //    _payvvm.getPimsUsersData(_UserID, _appid);
+        //}// 22 jan 2019
+
+        //var projectId = $("#hdnProjectId").val();
+        //_payvvm.pro_ProjectId(projectId);
+
+        //if (projectId != undefined && projectId != 0) {
+        //    $("#loader").show();
+        //    _payvvm.InvoiceDetailsList_deleted([]);
+        //    _payvvm.InvoiceDetailsList([]);
+        //    _payvvm.oldInvoiceDetailsList([]);
+        //    _payvvm.InvoiceDetailsHeaderList([]);
+        //    $("#ParentIDPayment").val(projectId);// set it for document upload
+        //    _payvvm.loadProjectPayment(projectId);
+        //}
+        //else {
+        //    _payvvm.InvoiceDetailsList_deleted([]);
+        //    _payvvm.pro_ProjectId(0);
+        //    $("#ParentIDPayment").val(0);// set it for document upload
+        //    _payvvm.InvoiceDetailsList([]);
+        //    _payvvm.oldInvoiceDetailsList([]);
+        //    _payvvm.visible(false);
+        //    projectPaymentHeadKOVM.visible(false);
+        //    _payvvm.InvoiceDetailsHeaderList([]);
+        //}
+
+    });
+
+    //var projectPaymentHeadKOVM = new ProjectPaymentHeadKOVM();
+    //ko.cleanNode(document.getElementById("payment-container"));
+    //ko.applyBindings(projectPaymentHeadKOVM, document.getElementById('payment-container'));
+
+    var _payvvm = new ProjectPaymentVVM();
+    //ko.cleanNode(document.getElementById("payment-container"));
+    ko.applyBindings(_payvvm, document.getElementById('payment-container'));
+    _payvvm.InitializeBasicInfo();
+    
+
+    var checkInvoiceDates = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];// Get ID
+            if (datename != '') {
+                var startDate = ConvertToDate(moment(paymentDetailsPartialViewKOVM.pro_StartDate()).format('DD-MM-YYYY'));
+                var invoiceDate = ConvertToDate(field.val());
+                if (Date.parse(startDate) > Date.parse(invoiceDate)) {
+                    return "invoice Date should be greater than or equal to Start Date."
+                }
+            }
+        }
+    };
+
+
+    var checkPaidDates = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];
+            if (datename != '') {
+                var startDate = ConvertToDate(moment(paymentDetailsPartialViewKOVM.pro_StartDate()).format('DD-MM-YYYY'));
+                var invoiceDate = ConvertToDate(field.val());
+                if (Date.parse(startDate) > Date.parse(invoiceDate)) {
+                    return "Amount Paid Date should be greater than or equal to Start Date."
+                }
+            }
+        }
+    };
+
+
+    var checkDuplicate = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var invoiceNo = (field.val());
+            var invoiceIndex = name[2];
+            var result = '';
+            if (_payvvm.InvoiceDetailsHeaderList().length > 0) {
+
+                ko.utils.arrayForEach(_payvvm.InvoiceDetailsHeaderList(), function (invoice) {
+
+                    if (invoice.inv_InvoiceNo() == invoiceNo && invoice.data_Type() == 'created' && invoice.inv_index() != invoiceIndex) {
+                        result = "invoice no. already exists";
+                    }
+                });
+                if (result != '') {
+                    return result;
+                }
+            }
+        }
+    };
+
+</script>

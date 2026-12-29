@@ -1,0 +1,115 @@
+﻿
+.sidebar .k-icon.k-i-arrow-s:before {
+    display: none !important;
+}
+
+.sidebar .k-icon.k-i-arrow-s:before {
+    display: none !important;
+}
+
+.sidebar .k-multiselect-wrap .k-select {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    padding: .03em .2em;
+    visibility: hidden;
+}
+
+.sidebar .date .k-state-default > .k-select {
+    visibility: hidden;
+}
+
+.sidebar #CIconUpload1 {
+    background: none;
+    border: none;
+    min-width: 0;
+    padding: unset;
+    display: unset;
+}
+
+.sidebar #CIconUpload2 {
+    background: none;
+    border: none;
+    font-size: unset;
+    min-width: unset;
+    text-align: unset;
+    color: #007bff;
+    padding: unset;
+    display: unset;
+}
+
+.sidebar .input-border {
+    border-bottom: 1px solid #a9cbde;
+}
+
+.sidebar .tabs.custom-tabs li a {
+    background: #c6d9e8;
+    border: solid #bdd6d9;
+    border-width: 1px 1px 0;
+    padding: 10px 10px;
+    font-size: 85%;
+    color: #434343;
+    min-width: 100%;
+    display: inline-block;
+    text-align: left;
+    margin-right: 0;
+}
+
+    .sidebar .tabs.custom-tabs li a.full-width {
+        margin-bottom: 10px;
+    }
+
+.sidebar .addIcon.fa::before {
+    position: relative;
+    top: 5px;
+}
+
+li {
+    list-style: none;
+}
+.sidebar ul li {
+    display: block !important;
+    width: 100% !important;
+    margin-bottom:0;
+    position:relative;
+}
+
+.sidebar .tabs.custom-tabs li a.full-width {
+    margin-bottom: 0;
+}
+.sidebar .tabs li a.active.show {
+    background: #006cac;
+    height: auto;
+    position: relative;
+    bottom: initial;
+    color: #fff !important;
+}
+    .sidebar .tabs li a.active.show::after {
+        position: absolute;
+        right: -20px;
+        top: 0;
+        content: "";
+        width: 0;
+        height: 0;
+        border-top: 20px solid transparent;
+        border-left: 20px solid #006cac;
+        border-bottom: 20px solid transparent;
+        z-index: 10;
+    }
+.sidebar ul li span.addIcon,
+.sidebar ul li span.float-right.fa.fa-chevron-up,
+.sidebar ul li span.fa.fa-chevron-down {
+    display: none;
+}
+
+
+.sidebar .statusNupdates .form-control,
+.sidebar .statusNupdates input.form-control,
+.sidebar .statusNupdates select.form-control,
+.sidebar .statusNupdates textarea.form-control {
+    border-radius: 0 !important;
+}
+.sidebar .statusNupdates textarea {
+    width: 100%;
+}

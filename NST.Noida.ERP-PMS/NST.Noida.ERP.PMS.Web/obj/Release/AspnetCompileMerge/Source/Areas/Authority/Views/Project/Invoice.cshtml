@@ -1,0 +1,406 @@
+﻿@model NST.Noida.ERP.PMS.Models.ProjectInvoiceViewModel
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@{
+    ViewBag.Title = "Invoice";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var apiurl1 = ViewBag.ApiUrl;
+    var menuID = MenuMaster.ProjectDetails;
+    var loginUserId = 0;
+    //var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+    var user = (NST.Noida.ERP.PMS.Common.SessionUserInfoModel)Session["CurrentUserDetail"];
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            loginUserId = user.UserID;
+        }
+    }
+}
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">'
+        + '<li class="breadcrumb-item"><a href="/">Home</a></li>'
+        + '<li class="breadcrumb-item active"><a href="/Authority/Project/ManageInvoices">Manage Invoice</a></li>'
+        + '<li class="breadcrumb-item active"><a href="/Authority/Project/Invoice">Invoice Entry</a></li>'
+        + '</ol>');
+
+    $(".input-disabled").keypress(function () {
+        return false;
+    });
+</script>
+
+<style>
+    .cursur {
+        cursor: pointer;
+    }
+
+    .k-grid-content {
+        overflow-y: hidden;
+    }
+
+    table[role="grid"] .k-widget.k-dropdown.k-header.rounded-0.full-width {
+        min-width: 70px !important;
+    }
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    .di-none {
+        display: none;
+    }
+</style>
+
+<form id="invoice-container" class="page-spcaing" enctype="multipart/form-data">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 pt-2 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pb-1">Book Invoice/Bill</h1>
+                <div class="text-right d-inline-block float-right float-end">
+                    
+                </div>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Invoice Type</div>
+                        </div>
+                        <input id="InvoiceTypeId" name="InvoiceTypeId" class="form-control rounded-0 setWidth" data-bind="kendoDropDownList: { data: _vvm.BillTypeDropDownList, dataTextField   :'Text', dataValueField  :'Value', value: _vvm.InvoiceVM().InvoiceTypeId}" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+    <div class="col-12 p-0 pb-3" style="border:1px solid #c6d9e8;">
+        <div class="row hidden">
+            <input type="hidden" id="Id" name="Id" data-bind="value: _vvm.InvoiceVM().Id" />
+            <input type="hidden" id="BondTypeId" name="BondTypeId" data-bind="value: _vvm.InvoiceVM().BondTypeId" />
+            <input type="hidden" id="PartyId" name="PartyId" data-bind="value: _vvm.InvoiceVM().PartyId" />
+            <input type="hidden" id="WorkCodeId" name="WorkCodeId" data-bind="value: _vvm.InvoiceVM().WorkCodeId" />
+            <input type="hidden" id="DepartmentId" name="DepartmentId" data-bind="value: _vvm.InvoiceVM().DepartmentId" />
+            <input type="hidden" id="StatusId" name="StatusId" data-bind="value: _vvm.InvoiceVM().StatusId" />
+            <input type="hidden" id="IsActive" name="IsActive" data-bind="value: _vvm.InvoiceVM().IsActive" />
+            <input type="hidden" id="FinancialYearCode" name="FinancialYearCode" data-bind="value: _vvm.InvoiceVM().FinancialYearCode" />
+            <input type="hidden" id="StartDate" name="StartDate" data-bind="value: _vvm.InvoiceVM().StartDate" />
+            <input type="hidden" id="EndDate" name="EndDate" data-bind="value: _vvm.InvoiceVM().EndDate" />
+            <input type="hidden" id="CompletionDate" name="CompletionDate" data-bind="value: _vvm.InvoiceVM().CompletionDate" />
+            <input type="hidden" id="EntryDate" name="EntryDate" data-bind="value: _vvm.InvoiceVM().EntryDate" />
+            <input type="hidden" id="CreatedDate" name="CreatedDate" data-bind="value: _vvm.InvoiceVM().CreatedDate" />
+            <input type="hidden" id="CreatedBy" name="CreatedBy" data-bind="value: _vvm.InvoiceVM().CreatedBy" />
+            <input type="hidden" id="OriginatorId" name="OriginatorId" data-bind="value: _vvm.InvoiceVM().OriginatorId" />
+            <input type="hidden" id="ProjectStatusId" name="ProjectStatusId" data-bind="value: _vvm.InvoiceVM().ProjectStatusId" />
+            <input type="hidden" id="ApproverStatusId" name="ApproverStatusId" data-bind="value: _vvm.InvoiceVM().ApproverStatusId" />
+            <input type="hidden" id="BudgetAmount" name="BudgetAmount" data-bind="value: _vvm.InvoiceVM().BudgetAmount" />
+            <input type="hidden" id="BondBalance" name="BondBalance" data-bind="value: _vvm.InvoiceVM().BondBalance" />
+            <input type="hidden" id="ActionType" name="ActionType" value="SAVEINVOICE" />
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3" data-bind="css: _vvm.ActionType()=='EDIT' ? 'di-none' : ''">
+                <label class="required">Division</label>
+                <div class="k-content validate[required]" data-bind="value: _vvm.InvoiceVM().DivisionId">
+                    <input id="DivisionId" name="DivisionId" class="form-control rounded-0 full-width" data-bind="value: _vvm.InvoiceVM().DivisionId" />
+                </div>
+            </div>
+            <div class="col-md-3" data-bind="css: _vvm.ActionType()=='EDIT' ? '' : 'di-none'">
+                <label class="required">Division</label>
+                <input id="Division" name="Division" readonly class="form-control rounded-0 full-width" data-bind="value: _vvm.InvoiceVM().Division" />
+            </div>
+            <div class="col-md-3" data-bind="visible:_vvm.ActionType()!='EDIT'">
+                <label class="required">Project</label>
+                <div class="k-content validate[required]" data-bind="value: _vvm.InvoiceVM().ProjectId">
+                    <input id="ProjectId" name="ProjectId" class="form-control rounded-0 full-width" data-bind="value: _vvm.InvoiceVM().ProjectId" />
+                </div>
+            </div>
+            <div class="col-md-3" data-bind="css: _vvm.ActionType()=='EDIT' ? '' : 'di-none'">
+                <label class="required">Project/WSO</label>
+                <input id="ContractBondNo" name="ContractBondNo" readonly class="form-control rounded-0 full-width" data-bind="value: _vvm.InvoiceVM().ContractBondNo" />
+            </div>
+            <div class="col-md-6">
+                <label class="required">Project Name</label>
+                <input id="ProjectName" name="ProjectName" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().ProjectName" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3">
+                <label class="required">Work Code</label>
+                <input id="WorkCode" name="WorkCode" class="form-control full-width rounded-0 validate[required]" data-bind="value: _vvm.InvoiceVM().WorkCode" />
+            </div>
+            <div class="col-md-6">
+                <label class="required">WorkCode Description</label>
+                <input id="WorkCodeDescription" name="WorkCodeDescription" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().WorkCodeDescription" />
+            </div>
+            
+            <div class="col-md-3">
+                <label class="required">Budget Balance</label>
+                <input id="BudgetBalance" name="BudgetBalance" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().BudgetBalance" readonly />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3">
+                <label class="required">Bond Amount</label>
+                <input id="BondAmount" name="BondAmount" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().BondAmount" readonly />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Bond GST Amount</label>
+                <input id="BondGSTAmount" name="BondGSTAmount" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().BondGSTAmount" readonly />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Total Bond Amount</label>
+                <input id="TotalBondAmount" name="TotalBondAmount" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().TotalBondAmount" readonly />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Total Refund Amount</label>
+                <input id="TotalRefundAmount" name="TotalRefundAmount" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().TotalRefundAmount" readonly />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3">
+                <label class="required">Total Paid Amount</label>
+                <input id="TotalPaidAmount" name="TotalPaidAmount" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().TotalPaidAmount" readonly />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Party Code</label>
+                <input id="PartyCode" name="PartyCode" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().PartyCode" />
+            </div>
+            <div class="col-md-6">
+                <label class="required">Party/Contractor Name</label>
+                <input id="PartyName" name="PartyName" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().PartyName" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3">
+                <label class="required">Bank Name</label>
+                <input id="BankName" name="BankName" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().BankName" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Branch Address</label>
+                <input id="BranchAddress" name="BranchAddress" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().BranchAddress" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">IFSC</label>
+                <input id="IFSC" name="IFSC" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().IFSC" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Account No</label>
+                <input id="AccountNo" name="AccountNo" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().AccountNo" />
+            </div>
+        </div>
+        <div class="row m-0">
+                   
+        </div>
+    </div>
+    <div class="col-12 p-0 pb-3 mt-2 mb-5" style="border:1px solid #c6d9e8;">
+        <div class="row m-0">
+            <div class="col-md-12" style="background-color:#c6d9e8;">
+                <label class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0"><b>Invoice Detail</b></label>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3">
+                <label class="required">Invoice No</label>
+                <div class="k-content">
+                    <input id="InvoiceNo" name="InvoiceNo" maxlength="20" class="form-control full-width rounded-0 validate[required]" data-bind="value: _vvm.InvoiceVM().InvoiceNo" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Invoice Date</label>
+                <div class="k-content validate[required]" data-provide="datepicker" data-bind=" value: _vvm.InvoiceVM().InvoiceDate">
+                    <input id="InvoiceDate" name="InvoiceDate" onchange="this.focus()"
+                           class="form-control full-width rounded-0 setWidth input-disabled" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.InvoiceVM().InvoiceDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="required">Running Bill No</label>
+                <input id="BillNo" name="BillNo" type="number" class="form-control full-width rounded-0 validate[required]" data-bind="value: _vvm.InvoiceVM().BillNo" />
+            </div>
+            <div class="col-md-3">
+                <label class="required full-width">Is Final Bill</label>
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="rdoWithWorkCode" type="radio" name="IsFinalBill" value="1" data-bind="checked :_vvm.InvoiceVM().IsFinalBill">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rdoWithWorkCode">YES</label>
+                </div>
+                <div class="rdio-inr-cont">
+                    <label class="chk-inr-cont">
+                        <input id="rdoWithoutWorkCode" type="radio" name="IsFinalBill" value="0" data-bind="checked :_vvm.InvoiceVM().IsFinalBill">
+                        <span class="circmark"></span>
+                    </label>
+                    <label style="vertical-align: middle;" for="rdoWithoutWorkCode">NO</label>
+                </div>
+            </div>
+        </div>
+        <div class="row m-0 row-refund">
+            <div class="col-md-3">
+                <label class="required">EMD Amount</label>
+                <input readonly id="EMD" name="EMD" type="number" class="form-control full-width rounded-0 validate[required]" data-bind="value: _vvm.InvoiceVM().EMD" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Security Amount</label>
+                <input readonly id="SecurityAmount" name="SecurityAmount" type="number" class="form-control full-width rounded-0" data-bind="value: _vvm.InvoiceVM().SecurityAmount" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Withheld Amount</label>
+                <input readonly id="WithheldRefund" name="WithheldRefund" type="number" class="form-control full-width rounded-0" data-bind="value: _vvm.InvoiceVM().WithheldRefund" />
+            </div>
+            <div class="col-md-3">
+                <label class="required full-width">Refund Type</label>
+                <div class="" data-bind="value: _vvm.InvoiceVM().RefundTypeId, css : _vvm.InvoiceVM().InvoiceTypeId() == 3 ? 'validate[required]' : ''">
+                    <input id="RefundTypeId" name="RefundTypeId" class="form-control rounded-0 full-width" data-bind="kendoDropDownList: { data: _vvm.RefundTypeDropDownList, dataTextField   :'Text', dataValueField  :'Value', optionLabel:'---select---', value: _vvm.InvoiceVM().RefundTypeId}" />
+                </div>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3">
+                <label class="required">Total Uptodate Amount</label>
+                <input id="TotalUptodateAmount" name="TotalUptodateAmount" type="number" class="form-control full-width rounded-0 validate[required]" data-bind="value: _vvm.InvoiceVM().TotalUptodateAmount" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Last Paid Amount</label>
+                <input id="LastPaidAmount" name="LastPaidAmount" type="number" class="form-control full-width rounded-0 validate[required]" data-bind="value: _vvm.InvoiceVM().LastPaidAmount" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Payable Amount</label>
+                <input id="PayableAmount" name="PayableAmount" type="number" class="form-control full-width rounded-0 validate[required]" data-bind="value: _vvm.InvoiceVM().PayableAmount" />
+            </div>
+            
+        </div>
+
+        <div class="row m-0">
+            <div class="col-md-3">
+                <label class="required">Taxable Amount</label>
+                <input id="TaxableAmount" name="TaxableAmount" type="number" class="form-control full-width rounded-0 validate[required]" data-bind="value: _vvm.InvoiceVM().TaxableAmount" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">GST Amount</label>
+                <input id="GSTAmount" name="GSTAmount" type="number" class="form-control full-width rounded-0 validate[required]" data-bind="value: _vvm.InvoiceVM().GSTAmount" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Gross Amount</label>
+                <input id="GrossAmount" name="GrossAmount" type="number" class="form-control full-width rounded-0 validate[required]" data-bind="value: _vvm.InvoiceVM().GrossAmount" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Upload Invoice</label>
+                <div class="k-content upload-cntrl validate[required]" data-bind="value: _vvm.IsInvoiceUploaded">
+                    <input type="file" accept=".pdf" id="InvoiceDocument" name="InvoiceDocument" Class="form-control full-width rounded-0 upload" data-bind="event: {change: _vvm.InvoiceDocumentChangeEvent}" />
+                </div>
+            </div>
+        </div>
+        <div class="row m-0 row-general">
+            <div class="col-3">
+                <label class="">Permanent Deduction</label>
+                <input id="PermanentDeduction" name="PermanentDeduction" type="number" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().PermanentDeduction" />
+            </div>
+            <div class="col-9">
+                <label class="">Reason For Permanent Deduction</label>
+                <input id="PermanentDeductionReason" name="PermanentDeductionReason" type="text" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().PermanentDeductionReason" />
+            </div>
+        </div>
+        <div class="row m-0 row-general">
+            <div class="col-3">
+                <label class="">Withheld Amount</label>
+                <input id="WithheldAmount" name="WithheldAmount" type="number" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().WithheldAmount" />
+            </div>
+            <div class="col-9">
+                <label class="">Reason For Withheld</label>
+                <input id="WithheldReason" name="WithheldReason" type="text" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().WithheldReason" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-3">
+                <label class="required">Approver</label>
+                <div class="k-content validate[required]" data-bind="value: _vvm.InvoiceVM().ApproverId">
+                    <input id="ApproverId" name="ApproverId" class="form-control full-width rounded-0 " data-bind="value: _vvm.InvoiceVM().ApproverId" />
+                </div>
+            </div>
+            <div class="col-9">
+                <label class="required">Description</label>
+                <input id="Description" name="Description" type="text" class="form-control full-width rounded-0 validate[required]" data-bind="value: _vvm.InvoiceVM().Description" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-3">
+                <label class="" data-bind="visible:_vvm.InvoiceVM().InvoiceDocPath()!=undefined">Uploaded Document</label>
+                <a target='_blank' class="pdf-icon" data-bind="attr: { href: '/UploadedFiles/'+ _vvm.InvoiceVM().InvoiceDocPath() },visible:_vvm.InvoiceVM().InvoiceDocPath()!=undefined"></a>
+            </div>
+            <div class="col-3">
+
+            </div>
+            <div class="col-3">
+
+            </div>
+            <div class="col-3 mt-3 text-right" data-bind="">
+                <input id="btn-clear" type="button" value="Clear" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: _vvm.ClearProjectInvoiceData" />
+                <input id="btn-save" type="button" value="Submit" class="btn btn-custom btn-submit text-uppercase" data-bind="click: _vvm.ValidateProjectInvoiceDetail" />
+            </div>
+        </div>
+    </div>
+
+</form>
+
+<div id="kendo-popup-window">
+    <div class="">
+        <p class="pl-3 pt-3">
+            Notes: <br>
+            <b>1. Invoice Type: For running bill : RUNNING, final bill: FINAL and for refund it should be REFUND.</b><br>
+            <b>2. Running Bill: Invoice should be raised before completion date.</b><br>
+            <b>3. Final Bill:  Project Status should be completed.</b><br>
+            <b>4. Security Refund:  Project Status should be closed.</b>
+        </p>
+    </div>
+</div>
+
+<script src="~/Areas/Authority/Content/Script/ProjectInvoiceInfoKOVM.js"></script>
+
+<script>
+    SetMenuAsSelected("Manage Invoice");
+    var _InvoiceId = '@ViewBag.InvoiceId';
+
+    var _vvm = new ProjectInvoiceInfoVVM();
+    ko.applyBindings(_vvm, document.getElementById('invoice-container'));
+    $("#invoice-container").validationEngine('attach');//to do
+
+    _vvm.InitializeInvoicePage(_InvoiceId);
+
+    $(document).ready(function(){
+        $("#kendo-popup-window").kendoWindow({
+            width: "500px",
+            height: "200px",
+            modal: true,
+            title: "Invoice Info",
+            visible: false
+        });
+        $("#kendo-popup-window").data("kendoWindow").center();
+        $("#kendo-popup-window").data("kendoWindow").open();
+    });
+    
+    var IsError = false;
+    function CheckFileSize(row) {
+        var filename = row.files[0].name;
+        var size = row.files[0].size / 1024;
+        var extension = filename.substr(filename.lastIndexOf('.') + 1);
+        if (extension.toLowerCase() == "pdf") {
+            if (size / 1024 > 5) {
+                IsError = true;
+                alertify.error("Maximum 5Mb file size is allowed.");
+            }
+            if (IsError == true) {
+                row.value = '';
+            }
+        }
+        else {
+            alertify.error("Please upload pdf documents.");
+            row.value = '';
+        }
+    }
+    
+
+</script>
+

@@ -1,0 +1,180 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+@{
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var projectType = ViewBag.ProjectType;
+}
+
+@*@Scripts.Render("~/bundles/AllProjectRemarks")
+@Styles.Render("~/bundles/viewCSS")*@
+
+
+@{
+    var IsEditUpdate = false;
+    var loginUserId = 0;
+    var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+}
+
+@{
+    var APIUrl = ViewBag.ApiUrl;
+
+}
+
+@*@{
+
+        var menuID = MenuMaster.ProjectDetails;
+        var IsEditUpdate = false; var loginUserId = 0; var RoleType = "";
+        var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+        if (user != null)
+        {
+            if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+            {
+                IsEditUpdate = true;
+                loginUserId = user.UserID;
+                RoleType = user.RoleType;
+            }
+        }
+    }*@
+<div id="ProjectDetailsApproveDiv">
+    <div class="row">
+        <div class="col-sm-8 col-sm-offset-4">
+            <div class="modal fade" id="ApprovedRejectedRemarks" role="dialog">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="modal-dialog modal-md">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1>Previous Remark</h1>
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                </div>
+                                <div class="modal-body" style="overflow: auto;">
+                                    @*<div id="DivAllProjectRemarks">
+                            <div class="row mt-4 mx-0 page-spcaing">
+                                <div class="col-12 mb-3">
+                                    <div class="k-content">
+                                        <div class="form-control rounded-0 mb-2" data-bind="kendoGrid: {
+             data: $root.AllProjectRemarks,
+              columns: [
+        { field:'Remark()', title: 'Remarks' },
+        { field:'ApproveDate()', title: 'Date' }
+
+        ],
+        pageSize: 5,
+        noRecords: {
+                template: 'No Records Found.'
+        },
+        pageable: {
+        pageSizes: [5, 10, 50,100, 'all'],
+            numeric: true,
+                 pageSizes: true
+        },
+        rowTemplate: 'rowTmplForRemarks',
+        useKOTemplates: true ,
+        scrollable: true,
+        filterable: true,
+        sortable: true
+                 }">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>*@
+
+
+                                    <div class="col-md-12 my-3">
+                                        @(Html.Kendo().Grid<ApprovedRejectCommentVM>()
+                                                     .Name("gridRemarksData")
+                                                     .Columns(columns =>
+                                                     {
+                                                         columns.Bound(c => c.Remark).Width(120).Title("Remark").Filterable(true);
+                                                         columns.Bound(c => c.ApproveDate).Width(110).Title("Date").ClientTemplate("#= kendo.toString(ApproveDate==null?'':ApproveDate, \"dd-MMM-yyyy\") #");
+                                                     })
+                                                     .Pageable(pageable =>
+                                                     {
+                                                         pageable.Refresh(true);
+                                                         pageable.PageSizes(new[] { 10, 20, 50, 100 });
+                                                         pageable.Messages(messages => messages.Empty("No data found"));
+                                                     })
+                                                     .Sortable()
+                                                     .Scrollable()
+                                                     .Filterable(f => f.Operators(o => o.ForString(fs =>
+                                                     {
+                                                         fs.Clear().Contains("Contains");
+                                                         fs.DoesNotContain("Does not contain");
+                                                         fs.IsEqualTo("Is Equal to");
+                                                         fs.IsNotEqualTo("Not equal to");
+                                                         fs.StartsWith("Starts with");
+                                                         fs.EndsWith("Ends with");
+                                                     })))
+                                                     .Resizable(resize => resize.Columns(true))
+                                                     .HtmlAttributes(new { style = "height:405px;" })
+                                                     .DataSource(dataSource => dataSource
+                                                     .WebApi()
+                                                     .ServerOperation(true)
+                                                     .PageSize(10)
+                                                     .ServerOperation(false)
+                                                     .Model(model =>
+                                                     {
+                                                         model.Id(p => p.ApproveLog_Id);
+                                                     })
+                                                     .Read(read => read.Url("http://localhost:58650/api/Project/ApproveRejectComments")
+                                                     //.Data("ProjectIdWiseRemark")
+                                                         //.Data("AdditionalValue")
+                                                         .Type(HttpVerbs.Get)
+                                                         ))
+                                        )
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@*<script id="rowTmplForRemarks" type="text/html">
+    <tr>
+        <td>
+            <span data-bind="text:Remark"></span>
+        </td>
+        <td>
+            <span data-bind="text:ApproveDate"></span>
+        </td>
+
+    </tr>
+</script>*@
+
+<script>
+    //var allProjectRemarkKOVM = new AllProjectRemarkKOVM();
+    //ko.applyBindings(allProjectRemarkKOVM, document.getElementById('ProjectDetailsApproveDiv'));
+
+    //function ProjectIdWiseRemark() {
+    //    var projectId = proId;
+    //    if (projectId == 0 || projectId == "" || projectId == null || projectId == undefined) {
+    //        return {
+    //            projectId: 0
+    //        };
+    //    }
+    //    else {
+    //        return {
+    //            projectId: proId
+    //        };
+    //    }
+        
+    //}
+
+    $(document).ready(function () {
+        $("#gridRemarksData").data("kendoGrid").wrapper.find(".k-grid-header-wrap").off("scroll.kendoGrid");
+        //if (proId != '') {
+        //    projectVM.getProjectRemarks(proId);
+        //}
+    });
+</script>

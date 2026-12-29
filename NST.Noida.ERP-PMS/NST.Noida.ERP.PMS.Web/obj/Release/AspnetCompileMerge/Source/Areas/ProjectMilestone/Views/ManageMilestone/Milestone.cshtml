@@ -1,0 +1,208 @@
+﻿@Scripts.Render("~/bundles/PMilestone")
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/ProjectMilestone/ManageMilestone/Milestone">Project Milestone</a></li></ol>');
+</script>
+
+<section class="container-fluid flex-grow">
+    <div class="content-area">
+        <div class="row m-0">
+            <div id="MilestoneHeader" class="col-12 page-spcaing">
+                <div class="d-block bdr-btm-green pb-1 pr-3">
+                    <h1 class="page-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2">MANAGE MILESTONE</h1>
+                    <div class="text-right d-inline-block float-right">
+                        <input data-bind="click : $root.addNewMilestone, enable: $root.canAddMilestone" type="submit" value="ADD MILESTONE" class="btn btn-custom btn-submit" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="PartialView" class="col-12 page-spcaing">
+            @Html.Partial("~/Areas/General/Views/Shared/ProjectPMS_PartialView.cshtml")
+        </div>
+        <div id="ProjectMilestoneView">
+            <form id="milestoneForm">
+                <div class="row mt-4 mx-0">
+                    <div class="col-12 page-spcaing mb-3">
+                        <div class="k-content">
+                            <span id="ErrorMsg" class="float-right col-sm-3"></span>
+                            <div class="custom-grid" id="grid" data-bind="kendoGrid: {
+                         data : $root.projectMilestones,
+                         columns :[
+                        { field: 'mil_Name()', title: 'Milestone Name', width: '18%'},
+                        { field: 'mil_StartDate()', title: 'Date of Start', width: '18%'},
+                        { field: 'mil_EndDate()', title: 'Date of Completion', width: '16%'},
+                                  { field :'mil_ActualWorkPercentage()',title: '% of Total Work', width: '16%'},
+                        @*{ field :'mil_TotalWorkPercentage()',title: '% of Total Work', width: '16%'},*@
+                        @*{ field :'mil_ActualWorkPercentage()',title: 'Actual', width: '16%'},*@
+                        { title: 'Action', width: '16%'}
+                        ],
+                        noRecords: {
+                        template: 'No Records Found.'
+                        },
+                        rowTemplate: 'rowTmpl',
+                        useKOTemplates: true ,
+                        scrollable: false,
+                        filterable: true,
+                        sortable: true,
+                        pageable: { pageSize: 5 } }">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 text-center page-spacing">
+                    <div class="btn-wrap pb-3">
+                        <input data-bind="click:$root.btnCancel" type="submit" value="CANCEL" class="btn btn-custom btn-cancel" />
+                        <input data-bind="click : $root.sendData" type="submit" value="SAVE" class="btn btn-custom btn-submit" />
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script id="rowTmpl" type="text/html">
+    <tr>
+        <td>
+
+            <input class="rounded-0 full-width" type="text"
+                   data-bind="value:mil_Name, visible: mil_IsDone, css:{ 'validate[required,custom[onlyLetterNumberSp], maxSize[100],funcCall[checkduplicate[$this.id]]]': mil_IsDone()==true }" />
+            <span data-bind="text:mil_Name, visible : !mil_IsDone()"></span>
+        </td>
+        <td>
+            <div class="date" data-bind="value: mil_StartDate()!=null? moment(mil_StartDate()).format('DD-MM-YYYY'):mil_StartDate(), attr: { id: 'StartDate_' + mil_index() }, visible:mil_IsDone, css : {'validate[required,custom[date],funcCall[checkDates[$this.id]]]' : mil_IsDone()==true}">
+                <input onchange="this.focus()" class="rounded-0 full-width dateFocus" type="text" 
+                       onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: mil_StartDate, format: 'dd-MMM-yyyy'}" />
+            </div>
+            <span data-bind="if:mil_StartDate()!=null">
+                <label data-bind="visible:mil_IsDone()!=true,text:moment(mil_StartDate()).format('DD-MMM-YYYY')"></label>
+            </span>
+        </td>
+        <td>
+            <div class="date" data-bind="value:mil_EndDate()!=null? moment(mil_EndDate()).format('DD-MM-YYYY'):mil_EndDate(), attr: { id: 'EndDate_' + mil_index() }, visible:mil_IsDone, css : {'validate[required,custom[date],funcCall[checkEndDate[$this.id]]]' : mil_IsDone()==true}">
+                <input onchange="this.focus()" class="rounded-0 full-width dateFocus" type="date" 
+                       onkeydown="event.preventDefault()" data-bind="kendoDatePicker: { value: mil_EndDate, format: 'dd-MMM-yyyy' } " />
+            </div>
+            <span data-bind="if:mil_EndDate()!=null">
+                <label data-bind="visible:mil_IsDone()!=true,text:moment(mil_EndDate()).format('DD-MMM-YYYY')"></label>
+            </span>
+        </td>
+        <td>
+            <div class="" data-bind="visible: mil_IsDone, value: mil_ActualWorkPercentage, attr: { id: 'mileStone_' + mil_index() }, css : {'validate[required, funcCall[callfunction[$this.id]]]' : mil_IsDone()==true}">
+                <input id="actualValid" class="form-control rounded-0 full-width" type="text" data-bind="kendoDropDownList: { data: $root.mil_workPercentageDropDown, dataTextField: 'Text', dataValueField: 'Text', value: mil_ActualWorkPercentage, optionLabel : 'Choose...', enabled: mil_IsDone}" />    @*, event:{ change: $root.CatchChangeInTotal}*@
+            </div>
+            <span data-bind="text: mil_ActualWorkPercentage, visible: !mil_IsDone()"></span>
+        </td>
+        @*<td>
+                <div class="di-none" data-bind="visible: mil_IsDone, value: mil_ActualWorkPercentage">
+                    <input class="form-control rounded-0 mb-2 full-width dataCent" type="text" data-bind="value: mil_ActualWorkPercentage" />
+                </div>
+                <span data-bind="text: mil_ActualWorkPercentage, visible: !mil_IsDone()"></span>
+            </td>*@
+        <td class="action">
+            <span data-icon="edit" class="edit" data-bind="click:$root.editMilestone,visible : !mil_IsDone()"></span>
+            <i data-icon="clear" class="clear" data-bind="click:$root.deleteMilestone, visible : !mil_IsDone()"></i>
+            @*<i data-icon="save" data-bind="click:$root.editMilestone, visible: mil_IsDone"></i>*@
+            <i data-icon="cancel" class="" data-bind="click:$root.cancelMilestone, visible: mil_IsDone() && mil_Id"></i>
+            <i data-icon="clear" class="clear" data-bind="click:$root.deleteMilestone, visible: !mil_Id()"></i>
+        </td>
+    </tr>
+</script>
+
+
+<script>
+    $(document).ready(function () {
+        $("#milestoneForm").validationEngine('attach');
+    });
+
+    var milestoneHeadVM = new MilestoneHeaderVM();
+    ko.applyBindings(milestoneHeadVM, document.getElementById('MilestoneHeader'));
+    var milestoneVM = new MilestoneViewModel();
+    ko.applyBindings(milestoneVM, document.getElementById('ProjectMilestoneView'));
+
+    var checkDates = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];// Get ID
+            if (datename != '') {
+                var EndDate = ConvertToDate(jQuery("#EndDate_" + datename).val());
+                var StartDate = ConvertToDate(field.val());
+                var pro_Start_Date = projectPMSPartialKOVM.pro_StartDate();
+                var pro_End_Date = projectPMSPartialKOVM.pro_EndDate();
+                // YYYY-MM-DD
+                if (Date.parse(StartDate) > Date.parse(EndDate)) {
+                    return "Start Date should be less than or equal to End Date";
+                }
+                else if (Date.parse(StartDate) < Date.parse(pro_Start_Date)) {
+                    return "Start date should be in the bounds of Project start and end date"
+                }
+            }
+        }
+    };
+
+
+    var callfunction = function (field, rules, i, options) {
+        var id = (field.context.id).split('_');
+        var itemVal = field.val();
+        var countMil = 0;
+        var message = null;
+
+        if (id != '' && id.length > 0) {
+            var rowIndex = id[1];// Get ID
+            if (rowIndex != '') {
+                $.each(milestoneVM.projectMilestones(), function (index, val) {
+                    if (parseInt(val.mil_ActualWorkPercentage()) == parseInt(itemVal) && val.mil_index() != parseInt(rowIndex)) {
+                        countMil = 1;
+                        return false;
+                    }
+                    else if (parseInt(val.mil_ActualWorkPercentage()) > parseInt(itemVal) && val.mil_index() < parseInt(rowIndex)) {
+                        countMil = 1;
+                        return false;
+                    }
+                });
+                if (countMil == 1)
+                    return "Work percentage should be in increasing order of milestone added.";
+            }
+        }
+    };
+
+    var checkEndDate = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];// Get ID
+            if (datename != '') {
+                var EndDate = ConvertToDate(field.val());
+                var pro_End_Date = projectPMSPartialKOVM.pro_EndDate();
+                if (Date.parse(EndDate) > Date.parse(pro_End_Date)) {
+                    return "End Date should be less than or equal to the Project End Date"
+                }
+            }
+        }
+    };
+
+    var checkduplicate = function (field, rules, i, options) {
+        var count = 0;
+        $.each(milestoneVM.projectMilestones(), function (index, val) {
+            if (field.val() == val.mil_Name()) {
+                count = count + 1;
+            }
+        })
+        if (count > 1) {
+            return "MileStone already exists";
+        }
+    };
+
+    //Format date
+    function ConvertToDate(OldDate) {
+        // DD- MM --YYYY
+        var pattern = new RegExp(/^(0?[1-9]|[12][0-9]|3[01])[\/\-\.](0?[1-9]|1[012])[\/\-\.](\d{4})$/);
+        var match = pattern.exec(OldDate);
+        if (match == null)
+            return false;
+
+        var year = match[3];
+        var month = match[2] * 1;
+        var day = match[1] * 1;
+        var date = new Date(year, month - 1, day); // because months starts from 0.
+        return date;
+    }
+</script>

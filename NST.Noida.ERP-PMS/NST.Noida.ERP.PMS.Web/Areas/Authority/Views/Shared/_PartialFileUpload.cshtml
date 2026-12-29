@@ -1,0 +1,78 @@
+﻿@model NST.Noida.ERP.PMS.Models.Common.UploadedFile
+
+@{var formId = "uploadDoc" + @Model.FolderName; }
+
+<form id="@formId">
+    @if (@Model.FolderName == "BOQ")
+    {
+        @Html.TextBoxFor(x => x.UploadFile, new { type = "file", accept = ".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel", id = "UploadFile" + Model.FolderName, name = "UploadFile", Class = "upload" })
+        @Html.HiddenFor(x => x.ParentID, new { id = "ParentID" + Model.FolderName })
+        @Html.HiddenFor(x => x.FolderName)
+    }
+    else
+    {
+        @Html.TextBoxFor(x => x.UploadFile, new { type = "file", accept = ".pdf", id = "UploadFile" + Model.FolderName, name = "UploadFile", Class = "upload", onchange = "checkExtension(this)" })
+        @Html.HiddenFor(x => x.ParentID, new { id = "ParentID" + Model.FolderName })
+        @Html.HiddenFor(x => x.FolderName)
+    }
+</form>
+
+<script type="text/javascript">
+
+    $("input:file").on("change", function (e) {
+
+        if (e.target.files[0] != null) {
+
+            if (e.target.files[0].name.length > 124) {
+
+                alertify.error("Name of the file can not be more than 120 characters.");
+
+            }
+        }
+    });
+
+    function checkExtension(e) {
+        var id = e.id;
+        var files = e.files;// FileList object
+        // Loop through the FileList and render image files as thumbnails.
+        for (var i = 0, f; f = files[i]; i++) {
+
+            var reader = new FileReader();
+
+            reader.onload = (function (theFile) {
+                var file_name = decodeURIComponent(theFile.name);
+                var extension = file_name.replace(/^.*\./, '');
+
+                // Iff there is no dot anywhere in filename, we would have extension == filename,
+                // so we account for this possibility now
+                if (extension == file_name) {
+                    extension = '';
+                } else {
+                    // if there is an extension, we convert to lower case
+                    // (N.B. this conversion will not effect the value of the extension
+                    // on the file upload.)
+                    extension = extension.toLowerCase();
+                }
+
+                switch (extension) {
+                    case 'pdf':
+                        break;
+
+                    default:
+                        // Cancel the form submission
+                        // event.preventDefault();
+                        $("#" + id).val('');
+                        alertify.error("Upload only pdf document.");
+                        return false;
+                }
+
+                return function (e) {
+                };
+            })(f);
+
+        }
+    }
+
+
+
+</script>

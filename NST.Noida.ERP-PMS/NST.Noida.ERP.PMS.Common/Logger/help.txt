@@ -1,0 +1,40 @@
+1. Download log4net nuget package. Add its reference.
+2. Add this inside <configSections> in web.config file
+	 <section name="log4net" type="log4net.Config.Log4NetConfigurationSectionHandler, log4net" />
+3. Add this inside <configuration> in web.config file
+	<log4net>
+    <!--  
+  This stores information in the Noida.ERP.txt file.  It only captures log events
+  that contain the key word test or error.
+  -->
+    <appender name="RollingFileAppender" type="log4net.Appender.RollingFileAppender">
+      <file value="Logs\Noida.ERP" />
+      <datePattern value="yyyy-MM-dd'.log'" />
+      <appendToFile value="true" />
+      <rollingStyle value="Date" />
+      <maxSizeRollBackups value="1" />
+      <maximumFileSize value="2560KB" />
+      <staticLogFileName value="false" />
+      <layout type="log4net.Layout.PatternLayout">
+        <param name="ConversionPattern" value="%d =&gt; %-5p %c.%M():%L - %m%n" />
+      </layout>
+    </appender>
+    <root>
+      <!-- Options are "ALL", "DEBUG", "INFO", "WARN", "ERROR", "FATAL" and "OFF". -->
+      <level value="DEBUG" />
+      <appender-ref ref="RollingFileAppender" />
+      <appender-ref ref="RollingFileAppenderPIP" />
+    </root>
+  </log4net>
+
+----How to use Logservice inside any controller----
+
+1. Create a reference of 'ILogService' interface, named log in any controller where you want to log.
+
+	 private ILogService log = null;
+
+2. Create an object of LogService class and assign its address to log, in the Controller Constructor. 
+
+	log = new LogService();
+
+3. Use this log variable to log anything.

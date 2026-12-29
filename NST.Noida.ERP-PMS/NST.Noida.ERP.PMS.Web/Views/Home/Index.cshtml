@@ -1,0 +1,315 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Dashboard";
+}
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">'
+        + '<li class="breadcrumb-item"><a href="/">Home</a></li>'
+        + '<li class="breadcrumb-item active"><a href="/Home/Dashboard">Dashboard</a></li>'
+        + '</ol>');
+</script>
+
+<style>
+    .borderBottom {
+        border-bottom: black dashed 1px;
+        padding: 10px 0px;
+    }
+
+    #piechart_ProjectType, #piechart_ProjectCategory #piechart_WorkCircle div div div svg rect {
+        /*width: 566px !important;*/
+    }
+
+    .total {
+        color: rgb(94, 151, 246);
+    }
+
+    .active, completed {
+        color: rgb(219, 68, 55);
+    }
+
+    .bar_type {
+        float: right;
+    }
+
+    .col-md-6 {
+    }
+
+    .col-chart {
+        border: 1px solid #ddb2b2 !important;
+    }
+
+    h6.col-chart {
+        font-size: 14px;
+        font-weight: bold;
+        background-color: aqua;
+        border: 1px solid #ddb2b2;
+        margin: 0;
+        padding: 4px;
+        text-transform: uppercase;
+    }
+
+    .card, .card-header {
+        border-radius: 0 !important;
+    }
+
+    .card-header {
+        background-color: #006cac !important;
+        color: white !important;
+        padding: .75rem 1.25rem;
+        margin-bottom: 0;
+        font-size: 14px !important;
+        text-transform: uppercase;
+    }
+
+    .btn-custom {
+        border-radius: 0;
+        padding: 3px 35px;
+        color: #fff;
+        font-size: .85rem;
+        margin-top: 0px;
+    }
+</style>
+
+<div id="dashboardCharts" class="dashboard-charts page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 pt-2 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pb-1">Dashboard</h1>
+                <div class="text-right d-inline-block float-right">
+                    @*<input id="btn-download" type="button" class="btn btn-sm btn-custom btn-success btn-danger text-uppercase" value="download"/>*@
+                    <a href="~/Authority/Report/Dashboard" class="btn btn-success btn-custom btn-submit btn-sm text-uppercase">Status Report</a>
+                </div>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control full-width rounded-0" data-bind="value: _cvvm.FinancialYear" />
+                        @*<input class="form-control full-width rounded-0" data-bind="kendoDropDownList: {  data: _cvvm.FinancialYearDropDownList, dataTextField: 'Text', dataValueField: 'Value', value: _cvvm.FinancialYear ,optionLabel: '--financial year--' }" />*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 mb-3">
+        <div class="row m-0">
+            <div class="col-md-6 pl-0">
+                <div class="card">
+                    <h6 class="card-header">All Projects </h6>
+                    <div class="col-chart" id="piechart_AllProjects"></div>
+                </div>
+            </div>
+            <div class="col-md-6 pr-0">
+                <div class="card">
+                    <h6 class="card-header">Projects by Type</h6>
+                    <div class="col-chart" id="piechart_ByProjectType"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 mb-3">
+        <div class="row m-0">
+            <div class="col-md-6 pl-0">
+                <div class="card">
+                    <h6 class="card-header">Projects by Department</h6>
+                    <div class="col-chart" id="piechart_ByDepartment"></div>
+                </div>
+            </div>
+            <div class="col-md-6 pr-0">
+                <div class="card">
+                    <h6 class="card-header">Projects by Division</h6>
+                    <div class="col-chart" id="piechart_ByDivision"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="container-fluid flex-grow">
+        <!-- inner content wrapper starts here  -->
+        <div class="content-area">
+            <div id="NoDashboardData">
+                <center> <h2>----</h2></center>
+            </div>
+        </div>
+        <!-- inner content wrapper ends here  -->
+    </section>
+</div>
+
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+<script src="~/Scripts/dashboard/DashboardKOVM.js"></script>
+
+<script type="text/javascript">
+
+    var _cvvm = new DashboardChartsVVM();
+    ko.cleanNode(document.getElementById("dashboardCharts"));
+    ko.applyBindings(_cvvm, document.getElementById("dashboardCharts"));
+    _cvvm.InitializeBasicData();
+
+    $(document).ready(function () {
+
+        $("#category").hide();
+        $("#type").show();
+        $("#workCircle").hide();
+        $("#division").hide();
+
+        $("#NoDashboardData").show();
+        $("#DashboardData").hide();
+
+        google.charts.load('current', { packages: ['corechart', 'bar'] });
+        google.charts.setOnLoadCallback(function () {
+            _cvvm.FinancialYear("2022-23");
+            //_cvvm.FinancialYear("2021");
+            _cvvm.BudgetDepartment(1);
+        });
+    });
+</script>
+<script type="text/javascript">
+    @* pie Chart *@
+    $(document).ready(function () {
+        SetMenuAsSelected("Dashboard");
+    });
+
+    function drawChartPieChart(chartData, Id, columnOne, columnTwo, title) {
+        var data = new google.visualization.DataTable();
+
+        data.addColumn('string', columnOne);
+        data.addColumn('number', columnTwo);
+        data.addColumn({ type: 'string', role: 'tooltip' });
+
+        data.addRows(chartData);
+
+        var options = {
+          //  title:title,
+            pieSliceText: 'none',
+            tooltip: {
+                textStyle: { bold: false, color: '#000000', fontSize: 11 },
+                showColorCode: false,
+                isHtml: true,
+                ignoreBounds: true,
+                text: 'both'//, trigger: 'selection'
+            },
+            legend:
+                {
+                    position: 'labeled',
+                },
+            chartArea: {
+                width: "82%",
+                height: "85%",
+                right: "",
+                left: ""
+            },
+            height: 300,
+
+            is3D: true,
+            colors: ['#6633CC', '#66AA00', 'rgb(255, 153, 0)', '#994499']
+        };
+
+        var chart = new google.visualization.PieChart(document.getElementById(Id));
+        chart.draw(data, options);
+    }
+
+    @* Coulmn and Bar Chart *@
+    function drawChartBarChart(chartData, Id, columnOne, columnTwo, columnThree, title) {
+        google.charts.load('current', { packages: ['corechart', 'bar'] });
+        var data = new google.visualization.DataTable();
+
+        data.addColumn('string', columnOne);
+        data.addColumn('number', columnTwo);
+        data.addColumn({ type: 'string', role: 'tooltip' });
+        data.addColumn('number', columnThree);
+        data.addColumn({ type: 'string', role: 'tooltip'});
+
+        data.addRows(chartData);
+
+        var options = {
+            tooltip: { isHtml: true },
+            //width: 550,
+            height: 300,
+            theme: 'material',
+            legend: {
+                position: 'left',
+                alignment: 'middle',
+                labels: {
+                    font: "6px ",
+                    textStyle: { fontSize: 9 }
+                }
+            },
+            chartArea: {
+                //top: 20
+            },
+        };
+
+        var chart = new google.visualization.ColumnChart(document.getElementById(Id));
+        chart.draw(data, options);
+    }
+
+    @* Donut Chart *@
+    function drawChartDonutChart(chartData, Id, columnOne, columnTwo, title) {
+        var data = new google.visualization.DataTable();
+
+        data.addColumn('string', columnOne);
+        data.addColumn('number', columnTwo);
+
+        data.addRows(chartData);
+
+        var options_donut = {
+          //  title: title,
+            legend: {
+                position: 'left',
+                alignment: 'center',
+                labels: {
+                    font: "20px ",
+                    margin: "0",
+                    padding:"0"
+                }
+            },
+            chartArea: {
+                width: "95%",
+                height: "85%",
+                left: "0",
+                right:"0"
+            }
+            , height: 200,
+            //is3D: true,
+            pieHole: 0.4,
+            colors: ['#22AA99', '#FF9900']
+        };
+
+        var chart = new google.visualization.PieChart(document.getElementById(Id));
+        chart.draw(data, options_donut);
+    }
+
+    $('#btn-download').click(function () {
+        screenshotPage();
+    });
+
+    function screenshotPage() {
+        // 1. Rewrite current doc's imgs, css, and script URLs to be absolute before
+        // we duplicate. This ensures no broken links when viewing the duplicate.
+        urlsToAbsolute(document.images);
+        urlsToAbsolute(document.querySelectorAll("link[rel='stylesheet']"));
+        urlsToAbsolute(document.scripts);
+
+        // 2. Duplicate entire document tree.
+        var screenshot = document.documentElement.cloneNode(true);
+
+        // 3. Screenshot should be readyonly, no scrolling, and no selections.
+        screenshot.style.pointerEvents = 'none';
+        screenshot.style.overflow = 'hidden';
+        screenshot.style.userSelect = 'none'; // Note: need vendor prefixes
+
+        // 4. … read on …
+
+        // 5. Create a new .html file from the cloned content.
+        var blob = new Blob([screenshot.outerHTML], { type: 'text/html' });
+
+        // Open a popup to new file by creating a blob URL.
+        window.open(window.URL.createObjectURL(blob));
+    }
+</script>

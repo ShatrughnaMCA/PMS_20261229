@@ -1,0 +1,102 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@{
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var projectType = ViewBag.ProjectType;
+    var APIUrl = ViewBag.ApiUrl;
+    //var APIUrl = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["ApiUrl"]) ? ConfigurationManager.AppSettings["ApiUrl"] : string.Empty;
+    var menuID = MenuMaster.TentativeVariation;
+    var IsEditUpdate = false; var loginUserId = 0; var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+
+<script src="~/Areas/Authority/Content/Script/TentativeVariationKOVM.js"></script>
+
+<div id="TenTativeDiv" class="content-area">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block pb-1">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0">Tentative Variation</h2>
+        </div>
+    </div>
+    <div class="col-12 pl-3 pr-0">
+        <div class="row">
+            <div class="col-4">
+                <label>Variation Amount</label>
+                <input type="number" max="99999999999999" class="form-control rounded-0 mb-1 validate[custom[price], min[1], maxSize[15]]" data-bind="value:_tvvm.VariationVM().pro_VariationAmount" />
+            </div>
+            <div id="ApprovedBy" class="col-4">
+                <label class="required">To be Approved By</label>
+                <div class="k-content">
+                    <label type="hidden" class="full-width" data-bind="value: _tvvm.VariationVM().pro_Variation_Approved_By" />
+                    <input id="projectDriven" class="form-control full-width rounded-0 mb-1 "
+                           data-bind="kendoDropDownList: { data: _tvvm.VariationApproverDropDownList, dataTextField: 'RefName', dataValueField: 'Id',value: _tvvm.VariationVM().pro_Variation_Approved_By,  optionLabel : '--select approver--', filter: 'contains'}" />
+                </div>
+            </div>
+
+            <div class="col-4">
+                <label>Extended Date of Completion</label>
+                <div type="hidden" class="validate[custom[date],funcCall[checkUpdateExtendeddDate[$this.id]]]" data-bind="value: _tvvm.VariationVM().pro_Extended_Date_Completion()!=null? moment(_tvvm.VariationVM().pro_Extended_Date_Completion()).format('DD-MM-YYYY'):_tvvm.VariationVM().pro_Extended_Date_Completion(), attr: { id: 'Extended_Date_Completion_' + '1' }">
+                    <div class="k-content" data-provide="datepicker">
+                        <input id="projectStartDate" class="full-width rounded-0" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _tvvm.VariationVM().pro_Extended_Date_Completion, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-4">
+                <label>Date of Initiation</label>
+                <div type="hidden" class="validate[custom[date]" data-bind="value: _tvvm.VariationVM().pro_Variation_Initiation_Date()!=null? moment(_tvvm.VariationVM().pro_Variation_Initiation_Date()).format('DD-MM-YYYY'):_tvvm.VariationVM().pro_Variation_Initiation_Date(), attr: { id: 'Variation_Initial_Date_' + '1' }">
+                    <div class="k-content" data-provide="datepicker">
+                        <input id="TentativeInitiation" class="full-width" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _tvvm.VariationVM().pro_Variation_Initiation_Date, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-8">
+                <label class="required">Remarks</label>
+                <input type="text" maxlength="150" class="form-control rounded-0 mb-1 validate[min[2], maxSize[150]]" data-bind="value:_tvvm.VariationVM().Remark" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 mt-3 text-center">
+        <div class="btn-wrap pb-3">
+            <input type="button" id="btn-variation-cancel" class="btn btn-custom btn-cancel btn-success" value="Cancel" data-bind="click:_tvvm.CancelVariationDetail" />
+            <input type="button" id="btn-variation-submit" class="btn btn-custom btn-submit btn-success" value="Save" data-bind="click:_tvvm.SubmitVariationDetail" />
+        </div>
+    </div>
+
+</div>
+<script type="text/javascript">
+    var _tvvm = new TentativeVariationVVM();
+    ko.cleanNode(document.getElementById("TenTativeDiv"));
+    ko.applyBindings(_tvvm, document.getElementById("TenTativeDiv"));
+    
+    $(document).ready(function () {
+        //$("#gridRemarksDataVariation").data("kendoGrid").wrapper.find(".k-grid-header-wrap").off("scroll.kendoGrid");
+        //$("#tentativeVariation").validationEngine({});
+
+        var projectid = $("#hdnProjectId").val();
+        _tvvm.projectID(projectid);
+
+       
+
+        // 22 jan 2019
+        var _UserID = LoggedIn_userId != null && LoggedIn_userId != '' ? parseInt(LoggedIn_userId) : 0;
+        if (_UserID > 0) {
+            _tvvm.BindVariationApproverDropDownList(_UserID, _appid);
+        }// 22 jan 2019
+        
+    });
+    
+</script>

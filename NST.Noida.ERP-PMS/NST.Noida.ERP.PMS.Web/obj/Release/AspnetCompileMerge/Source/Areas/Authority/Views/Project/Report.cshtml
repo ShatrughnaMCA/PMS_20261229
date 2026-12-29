@@ -1,0 +1,80 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Models
+@{
+    ViewBag.Title = "ProjectReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    var api = ViewBag.ApiUrl;
+}
+<style>
+</style>
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Report/Report/ProjectReport">Project Report</a></li></ol>');
+</script>
+
+<div class="content-area">
+    <div class="row bdr-btm-green page-spcaing">
+        <div class="col-md-3">
+            <h1 class="page-title">Report</h1>
+        </div>
+        <div class="col-md-3">
+        </div>
+        <div class="col-md-3">
+            <label class="text-right float-right">Report Type: </label>
+        </div>
+        <div class="col-md-3">
+            @(Html.Kendo().DropDownList()
+                                          .Name("DDLproType")
+                                          .DataTextField("Text")
+                                          .DataValueField("Value")
+                                          .OptionLabel(" --- Select ---")
+                                          .BindTo(new List<SelectListItem>() {
+                                          new SelectListItem() { Text = "Department wise Report", Value = "1" },
+                                          new SelectListItem() { Text = "Location wise report", Value = "2" },
+                                          new SelectListItem() { Text = "Delayed Projects", Value = "3" },
+                                          new SelectListItem() { Text = "Latest Inspection", Value = "4" },
+                                          new SelectListItem() { Text = "Non-Inspected Projects", Value = "5" },
+                                          new SelectListItem() { Text = "Pending Status Report", Value = "6" },
+                                          new SelectListItem() { Text = "project On Hold", Value = "7" },
+                                          })
+                                          .Events(e => e.Change("ChangeGrid"))
+                                          .HtmlAttributes(new { style = "width: 100%;" })
+            )
+        </div>
+    </div>
+    <div class="row page-spcaing">
+        <div class="col-md-12 my-3" style="padding-left:0;padding-right:0;">
+            @(Html.Kendo().Grid<ProjectReportDepartmentVM>()
+                                    .Name("gridMasterData")
+                                    .Columns(columns =>
+                                    {
+                                        columns.Bound(c => c.DepartmentId).Hidden(true);
+                                        columns.Bound(c => c.DepartmentName).Width(180).Title("Department");
+                                        columns.Bound(c => c.DepartmentCount).Width(180).Title("Projects");
+                                    })
+                                    .HtmlAttributes(new { style = "height:405px;" })
+                                    .DataSource(dataSource => dataSource
+                                        .Ajax()
+                                        .ServerOperation(true)
+                                        .PageSize(10)
+                                        .Read(read => read.Url(api + "General/ProjectCategoryGraph").Data("AdditionalValue").Type(HttpVerbs.Get))
+                                    )
+            )
+        </div>
+    </div>
+</div>
+
+<script>
+    function ChangeGrid() {
+        //$('#gridMasterData').data('kendoGrid').dataSource.read();
+    }
+    function AdditionalValue() {
+        return {
+            reportTypeId: "1" 
+        };
+    }
+</script>
+

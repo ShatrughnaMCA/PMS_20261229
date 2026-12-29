@@ -1,0 +1,520 @@
+﻿
+
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+
+
+@{
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var projectType = ViewBag.ProjectType;
+}
+@{
+
+    var menuID = MenuMaster.ProjectClosure;
+    var IsEditUpdate = false; var loginUserId = 0; var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+
+
+@{ 
+    var APIUrl = ViewBag.ApiUrl;
+    //var APIUrl = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["ApiUrl"]) ? ConfigurationManager.AppSettings["ApiUrl"] : string.Empty;
+}
+
+<div class="row m-0">
+    <div class="col-12">
+        <div class="d-block bdr-btm-green pb-1 pr-3">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Project Closure</h2>
+        </div>
+    </div>
+    <div class="col-12" id="ProjectClosurePartialView">
+        @Html.Partial("~/Areas/General/Views/Shared/_ProjectClosurePartialView.cshtml")
+    </div>
+</div>
+<div id="Projectclosertable">
+    <div class="row mt-4 mx-0">
+        <div class="col-12 mb-3">
+            <div class="k-content">
+                <span id="ErrorMsg" class="float-right col-sm-3"></span>
+                <div id="projectStatusGrid" class="custom-grid" data-bind="kendoGrid: {
+                            data: $root.ProjectMilestone,
+                          columns: [
+                                { field: 'mil_Name()', title: 'Milestone Name', width:'120px' },
+                                { field: 'mil_StartDate()', title: 'Start Date',type:'date', width:'120px' },
+                                { field: 'mil_EndDate()', title: 'End Date', width:'120px' },
+                                { field: 'mil_ActualWorkPercentage()', title: '% of Total Work', width:'120px' },
+                                { field: 'mil_InspectedDate()' , title: 'Inspected Date', width:'120px' },
+                                { field: 'milInspectedStatus_Name()' ,title: 'Inspected Status', width:'120px' },
+                                { field: 'mil_CompletionPercentage_Name()' , title: 'Completion (%)', width:'120px' },
+                                { field: 'mil_InspectedBy_Name()' , title: 'Inspected By', width:'120px' },
+                                { field: 'mil_Remarks()' , title: 'Remarks', width:'120px' },
+
+                         ],
+                         rowTemplate: 'rowTmplClosure',
+                         useKOTemplates: true ,
+                         scrollable: true,
+                         filterable: true,
+                         sortable: true,
+                         pageable: { pageSize: 5 } }"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <script id="rowTmplClosure" type="text/html">
+        <tr>
+            <td>
+                <span class="truncate" data-toggle="tooltip" data-placement="top" data-bind="text:mil_Name,attr:{title:mil_Name()}"> </span>
+            </td>
+            <td>
+                <span data-bind="text: moment(mil_StartDate()).format('DD-MMM-YYYY')"> </span>
+            </td>
+            <td>
+                <span data-bind="text: moment(mil_EndDate()).format('DD-MMM-YYYY')"> </span>
+            </td>
+            <td>
+                <span data-bind="text: mil_ActualWorkPercentage"> </span>
+                <span data-bind="text: mil_TotalWorkPercentage,visible:false"> </span>
+
+            </td>
+            <td>
+                <span data-bind="text: moment(mil_InspectedDate()).format('DD-MMM-YYYY')"> </span>
+            </td>
+            <td>
+                <span data-bind="text: mil_InspectedStatus_Name"> </span>
+            </td>
+            <td>
+                <span data-bind="text: mil_CompletionPercentage_Name"> </span>
+            </td>
+            <td>
+                <span data-bind="text: mil_InspectedBy_Name"> </span>
+            </td>
+            <td>
+                <span class="truncate" data-toggle="tooltip" data-placement="top" data-bind="text: mil_Remarks,attr:{title:mil_Remarks()}"> </span>
+            </td>
+        </tr>
+    </script>
+    <form id="ClosureForm">
+        <div class="row m-0">
+            <div class="col-12">
+                <div class="row my-0">
+
+
+                    <div class="col-4" data-bind="css: $root.IsWaitingForApprovalProject() == true ? '' : 'di-none'">
+                        <label class="required">Project Status</label>
+                        <div class="k-content">
+                            <label type="hidden" class="full-width validate[required]" data-bind="value: $root.ClosureUpdate.pro_status" />
+                            <input class="form-control full-width rounded-0" disabled readonly data-bind="kendoDropDownList: {  data: $root.projectStatus, dataTextField: 'Text', dataValueField: 'Value',value: $root.ClosureUpdate.pro_status }" />
+                        </div>
+                    </div>
+
+                    <div class="col-4" data-bind="css: $root.IsWaitingForApprovalProject() == false ? '' : 'di-none'">
+                        <label class="required">Project Status</label>
+                        <div class="k-content">
+                            <label type="hidden" class="full-width validate[required]" data-bind="value: $root.ClosureUpdate.pro_status" />
+                            <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: {  data: $root.projectStatus, dataTextField: 'Text', dataValueField: 'Value',value: $root.ClosureUpdate.pro_status }" />
+                        </div>
+                    </div>
+                    <div class="col-4" data-bind="css: $root.ClosureUpdate.pro_status() != '3' ? 'di-none' : ''">
+                        <label class="required">Project Closure Date</label>
+                        <div id="closuredate"
+                             data-bind="value: $root.projectClosureDate()!=null? moment($root.projectClosureDate()).format('DD-MM-YYYY'):$root.projectClosureDate(), attr: { id: 'closureDate'},css: $root.ClosureUpdate.pro_status() == '3' ? { 'validate[required,custom[date],funcCall[checkclosureDates[$this.id]]]': true } : '' ">
+
+                        </div>
+                        <input class="rounded-0 full-width" type="datetime" onkeydown="event.preventDefault()"
+                               data-bind="kendoDatePicker: {value: $root.projectClosureDate,format: 'dd-MMM-yyyy'}" />
+                        <div class="input-group-addon">
+                            <span class="cal-icn"></span>
+                        </div>
+                    </div>
+                    <div class="col-4" data-bind="css: $root.ClosureUpdate.pro_status() != '3' ? 'di-none' : ''">
+                        <label class="required">Bond Closure Date</label>
+                        <div id="b_closuredate"
+                             data-bind="value: $root.BondClosureDate()!=null? moment($root.BondClosureDate()).format('DD-MM-YYYY'):$root.BondClosureDate(), attr: { id: 'b_closuredate'},css: $root.ClosureUpdate.pro_status() == '3' ? { 'validate[required,custom[date],funcCall[checkclosureDates[$this.id]]]': true } : '' ">
+
+                        </div>
+                        <input class="rounded-0 full-width" type="datetime" onkeydown="event.preventDefault()"
+                               data-bind="kendoDatePicker: {value: $root.BondClosureDate,format: 'dd-MMM-yyyy'}" />
+                        <div class="input-group-addon">
+                            <span class="cal-icn"></span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <label>Variation Amount</label>
+                        <input maxlength="15" type="text" class="form-control rounded-0 mb-2 validate[custom[price],maxSize[15]]" data-bind="value: $root.ClosureUpdate.pro_VariationAmount" readonly>
+                    </div>
+
+                    <div class="col-4 " data-bind="css: $root.ClosureUpdate.pro_status() != '3' ? 'di-none' : ''">
+                        <label class="required">Closure Amount</label>
+                        <input maxlength="10" type="text"
+                               class="form-control rounded-0"
+                               data-bind="value: $root.ClosureUpdate.pro_ClosureAmount, event: {change : $root.CheckClosureAmount},css: $root.ClosureUpdate.pro_status() == '3' ? { 'validate[required,custom[price],maxSize[10]]': true } : '' ">
+                    </div>
+                    <div class="col-4">
+                        <label>Contractor Bond Amount</label>
+                        <input class="form-control rounded-0" data-bind="value: $root.ClosureUpdate.pro_CBAmount" readonly>
+                    </div>
+
+
+                    <div class="col-4" data-bind="css: $root.ClosureUpdate.pro_status() != '3' ? 'di-none' : ''">
+                        <label class="required">Actual Date of Completion</label>
+                        <div type="hidden" class="validate[required, custom[date]]"
+                             data-bind="value: moment($root.ClosureUpdate.pro_Closure_ActualCompletionDate()).format('DD-MM-YYYY'), attr: { id: 'pro_Closure_ActualCompletionDate_' + '1'  }">
+                            <div class="k-content" data-provide="datepicker">
+                                <input onchange="this.focus()" id="ActualCompletionDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: $root.ClosureUpdate.pro_Closure_ActualCompletionDate, format: 'dd-MMM-yyyy' }" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4" data-bind="css: $root.ClosureUpdate.pro_status() != '3' ? 'di-none' : ''">
+                        <label class="required">Penalty for Time Extension</label>
+                        <input class="form-control rounded-0"
+                               data-bind="value: $root.ClosureUpdate.pro_Closure_PanaltyTimeExtention,css: $root.ClosureUpdate.pro_status() == '3' ? { 'validate[required,custom[price],maxSize[10]]': true } : '' ">
+                    </div>
+                    <div class="col-4" data-bind="css: $root.ClosureUpdate.pro_status() != '3' ? 'di-none' : ''">
+                        <label class="required">Defect Memo</label>
+                        <input class="form-control rounded-0" data-bind="value: $root.ClosureUpdate.pro_Closure_DefaultMemo,css: $root.ClosureUpdate.pro_status() == '3' ? { 'validate[required,custom[price],maxSize[10]]': true } : '' ">
+                    </div>
+                    <div class="col-4" data-bind="css: $root.ClosureUpdate.pro_status() != '3' ? 'di-none' : ''">
+                        <label class="required">Any other Recovery</label>
+                        <input class="form-control rounded-0" data-bind="value: $root.ClosureUpdate.pro_Closure_AnyOtherRecovery,css: $root.ClosureUpdate.pro_status() == '3' ? { 'validate[required,custom[price],maxSize[10]]': true } : '' ">
+                    </div>
+
+
+                    <div class="row m-0" data-bind="css: $root.ClosureUpdate.pro_status() != '3' ? 'di-none' : ''">
+                        <div class="col-12">
+                            <div class="d-block bdr-btm-green pb-1 pr-3">
+                                <label>Completion Certificate by Project Team</label>
+                            </div>
+                        </div>
+
+                        <div class="col-4" data-bind="css: $root.ClosureUpdate.pro_status() != '3' ? 'di-none' : ''">
+                            <label class="required">Assistant Manager</label>
+                            <input class="form-control rounded-0" data-bind="value: $root.ClosureUpdate.pro_Closure_JuniorManager,css: $root.ClosureUpdate.pro_status() == '3' ? { 'validate[required]': true } : '' ">
+                        </div>
+                        <div class="col-4" data-bind="css: $root.ClosureUpdate.pro_status() != '3' ? 'di-none' : ''">
+                            <label class="required">Manager</label>
+                            <input class="form-control rounded-0" data-bind="value: $root.ClosureUpdate.pro_Closure_Manager,css: $root.ClosureUpdate.pro_status() == '3' ? { 'validate[required]': true } : '' ">
+                        </div>
+                        <div class="col-4" data-bind="css: $root.ClosureUpdate.pro_status() != '3' ? 'di-none' : ''">
+                            <label class="required">Senior Manager</label>
+                            <input class="form-control rounded-0" data-bind="value: $root.ClosureUpdate.pro_Closure_SeniorManager,css: $root.ClosureUpdate.pro_status() == '3' ? { 'validate[required]': true } : '' ">
+                        </div>
+                    </div>
+
+                    <div class="col-4" data-bind="css: $root.ClosureUpdate.pro_status() != '3' ? 'di-none' : ''">
+                        <label class="required">Security Withheld Amount</label>
+                        <input class="form-control rounded-0" data-bind="value: $root.ClosureUpdate.pro_Closure_SecurityWithHeldAmount,css: $root.ClosureUpdate.pro_status() == '3' ? { 'validate[required,custom[price],maxSize[10]]': true } : '' ">
+                    </div>
+
+                    <div class="col-12">
+                        <div class="full-width">
+                            <label>Remark</label>
+                            <textarea class="form-control closure-txtarea rounded-0 mb-2 validate[maxSize[100]" data-bind="value: $root.ClosureUpdate.pro_Remarks"></textarea>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+        </div>
+
+
+    </form>
+    <div class="row">
+        <div class="col-sm-8 col-sm-offset-4">
+            <div class="modal fade" id="SelectClosureApproverPopUp" role="dialog">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="modal-dialog modal-md">
+                            <form class="ApproverListApprove">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h4 class="modal-title">Select Approver</h4>
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    </div>
+                                    <div class="modal-body" style="overflow: auto;">
+                                        <div class="forms">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <label class="required">Approver List</label>
+                                                    <div class="full-width validate[required]" data-bind="value: $root.pimsUserId">
+                                                        <input class="form-control full-width rounded-0 mb-1" type="text" data-bind="kendoDropDownList: { data: $root.pimsUsers, dataTextField :'text', dataValueField  :'id', value: $root.pimsUserId, optionLabel : ' -- Select --'}" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row mx-0 mt-3">
+                                            <div class="col-12 text-center page-spacing">
+                                                <div class="btn-wrap pb-3">
+                                                    <input type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" />
+                                                    <input type="button" id="btnClosureSave" value="Save" class="btn btn-custom btn-submit" data-bind="click : projectClosureKOVM.Submit" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-8 col-sm-offset-4">
+            <div class="modal fade" id="ApprovedPopUpClosure" role="dialog">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="modal-dialog modal-md">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <label>Remark</label>
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                </div>
+                                <div class="modal-body" style="overflow: auto;">
+                                    <div class="forms">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <textarea class="form-control closure-txtarea rounded-0 mb-2 validate[maxSize[500]" data-bind="value: projectClosureKOVM.ClosureUpdate.Remark"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mx-0 mt-3">
+                                        <div class="col-12 text-center page-spacing">
+                                            <div class="btn-wrap pb-3">
+                                                <input type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" />
+                                                <input type="button" value="Save" class="btn btn-custom btn-submit" data-bind="click:$root.saveClosureRemark" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mx-0 mt-3">
+                                        <div class="col-12 text-center page-spacing">
+                                            <a href="" data-toggle="modal" data-target="#AllRemarksPopUpClosure">View Previous Remarks</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="AllRemarksPopUpClosure" role="dialog">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1>Previous Remark</h1>
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+                        <div class="modal-body" style="overflow: auto;">
+
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="col-md-12 my-3">
+                                        @(Html.Kendo().Grid<ApprovedRejectCommentVM>()
+                                                                                                             .Name("gridRemarksDataClosure")
+                                                                                                             .Columns(columns =>
+                                                                                                             {
+                                                                                                                 columns.Bound(c => c.Remark).Width(120).Title("Remark").Filterable(true);
+                                                                                                                 columns.Bound(c => c.ApproveDate).Width(110).Title("Date").ClientTemplate("#= kendo.toString(ApproveDate==null?'':ApproveDate, \"dd-MMM-yyyy\") #");
+                                                                                                             })
+                                                                                                             .Pageable(pageable =>
+                                                                                                             {
+                                                                                                                 pageable.Refresh(true);
+                                                                                                                 pageable.PageSizes(new[] { 10, 20, 50, 100 });
+                                                                                                                 pageable.Messages(messages => messages.Empty("No data found"));
+                                                                                                             })
+                                                                                                             .Sortable()
+                                                                                                             .Scrollable()
+                                                                                                             .Filterable(f => f.Operators(o => o.ForString(fs =>
+                                                                                                             {
+                                                                                                                 fs.Clear().Contains("Contains");
+                                                                                                                 fs.DoesNotContain("Does not contain");
+                                                                                                                 fs.IsEqualTo("Is Equal to");
+                                                                                                                 fs.IsNotEqualTo("Not equal to");
+                                                                                                                 fs.StartsWith("Starts with");
+                                                                                                                 fs.EndsWith("Ends with");
+                                                                                                             })))
+                                                                                                             .Resizable(resize => resize.Columns(true))
+                                                                                                             .HtmlAttributes(new { style = "height:405px;" })
+                                                                                                             .DataSource(dataSource => dataSource
+                                                                                                             .WebApi()
+                                                                                                             .ServerOperation(true)
+                                                                                                             .PageSize(10)
+                                                                                                             .ServerOperation(false)
+                                                                                                             .Model(model =>
+                                                                                                             {
+                                                                                                                 model.Id(p => p.ApproveLog_Id);
+                                                                                                             })
+                                                                                                             .Read(read => read.Url(APIUrl + "/Project/ApproveRejectComments").Data("ProjectIdWiseRemark")
+
+                                                                                                                 //.Data("AdditionalValue")
+                                                                                                                 .Type(HttpVerbs.Get)
+                                                                                                                 ))
+                                        )
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="projectClosureHead">
+        <div class="row m-0">
+            <div class="col-12 page-spcaing">
+                <h3 class="text-warning">Project Closed</h3>
+            </div>
+        </div>
+    </div>
+    <div class="row m-0">
+        <div class="col-12 text-center page-spacing">
+            <div class="btn-wrap pb-3">
+                <input type="button" value="Cancel" data-bind="click:$root.btnCancel" class="btn btn-custom btn-cancel" />
+                <input type="button" id="btnSaveClosure" class="btn btn-custom btn-submit" value="Save As Draft" data-bind="click: projectClosureKOVM.SaveAsDraft" />
+                <input type="button" id="btnSendForApprovalClosure" data-toggle="modal" data-target="#SelectClosureApproverPopUp" value="Submit" class="btn btn-custom btn-submit" />
+                <input type="button" id="btnApprovedClosure" data-toggle="modal" data-target="#ApprovedPopUpClosure" value="Approve" class="btn btn-custom btn-submit" data-bind="click : projectClosureKOVM.btnClosureApprove" />
+                <input type="button" id="btnRejectClosure" data-toggle="modal" data-target="#ApprovedPopUpClosure" value="Reject" class="btn btn-custom btn-submit" data-bind="click : projectClosureKOVM.btnClosureReject" />
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    var status_type_closed = '@NST.Noida.ERP.PMS.Common.Constants.StatusType.closed';
+</script>
+@Scripts.Render("~/bundles/ProjectClosure")
+
+<script type="text/javascript">
+    var projectClosureKOVM = new ProjectClosureKOVM();
+    ko.applyBindings(projectClosureKOVM, document.getElementById('Projectclosertable'));
+
+    $(document).ready(function () {
+        $("#gridRemarksDataClosure").data("kendoGrid").wrapper.find(".k-grid-header-wrap").off("scroll.kendoGrid");
+        $("#projectClosureHead").hide();
+        $("#ClosureForm").validationEngine('attach', { 'updatePromptsPosition': true });
+
+        $(".ApproverListApprove").validationEngine({});
+
+        var projectId = $("#hdnProjectId").val();
+        projectClosureKOVM.pro_ProjectId(projectId);
+        if (projectId != undefined && projectId != 0 && projectId != null && projectId != "") {
+            projectClosureKOVM.load_ProjectMilestoneData(projectId);
+        }
+
+        // 22 jan 2019
+        var _UserID = LoggedIn_userId != null && LoggedIn_userId != '' ? parseInt(LoggedIn_userId) : 0;
+        if (_UserID > 0) {
+            projectClosureKOVM.getPimsUsersData(_UserID, _appid);
+        }// 22 jan 2019
+
+    });
+
+    
+
+     $(function () {
+         $("#btnSendForApprovalClosure").click(function () {
+            var mycodition = true; var roleType = '@RoleType';
+            var vglobalCreateBy = $("#hdnCreatedBy").val();
+            var vgloablLoginUserId = gloablLoginUserId;
+            if (roleType == 'A') {
+                if (vglobalCreateBy == vgloablLoginUserId) {
+                    $("#SelectClosureApproverPopUp").modal('hide');
+                    projectClosureKOVM.ClosureUpdate.ApprovedBy(vgloablLoginUserId)
+                    projectClosureKOVM.SubmitByAdmin();
+                    return false;
+                }
+                else {
+                    $("#SelectClosureApproverPopUp").modal('show');
+                    return false;
+                }
+            }
+            else {
+                $("#SelectClosureApproverPopUp").modal('show');
+                return false;
+            }
+        });
+    });
+
+
+
+
+
+
+    var checkclosureDates = function (field, rules, i, options) {
+        if (field.context.id != '') {
+            var name = (field.context.id).split('_');
+            if (name != '' && name.length > 0) {
+                var datename = name[1];// Get ID
+                if (datename != '') {
+                    var startDate = ConvertToDateClosure(moment(projectClosurePartialViewKOVM.pro_EndDate()).format('DD-MM-YYYY')); //project end date
+                    var approvalDate = ConvertToDateClosure(field.val()); // Closure date
+                    // YYYY-MM-DD
+                    if (Date.parse(startDate) > Date.parse(approvalDate)) {
+                        return "Closure Date should be greater than or equal to Project End Date."
+                    }
+                }
+            }
+        }
+    }
+
+    //Format date
+    function ConvertToDateClosure(OldDate) {
+        // DD- MM --YYYY
+        var pattern = new RegExp(/^(0?[1-9]|[12][0-9]|3[01])[\/\-\.](0?[1-9]|1[012])[\/\-\.](\d{4})$/);
+        var match = pattern.exec(OldDate);
+        if (match == null)
+            return false;
+
+        var year = match[3];
+        var month = match[2] * 1;
+        var day = match[1] * 1;
+        var date = new Date(year, month - 1, day); // because months starts from 0.
+        return date;
+    }
+
+
+    function dateFilter(e) {
+        e.removeAttr("data-bind");
+        e.kendoDatePicker({
+            format: "MMMM yyyy",
+            depth: "year",
+            start: "year",
+            change: function () {
+                var ds = $("#projectStatusGrid").data().kendoGrid.dataSource;
+                var filter = {
+                    "logic": "and",
+                    "filters": [
+                        {
+                            "field": "mil_StartDate",
+                            "operator": "gte",
+                            "value": new Date(this.value().getFullYear(), this.value().getMonth(), 0)
+                        },
+                        {
+                            "field": "mil_StartDate",
+                            "operator": "lte",
+                            "value": new Date(this.value().getFullYear(), this.value().getMonth() + 1, 0)
+                        }
+                    ]
+                };
+                ds.filter(filter);
+                this.element.closest("form").data().kendoPopup.close();
+            }
+        });
+    }
+</script>

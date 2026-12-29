@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<mvcSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0"
+            xsi:schemaLocation="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0 MvcSiteMapSchema.xsd">
+
+  <!--<mvcSiteMapNode title="Project Over View" area="Project" controller="Project" action="ProjectOverView">
+    <mvcSiteMapNode title="VIEW PROJECT DETAILS" area="Project" controller="Project" action="ManageProjects" />   
+    --><!--<mvcSiteMapNode title="PROJECT MILESTONE" area="ProjectMilestone" controller="ManageMilestone" action="Milestone" />
+    <mvcSiteMapNode title="PROJECT RISK" area="ProjectRisk" controller="ProjectRisk" action="Risk" />
+    <mvcSiteMapNode title="PROJECT STATUS" area="ProjectStatus" controller="ManageProjectStatus" action="Index" />
+    <mvcSiteMapNode title="PROJECT TASK" area="ProjectTask" controller="ProjectTask" action="Index" />
+    <mvcSiteMapNode title="PROJECT CLOSURE" area="ProjectClosure" controller="ProjectClosure" action="ProjectClosureDetails" />
+    <mvcSiteMapNode title="MANAGE PAYMENTS" area="payment" controller="ManagePayment" action="SetPayments" />
+    <mvcSiteMapNode title="MANAGE MASTER DATA" area="General" controller="ManageGeneralData" action="ManageMasterData" />
+    <mvcSiteMapNode title="MANAGE CONTRACTORS" area="General" controller="ManageContractor" action="ManageContractors" />--><!--
+  </mvcSiteMapNode>-->
+
+
+  <mvcSiteMapNode id ="181" title="HOME" area=""  controller="Home" action="Dashboard" visibilityProvider="NST.Noida.ERP.PMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.PMS.Web">
+    <mvcSiteMapNode id ="182" title="PROJECTS" area="Authority" controller="Project" action="ManageP" visibilityProvider="NST.Noida.ERP.PMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.PMS.Web"/>
+    <mvcSiteMapNode id ="183" title="CONTRACTORS" area="Authority" controller="Project" action="ManageContractor" visibilityProvider="NST.Noida.ERP.PMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.PMS.Web"/>
+    <mvcSiteMapNode id ="184" title="PAYMENT" area="Authority" controller="Project" action="ManagePayment" visibilityProvider="NST.Noida.ERP.PMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.PMS.Web" />
+    <mvcSiteMapNode id ="185" title="REPORTS" area="Authority" controller="Project" action="ManageReport" visibilityProvider="NST.Noida.ERP.PMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.PMS.Web" />
+    <mvcSiteMapNode id ="186" title="SETUP" area="Authority" controller="Project" action="ManageSetup" visibilityProvider="NST.Noida.ERP.PMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.PMS.Web" />
+    <mvcSiteMapNode id ="187" title="OVERVIEW" area="Authority" controller="Project" action="OverView" visibilityProvider="NST.Noida.ERP.PMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.PMS.Web" />
+    <mvcSiteMapNode id ="188" title="CLOSURE" area="Authority" controller="Project" action="Closure" visibilityProvider="NST.Noida.ERP.PMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.PMS.Web"  />
+    <mvcSiteMapNode id ="189" title="INVOICES" area="Authority" controller="Project" action="ManageInvoices" visibilityProvider="NST.Noida.ERP.PMS.Web.SiteMapHelper.AuthenticatedVisibilityProvider,NST.Noida.ERP.PMS.Web"  />
+  </mvcSiteMapNode>
+ 
+</mvcSiteMap>

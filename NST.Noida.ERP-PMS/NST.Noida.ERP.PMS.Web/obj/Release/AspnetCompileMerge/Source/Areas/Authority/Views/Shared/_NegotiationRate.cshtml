@@ -1,0 +1,118 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+@{
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var projectType = ViewBag.ProjectType;
+    var APIUrl = ViewBag.ApiUrl;
+    //var APIUrl = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["ApiUrl"]) ? ConfigurationManager.AppSettings["ApiUrl"] : string.Empty;
+    var menuID = MenuMaster.NegotiationRate;
+    var IsEditUpdate = false;
+    var loginUserId = 0;
+    var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+
+<div id="negotiation-container">
+    <div class="col-12 p-0 mb-2 bdr-btm-green">
+        <div class="d-block pb-1">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 pl-0">Negotiation Rate</h2>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <input type="hidden" id="hdnNegotaionApprovedRejectFlag" />
+            <input type="hidden" id="hdnNegotaionApprovedBy" />
+        </div>
+        <div class="row mx-0 mt-2 mb-3">
+            <div class="col-4">
+                <label class="full-width" style="visibility:hidden;">Negociation Status</label>
+                <label class="rdio-inr-cont">
+                    No
+                    <input type="radio" name="rbtn-negotiation" value="False" data-bind="checked: _ngvvm.NegotiationVM().TranPro_Negotiation" />
+                    <span class="circmark"></span>
+                </label>
+                <label class="rdio-inr-cont">
+                    YES
+                    <input type="radio" name="rbtn-negotiation" value="True" checked="checked" data-bind="checked: _ngvvm.NegotiationVM().TranPro_Negotiation" />
+                    <span class="circmark"></span>
+                </label>
+            </div>
+            <div class="col-4" data-bind="css: _ngvvm.NegotiationVM().TranPro_Negotiation()=='True' ? '' : 'di-none'">
+                <label id="lblNegotiationRate">Negotiation Rate (%)</label>
+                <input type="number" id="NegotiationRateId" max="999999" class="form-control rounded-0 mb-1]" data-bind="value:_ngvvm.NegotiationVM().TranPro_NegotiationRate" />
+            </div>
+            <div class="col-4" data-bind="css: _ngvvm.NegotiationVM().TranPro_Negotiation()=='True' ? '' : 'di-none'">
+                <label id="lblDateOfInitiation">Date of Initiation</label>
+                <div id="divDateOfInitiation" type="hidden" data-bind="value: _ngvvm.NegotiationVM().TranPro_NegotiationInitiatedDate()!=null? moment(_ngvvm.NegotiationVM().TranPro_NegotiationInitiatedDate()).format('DD-MM-YYYY'):_ngvvm.NegotiationVM().TranPro_NegotiationInitiatedDate(), attr: { id: 'Negotiation_Date_' + '1' }">
+                    <div class="k-content" data-provide="datepicker">
+                        <input id="NegotiationInitiationDate" class="full-width form-control" onchange="this.focus()" onkeydown="event.preventDefault()"
+                               data-bind="kendoDatePicker:{ value: _ngvvm.NegotiationVM().TranPro_NegotiationInitiatedDate, format: 'dd-MMM-yyyy' }" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-12" data-bind="">
+                <label class="required">Remarks</label>
+                <input type="text" maxlength="150" class="form-control rounded-0 mb-1" data-bind="value:_ngvvm.NegotiationVM().Remark" />
+            </div>
+        </div>
+        <div class="row mx-0 mt-3">
+            <div class="col-12 text-center">
+                <div class="btn-wrap pb-3">
+                    <input type="button" id="btn-negociation-cancel" class="btn btn-custom btn-cancel text-uppercase" value="Cancel" data-bind="click: _ngvvm.CancelSaveNegotiationAction" />
+                    <input type="button" id="btn-negotiation-submit" class="btn btn-custom btn-submit text-uppercase" value="Save" data-bind="click: _ngvvm.SaveProjectBondNegotiation" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 mt-3 di-none">
+        <div class="d-block bdr-btm-green pb-1">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Approved Negotiation Remarks</h2>
+        </div>
+    </div>
+    <div class="col-12 p-0 mb-5 di-none">
+        @(Html.Kendo().Grid<ApprovedRejectCommentVM>()
+                .Name("NegotiationKendoGrid")
+                .Columns(columns =>
+                {
+                    columns.Bound(c => c.Remark).Title("Remark");
+                    columns.Bound(c => c.ApproveDate).Width(120).Title("Date").ClientTemplate("#= kendo.toString(ApproveDate==null?'':ApproveDate, \"dd-MMM-yyyy\") #");
+                })
+                .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 20, 50, 100 }).Messages(messages => messages.Empty("No data found")))
+                .Resizable(resize => resize.Columns(true))
+                .DataSource(dataSource => dataSource
+                .Ajax()
+                .ServerOperation(true)
+                .PageSize(10)
+                .Model(model => model.Id(p => p.ApproveLog_Id))
+                .Read(read => read.Action("GetProjectCommentsByTypeIdAsDataSource", "Project", new { area = "Authority" }).Data("FilterNegotiationParameter")))
+        )
+    </div>
+
+</div>
+
+<script src="~/Areas/Authority/Content/Script/NegotiationRateKOVM.js"></script>
+
+<script type="text/javascript">
+    var _ngvvm = new NegotiationRateKOVM();
+    //ko.cleanNode(document.getElementById("negotiation-container"));
+    ko.applyBindings(_ngvvm, document.getElementById("negotiation-container"));
+
+
+    function FilterNegotiationParameter() {
+        return { pro_ProjectId: 6};
+    }
+</script>

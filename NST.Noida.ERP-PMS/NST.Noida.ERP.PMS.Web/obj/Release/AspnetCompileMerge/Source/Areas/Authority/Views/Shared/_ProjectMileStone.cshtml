@@ -1,0 +1,372 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+
+@{
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var projectType = ViewBag.ProjectType;
+    var APIUrl = ViewBag.ApiUrl;
+    //var APIUrl = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["ApiUrl"]) ? ConfigurationManager.AppSettings["ApiUrl"] : string.Empty;
+    var menuID = MenuMaster.ProjectMilestone;
+    var IsEditUpdate = false; var loginUserId = 0; var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+
+<style>
+    .milestonetasks {
+        padding: 10px;
+    }
+
+    /*table[role="grid"] .k-widget.k-dropdown.k-header.rounded-0.full-width, table[role="grid"] tbody[role="rowgroup"] tr td:first-child, table[role="grid"] thead.k-grid-header tr th:first-child, th.k-header.k-with-icon.k-filterable:first-child {
+        min-width: 10px !important;
+    }*/
+
+    .handCursor {
+        cursor: pointer !important;
+    }
+
+    #Milestone-K-Grid .k-grid-content {
+        overflow-y: hidden !important;
+    }
+    #Milestone-K-Grid .k-grid-header {
+       padding-right: 0px !important;
+    }
+</style>
+
+<div id="milestone-container" class="content-area">
+    <div class="col-12 p-0 bdr-btm-green pb-1 pt-2">
+        <div class="d-block">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pb-2 pl-0">MANAGE MILESTONE</h2>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-4">
+                <label>Milestone</label>
+                <input type="text" maxlength="50" class="form-control full-width rounded-0 mb-1" data-bind="value: _msvvm.MilestoneVM().mil_Name, css: _msvvm.MilestoneActionType()=='ADD'? '' : 'di-none'"  />
+                <div class="k-content" data-bind="css: _msvvm.MilestoneActionType()=='ADD'? 'di-none' : ''">
+                    <label type="hidden" class="full-width validate[required]" data-bind="value: _msvvm.MilestoneVM().mil_Name" />
+                    <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: {  data: _msvvm.MilestoneDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _msvvm.MilestoneVM().mil_Name }" />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label>Start Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input onchange="this.focus()" id="MilestoneStartDate" class="form-control full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _msvvm.MilestoneVM().mil_StartDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label>End Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input onchange="this.focus()" id="MilestoneEndDate" class="form-control full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _msvvm.MilestoneVM().mil_EndDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label>Inspection Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input onchange="this.focus()" id="MilestoneCompletionDate" class="form-control full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _msvvm.MilestoneVM().mil_InspectedDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label>Inspected By</label>
+                <input id="MilestoneInspectorDropDownList" class="form-control full-width rounded-0 mb-1" data-bind="value: _msvvm.MilestoneVM().mil_InspectedBy" />
+            </div>
+            <div class="col-md-4">
+                <label>Approved By</label>
+                <div class="k-content">
+                    <label type="hidden" class="full-width" data-bind="value: _msvvm.MilestoneVM().ApprovedBy" />
+                    <input id="ProjectApprovedBy" class="form-control full-width rounded-0 mb-1 "
+                           data-bind="kendoDropDownList: { data: _msvvm.MilestoneApproverDropDownList, dataTextField: 'RefName', dataValueField: 'Id',value: _msvvm.MilestoneVM().ApprovedBy,  optionLabel : '--select approver--', filter: 'contains'}" />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label>Work Completion(%)</label>
+                <input type="text" maxlength="10" class="form-control full-width rounded-0 mb-1" data-bind="value: _msvvm.MilestoneVM().mil_TotalWorkPercentage" />
+            </div>
+            <div class="col-md-8">
+                <label>Remarks</label>
+                <input type="text" maxlength="50" class="form-control full-width rounded-0 mb-1" data-bind="value: _msvvm.MilestoneVM().mil_Remarks" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 text-center btn-wrap pb-3 pt-3">
+                <input type="button" id="btn-milestone-cancel" class="btn btn-custom btn-cancel" value="Cancel" data-bind="click: _msvvm.CancelMilestoneAction" />
+                <input type="button" id="btn-milestone-save" class="btn btn-custom btn-submit" value="Save" data-bind="click : _msvvm.SaveProjectMilestoneI" />
+            </div>
+        </div>
+    </div>
+
+    @*<div class="col-12 p-0 mb-5">
+        @(Html.Kendo().Grid<ProjectMileStoneVM>()
+            .Name("MilestoneKendoGrid")
+            .Columns(columns =>
+            {
+                columns.Bound(c => c.mil_Id).Width("10%").Title("Id").Filterable(true);
+                columns.Bound(c => c.mil_Name).Width("30%").Title("Milestone").Filterable(true);
+                columns.Bound(c => c.mil_StartDate).Width("20%").Title("Start Date").ClientTemplate("#= kendo.toString(mil_StartDate==null?'':mil_StartDate, \"dd-MMM-yyyy\") #");
+                columns.Bound(c => c.mil_EndDate).Width("20%").Title("End Date").ClientTemplate("#= kendo.toString(mil_EndDate==null?'':mil_EndDate, \"dd-MMM-yyyy\") #");
+                columns.Bound(c => c.mil_ActualWorkPercentage).Width("20%").Title("Completion");
+            })
+            .Resizable(resize => resize.Columns(true))
+            .DataSource(dataSource => dataSource
+            .Ajax()
+            .ServerOperation(true)
+            .PageSize(10)
+            .Model(model => model.Id(p => p.mil_Id))
+            .Read(read => read.Action("GetProjectMilestoneListAsDataSource", "Project", new { area = "Authority" }).Data("SearchProjectMilestone")))
+        )
+    </div>*@
+
+    <div class="col-12 p-0 mb-5 di-none">
+        <div id="Milestone-K-Grid" class="custom-grid" data-bind="kendoGrid: {
+                    data : _msvvm.ProjectMilestonesKendoGridData,
+                    columns :[
+                    { field: 'mil_Id', title: 'Id', width: '6%'},
+                    { field: 'mil_Name', title: 'Milestone', width: '28%'},
+                    { field: 'mil_StartDate', title: 'Start Date', width: '20%'},
+                    { field: 'mil_EndDate', title: 'Completion Date', width: '20%'},
+                    { field :'mil_TotalWorkPercentage',title: 'Work Completion(%)', width: '20%'},
+                    { title: 'Action', width: '6%'}
+                ],
+                noRecords: {template: 'No Records Found.'},
+                rowTemplate: 'rowMilestoneTemplate',
+                useKOTemplates: true }">
+        </div>
+        <script id="rowMilestoneTemplate" type="text/html">
+            <tr>
+                <td>
+                    <span data-bind="text:mil_Id"></span>
+                </td>
+                <td>
+                    <span data-bind="text:mil_Name"></span>
+                </td>
+                <td>
+                    <label data-bind="text:moment(mil_StartDate()).format('DD-MMM-YYYY')"></label>
+                </td>
+                <td>
+                    <label data-bind="text:moment(mil_EndDate()).format('DD-MMM-YYYY')"></label>
+                </td>
+                <td>
+                    <span data-bind="text: mil_TotalWorkPercentage"></span>
+                </td>
+                <td class="action">
+                    <span data-icon="edit" class="edit handCursor" data-bind="click: _msvvm.EditMilestone"></span>
+                </td>
+            </tr>
+
+        </script>
+    </div>
+
+</div>
+
+<script src="~/Areas/Authority/Content/Script/ProjectMilestoneKOVM.js"></script>
+<script src="~/Scripts/moment.js"></script>
+
+<script>
+    function SearchProjectMilestone() {
+        return {
+            //mil_pro_ProjectId: 2462
+            mil_pro_ProjectId: $('hdnProjectId').val()
+        }
+    }
+</script>
+
+<script>
+    
+    var _msvvm = new ProjectMilestoneVVM();
+    ko.applyBindings(_msvvm, document.getElementById('milestone-container'));
+    _msvvm.InitializeMileStone();
+
+    $(document).ready(function () {
+        //$("#gridRemarksDataMileStone").data("kendoGrid").wrapper.find(".k-grid-header-wrap").off("scroll.kendoGrid");
+        $("#milestone-container").validationEngine('attach');
+
+        var _msProjectId = $('#hdnProjectId').val();
+        if (_msProjectId != undefined && _msProjectId != "" && parseInt(_msProjectId) > 0) {
+            _msvvm.ProjectId(parseInt(_msProjectId));
+            _msvvm.MilestoneVM().mil_pro_ProjectId(_msProjectId);
+            _msvvm.GetProjectMilestoneData(parseInt(_msProjectId));
+        }
+        //projectId = $("#hdnProjectId").val();
+        //milestoneVM.projectId($("#hdnProjectId").val());
+        //if (projectId != undefined && projectId != 0) {
+        //    milestoneVM.load_ProjectMilestoneData(projectId);
+        //}
+        //else {
+        //    milestoneVM.projectMilestones([]);
+        //}
+        //MoveToFirstPage('grid');
+
+        //// 22 jan 2019
+        //var _UserID = LoggedIn_userId != null && LoggedIn_userId != '' ? parseInt(LoggedIn_userId) : 0;
+        //if (_UserID > 0) {
+        //    milestoneVM.getPimsUsersData(_UserID, _appid);
+        //}// 22 jan 2019
+    });
+
+    // $(function () {
+    //     $("#btnSendForApprovalMileStone").click(function () {
+    //        var mycodition = true; var roleType = 'A';
+    //        var vglobalCreateBy = $("#hdnCreatedBy").val();
+    //        var vgloablLoginUserId = gloablLoginUserId;
+    //        if (roleType == 'A') {
+    //            if (vglobalCreateBy == vgloablLoginUserId)
+    //            {
+    //                $("#milestone-remark-popup-window").modal('hide');
+    //                milestoneVM.ApprovedBy(vgloablLoginUserId);
+    //                milestoneVM.SubmitByAdmin();
+    //                return false;
+    //            }
+    //            else
+    //            {
+    //                $("#milestone-remark-popup-window").modal('show');
+    //                return false;
+    //            }
+    //        }
+    //        else {
+    //            $("#milestone-remark-popup-window").modal('show');
+    //            return false;
+    //        }
+    //    });
+    //});
+
+    //var milestoneHeadVM = new MilestoneHeaderVM();
+
+    //ko.cleanNode(document.getElementById('MilestoneHeader'));
+    //ko.applyBindings(milestoneHeadVM, document.getElementById('MilestoneHeader'));
+
+    //var milestoneVM = new MilestoneViewModel();
+    //ko.cleanNode(document.getElementById('ProjectMilestoneView'));
+    //ko.applyBindings(milestoneVM, document.getElementById('ProjectMilestoneView'));
+
+    //var checkEndDateMile = function (field, rules, i, options) {
+    //    var name = (field.context.id).split('_');
+    //    if (name != '' && name.length > 0) {
+    //        var datename = name[1];// Get ID
+    //        if (datename != '') {
+    //            var MileStartDate = ConvertToDate(jQuery("#StartDate_" + datename).val());
+    //            var MileEndDate = ConvertToDate(field.val());
+
+    //            var pro_Start_Date = projectPMSPartialKOVM.pro_StartDate();
+    //            var pro_End_Date = projectPMSPartialKOVM.pro_EndDate();
+
+    //            var _MileEndDate = moment(MileEndDate, "YYYY-MM-DD").utcOffset(0, true).format();
+    //            var _MileStartDate = moment(MileStartDate, "YYYY-MM-DD").utcOffset(0, true).format();
+
+    //            var _pro_Start_Date = moment(pro_Start_Date, "YYYY-MM-DD").utcOffset(0, true).format();
+    //            var _pro_End_Date = moment(pro_End_Date, "YYYY-MM-DD").utcOffset(0, true).format();
+
+    //            if (Date.parse(_MileStartDate) > Date.parse(_MileEndDate)) {
+    //                return "End Date should be greater than Start Date.";
+    //            }
+    //            else if (Date.parse(_MileEndDate) > Date.parse(_pro_End_Date)) {
+    //                return "End Date should be less than or equal to the Project End Date."
+    //            }
+    //        }
+    //    }
+    //};
+
+    //var checkDatesMile = function (field, rules, i, options) {
+    //    var name = (field.context.id).split('_');
+    //    if (name != '' && name.length > 0) {
+    //        var datename = name[1];// Get ID
+    //        if (datename != '')
+    //        {
+    //            var MileEndDate = ConvertToDate(jQuery("#EndDate_" + datename).val());
+    //            var MilStartDate = ConvertToDate(field.val());
+    //            var pro_Start_Date = projectPMSPartialKOVM.pro_StartDate();
+    //            var pro_End_Date = projectPMSPartialKOVM.pro_EndDate();
+
+    //            var _MileEndDate = moment(MileEndDate, "YYYY-MM-DD").utcOffset(0, true).format();
+    //            var _MilStartDate = moment(MilStartDate, "YYYY-MM-DD").utcOffset(0, true).format();
+
+    //            var _pro_Start_Date = moment(pro_Start_Date, "YYYY-MM-DD").utcOffset(0, true).format();
+    //            var _pro_End_Date = moment(pro_End_Date, "YYYY-MM-DD").utcOffset(0, true).format();
+
+    //            if (Date.parse(_MilStartDate) > Date.parse(_MileEndDate)) {
+    //                return "Start Date should be less than or equal to End Date.";
+    //            }
+    //            else if (Date.parse(_MilStartDate) < Date.parse(_pro_Start_Date)) {
+    //                return "Start Date should be in the bounds of Project start and End Date."
+    //            }
+    //        }
+    //    }
+    //};
+
+
+    //var callfunction = function (field, rules, i, options) {
+    //    var id = (field.context.id).split('_');
+    //    var itemVal = field.val();
+    //    var countMil = 0;
+    //    var message = null;
+
+    //    if (id != '' && id.length > 0) {
+    //        var rowIndex = id[1];// Get ID
+    //        if (rowIndex != '') {
+    //            $.each(milestoneVM.projectMilestones(), function (index, val) {
+    //                if (parseInt(val.mil_ActualWorkPercentage()) == parseInt(itemVal) && val.mil_index() != parseInt(rowIndex)) {
+    //                    countMil = 1;
+    //                    return false;
+    //                }
+    //                else if (parseInt(val.mil_ActualWorkPercentage()) > parseInt(itemVal) && val.mil_index() < parseInt(rowIndex)) {
+    //                    countMil = 1;
+    //                    return false;
+    //                }
+    //            });
+    //            if (countMil == 1)
+    //                return "Work percentage should be in increasing order of milestone added.";
+    //        }
+    //    }
+    //};
+    //var checkduplicate = function (field, rules, i, options) {
+    //    var count = 0;
+    //    $.each(milestoneVM.projectMilestones(), function (index, val) {
+    //        if (field.val() == val.mil_Name()) {
+    //            count = count + 1;
+    //        }
+    //    })
+    //    if (count > 1) {
+    //        return "MileStone already exists";
+    //    }
+    //}
+    //var checkduplicate_task = function (field, rules, i, options) {
+    //    var count = 0;
+    //    $.each(milestoneVM.projectMilestones(), function (index, val) {
+    //        $.each(val.ProjectTasks(), function (index_t, val_t) {
+    //            if (field.val() == val_t.tas_Name()) {
+    //                count = count + 1;
+    //            }
+    //        });
+    //    });
+    //    if (count > 1) {
+    //        return "Task already exists";
+    //    }
+    //};
+    ////Format date
+    //function ConvertToDate(OldDate) {
+    //    // DD- MM --YYYY
+    //    var pattern = new RegExp(/^(0?[1-9]|[12][0-9]|3[01])[\/\-\.](0?[1-9]|1[012])[\/\-\.](\d{4})$/);
+    //    var match = pattern.exec(OldDate);
+    //    if (match == null)
+    //        return false;
+
+    //    var year = match[3];
+    //    var month = match[2] * 1;
+    //    var day = match[1] * 1;
+    //    var date = new Date(year, month - 1, day); // because months starts from 0.
+    //    return date;
+    //}
+
+</script>

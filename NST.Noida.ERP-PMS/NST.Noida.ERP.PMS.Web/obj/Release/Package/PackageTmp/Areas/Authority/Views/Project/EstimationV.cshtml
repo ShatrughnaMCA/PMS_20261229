@@ -1,0 +1,413 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "ESTIMATION";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Areas/Authority/Content/Style/ProjectSidebarStyle.css" rel="stylesheet" />
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Authority/Project/ManageDSR">Manage Estimation</a></li></ol>');
+</script>
+
+<style>
+    body {
+        overflow-y: hidden;
+    }
+
+    li {
+        text-transform: uppercase !important;
+        font-weight: bold;
+    }
+
+    .radio-inline {
+        font-size: 15px;
+        font-weight: 800;
+        padding-right: 35px;
+    }
+
+    input[type="radio"] {
+        -ms-transform: scale(1.5); /* IE 9 */
+        -webkit-transform: scale(1.5); /* Chrome, Safari, Opera */
+        transform: scale(1.5);
+    }
+</style>
+
+<div class="content-area page-spcaing" id="project-container" style="overflow-y:scroll; height:70vh;">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 pt-2 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2">Project Estimation</h1>
+
+            </div>
+            <div class="col-md-4 pt-2 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input readonly id="hdr_FinancialYear" name="FinancialYear" class="form-control rounded-0 setWidth text-center" data-bind="value: _vvm.ProjectVM().FinancialYear()" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row mx-0">
+            <div class="col-md-3 col-md-2 col-lg-2 p-0" style="background: #c6d9e8; width: 25%; height: 100vh">
+                <div class="sidebar" id="sampleTabs">
+                    <ul class="nav nav-tabs full-width tabs custom-tabs p-0 mb-3">
+                        <li>
+                            <a class="full-width float-left active show" id="lnk-principle-acceptance" data-toggle="tab" href="#tab1" role="tab" aria-controls="tab1">
+                                <span class="float-left">Principle Acceptance</span><span style="text-align:right" class="float-right addIcon1 fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="full-width float-left" id="lnk-estimation" data-toggle="tab" href="#tab2" role="tab" aria-controls="tab2">
+                                <span class="float-left">Estimation</span><span style="text-align:right" class="float-right addIcon2 fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="full-width float-left" id="lnk-e-tender" data-toggle="tab" href="#tab3" role="tab" aria-controls="tab3">
+                                <span class="float-left">NIT/E-Tender</span><span style="text-align:right" class="float-right addIcon3 fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="full-width float-left" id="lnk-project-submit" data-toggle="tab" href="#tab4" role="tab" aria-controls="tab4">
+                                <span class="">Submission</span><span style="text-align:right" class="float-right addIcon10 fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-sm-9 col-md-10 col-lg-10 pr-0 tab-content">
+                <div class="tab-pane fade active show" id="tab1" role="tabpanel">
+                    <form id="principle-form">
+                        <div class="hidden">
+                            <input type="hidden" id="PR_Id" name="Id" data-bind="value: _vvm.ProjectVM().Id" />
+                            <input type="hidden" id="PR_FinancialYear" name="FinancialYear" data-bind="value: _vvm.ProjectVM().FinancialYear" />
+                            <input type="hidden" id="PR_ActionType" name="ActionType" data-bind="value: _vvm.ProjectVM().ActionType" />
+                        </div>
+                        <div class="row m-0">
+                            <div class="col-12 mb-1 bdr-btm-green">
+                                <div class="d-block pb-1 pr-3">
+                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Principle Acceptance</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="required">Work Name</label>
+                                <textarea name="WorkName" type="text" class="form-control rounded-0 full-width validate[required]" data-bind="value: _vvm.ProjectVM().WorkName" style="min-height:28px;"></textarea>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="required full-width">Division</label>
+                                <input readonly class="form-control rounded-0" style="line-height:1.5" ; data-bind="value: _vvm.ProjectVM().Division" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="required">Principle Amount</label>
+                                <input type="number" id="PR_Amount" name="PR_Amount" class="form-control rounded-0 full-width validate[required]" data-bind="value: _vvm.ProjectVM().PR_Amount" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="required">Work Location</label>
+                                <input type="text" name="Location" class="form-control rounded-0 full-width validate[required]" data-bind="value: _vvm.ProjectVM().Location" />
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="required">Work Type</label>
+                                <div class="k-content validate[required]" data-bind="value: _vvm.ProjectVM().WorkTypeId">
+                                    <input id="WorkTypeId" name="WorkTypeId" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.ProjectVM().WorkType" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="required">Principle Approved By</label>
+                                <div class="k-content validate[required]" data-bind="value: _vvm.ProjectVM().PR_ApprovedBy">
+                                    <input id="PR_ApprovedBy" name="PR_ApprovedBy" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.ProjectVM().PR_ApprovedBy" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="required">Principle Approver Name</label>
+                                <input type="text" id="PR_Approver_Name" name="PR_Approver_Name" class="form-control full-width rounded-0 mb-1 validate[required]" data-bind="value: _vvm.ProjectVM().PR_Approver_Name" />
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label>Principle Approval Date</label>
+                                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.ProjectVM().PR_Approval_Date">
+                                    <input onchange="this.focus()" id="PR_Approval_Date" name="PR_Approval_Date" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.ProjectVM().PR_Approval_Date, format: 'dd-MMM-yyyy'}" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="required">Bond Type</label>
+                                <div class="k-content validate[required]" data-bind="value: _vvm.ProjectVM().BondTypeId">
+                                    <input id="BondTypeId" name="BondTypeId" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.ProjectVM().BondType" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="full-width required">Principle Acceptance Docs/Noting <small class="note">(Only pdf)</small></label>
+                                <input class="project-file" id="PrDocument" name="PrDocument" type="file" aria-label="files" accept=".pdf" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="required">Descriptioin</label>
+                                <input type="text" name="Description" class="form-control rounded-0 full-width validate[required]" data-bind="value: _vvm.ProjectVM().Description" />
+                            </div>
+                        </div>
+                        
+                    </form>
+                </div>
+
+                <div class="tab-pane" id="tab2" role="tabpanel">
+                    <form id="estimation-form">
+                        <div class="row m-0">
+                            <div class="col-12 mb-1 bdr-btm-green">
+                                <div class="d-block pb-1 pr-3">
+                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Estimation</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label>Estimation Amount</label>
+                                <input type="number" class="form-control rounded-0 full-width" data-bind="value: _vvm.ProjectVM().EST_Amount" />
+                            </div>
+                            <div class="col-md-3">
+                                <label>Cess Rate</label>
+                                <input type="number" class="form-control rounded-0 full-width" data-bind="value: _vvm.ProjectVM().NIT_CessRate" />
+                            </div>
+                            <div class="col-md-3">
+                                <label>BOQ Amount</label>
+                                <input type="number" class="form-control rounded-0 full-width" data-bind="value: _vvm.ProjectVM().NIT_BOQ_Amount" />
+                            </div>
+                            <div class="col-md-3">
+                                <label>Estimation Approval Date</label>
+                                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.ProjectVM().EST_Approval_Date">
+                                    <input onchange="this.focus()" id="EST_Approval_Date" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.ProjectVM().EST_Approval_Date, format: 'dd-MMM-yyyy'}" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label>EST Member I</label>
+                                <input id="EST_Approver_01" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.ProjectVM().EST_Approver_01" />
+                            </div>
+                            <div class="col-md-3">
+                                <label>EST Member II</label>
+                                <input id="EST_Approver_02" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.ProjectVM().EST_Approver_02" />
+                            </div>
+                            <div class="col-md-3">
+                                <label>EST Member III</label>
+                                <input id="EST_Approver_03" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.ProjectVM().EST_Approver_03" />
+                            </div>
+                            <div class="col-md-3">
+                                <label>EST Member IV</label>
+                                <input id="EST_Approver_04" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.ProjectVM().EST_Approver_04" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label>Estimation Remarks</label>
+                                <input type="text" maxlength="300" class="form-control rounded-0 full-width" data-bind="value: _vvm.ProjectVM().EST_Remarks" />
+                            </div>
+                        </div>
+                        
+                    </form>
+                </div>
+
+                <div class="tab-pane" id="tab3" role="tabpanel">
+                    <form id="etender-form">
+                        <div class="row hidden">
+
+                        </div>
+                        <div class="row m-0">
+                            <div class="col-12 mb-1 bdr-btm-green">
+                                <div class="d-block pb-1 pr-3">
+                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">NIT / E-Tender</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label>NIT Approved By</label>
+                                <div class="k-content validate[required]" data-bind="value: _vvm.ProjectVM().NIT_ApprovedBy">
+                                    <input id="NIT_ApprovedBy" class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: _vvm.SanctionOfficerDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _vvm.ProjectVM().NIT_ApprovedBy}" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label>NIT Approver Name</label>
+                                <input id="NIT_Approver_Name" maxlength="300" type="text" class="form-control rounded-0 full-width" data-bind="value: _vvm.ProjectVM().NIT_Approver_Name" />
+                            </div>
+                            <div class="col-md-3">
+                                <label>NIT Approval Date</label>
+                                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.ProjectVM().NIT_Approval_Date">
+                                    <input onchange="this.focus()" id="NIT_Approval_Date" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.ProjectVM().NIT_Approval_Date, format: 'dd-MMM-yyyy'}" />
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label>NIT Amount</label>
+                                <input type="number" id="NIT_Amount" class="form-control rounded-0 full-width" data-bind="value: _vvm.ProjectVM().NIT_Amount" />
+                            </div>
+                            <div class="col-md-3">
+                                <label>Register Serial No</label>
+                                <input id="RegisterSerialNo" name="RegisterSerialNo" type="number" class="form-control rounded-0 full-width" data-bind="value: _vvm.ProjectVM().RegisterSerialNo" />
+                            </div>
+                            <div class="col-md-6">
+                                <label>JOB NO</label>
+                                <input id="JobNo" type="text" class="form-control rounded-0 full-width" data-bind="value: _vvm.ProjectVM().JobNo" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label>StartDate</label>
+                                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.ProjectVM().WorkStartDate">
+                                    <input onchange="this.focus()" id="WorkStartDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.ProjectVM().WorkStartDate, format: 'dd-MMM-yyyy'}" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label>End Date</label>
+                                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.ProjectVM().WorkEndDate">
+                                    <input onchange="this.focus()" id="WorkEndDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.ProjectVM().WorkEndDate, format: 'dd-MMM-yyyy'}" />
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label>Work Code</label>
+                                <input id="WorkCode" class="form-control rounded-0 full-width" data-bind="value: _vvm.ProjectVM().WorkCode" />
+                            </div>
+                            <div class="col-md-9">
+                                <label>Work Code Description</label>
+                                <input readonly id="WorkCodeDescription" class="form-control rounded-0 full-width" data-bind="value: _vvm.ProjectVM().WorkCodeDescription" />
+                            </div>
+                        </div>
+                        <div class="row mt-4 mb-3">
+                            <div class="col-md-12">
+                                <label class="radio-inline"> IS WORK ALLOTTED BY E-TENDER </label>
+                                <label class="radio-inline">
+                                    <input type="radio" id="rbtn-et-true" name="rbtn-e-tender" data-bind="checked: _vvm.ProjectVM().Is_ET_Invitation" value="TRUE">
+                                    <span style="padding-left:10px;">YES</span>
+                                </label>
+                                <label class="radio-inline">
+                                    <input type="radio" name="rbtn-e-tender" data-bind="checked: _vvm.ProjectVM().Is_ET_Invitation" value="FALSE">
+                                    <span style="padding-left:10px;">NO</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row" data-bind="css: _vvm.ProjectVM().Is_ET_Invitation() == 'TRUE' ? '' : 'di-none'">
+                            <div class="col-md-3">
+                                <label>E-Tender Member I</label>
+                                <input id="ET_Approver_01" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.ProjectVM().ET_Approver_01" />
+                            </div>
+                            <div class="col-md-3">
+                                <label>E-Tender Member II</label>
+                                <input id="ET_Approver_02" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.ProjectVM().ET_Approver_02" />
+                            </div>
+                            <div class="col-md-3">
+                                <label>E-Tender Member III</label>
+                                <input id="ET_Approver_03" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.ProjectVM().ET_Approver_03" />
+                            </div>
+                            <div class="col-md-3">
+                                <label>E-Tender Member IV</label>
+                                <input id="ET_Approver_04" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.ProjectVM().ET_Approver_04" />
+                            </div>
+                        </div>
+                        <div class="row" data-bind="css: _vvm.ProjectVM().Is_ET_Invitation() == 'TRUE' ? '' : 'di-none'">
+                            <div class="col-md-3">
+                                <label>E-Tender Approval Date</label>
+                                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.ProjectVM().ET_Approval_Date">
+                                    <input onchange="this.focus()" id="ET_Approval_Date" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _vvm.ProjectVM().ET_Approval_Date, format: 'dd-MMM-yyyy'}" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label>E-Tender Amount</label>
+                                <input type="number" id="ET_Amount" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.ProjectVM().ET_Amount" />
+                            </div>
+                            <div class="col-md-6">
+                                <label>Member Remarks</label>
+                                <input id="ET_Remarks" type="text" maxlength="300" class="form-control rounded-0 full-width" data-bind="value: _vvm.ProjectVM().ET_Remarks" />
+                            </div>
+                        </div>
+
+
+                    </form>
+                </div>
+
+                <div class="tab-pane" id="tab4" role="tabpanel">
+                    <form id="submission-form-container">
+                        <div class="col-12 p-0 bdr-btm-green">
+                            <div class="d-block pb-1">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0"> Submission</h2>
+                            </div>
+                        </div>
+                        <div class="col-12 p-0">
+                            <div class="row ml-0">
+                                <div class="col-md-9" data-bind="value: _vvm.ProjectVM().ApproverId">
+                                    <label>Project Approver </label>
+                                    <input id="ProjectApprover" type="text" class="form-control rounded-0" data-bind="value: _vvm.ProjectVM().ProjectApprover" readonly />
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label class="required">Project Status</label>
+                                    <input readonly id="Status" name="Status" class="form-control full-width rounded-0 mb-1 " data-bind="value: _vvm.ProjectVM().Status" />
+                                </div>
+                            </div>
+                            <div class="row ml-0">
+                                <div class="col-12">
+                                    <label class="required">Approver Remarks</label>
+                                    <input type="text" maxlength="500" class="form-control rounded-0  mb-1 validate[required,maxSize[500]]" data-bind="value: _vvm.ProjectVM().ApproverRemarks" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 p-0 text-center">
+                            <div class="btn-wrap pb-5 pt-3" data-bind="css: ((_vvm.ProjectVM().ApproverId() == _vvm.ProjectVM().UserRefId() && _vvm.ProjectVM().ApproverStatusId()==2) || _vvm.ProjectVM().UserRefId() == 1613) ? '' : 'd-none'">
+                                <input type="button" id="btn-reject" class="btn btn-custom btn-cancel btn-success text-uppercase" value="Reject" data-bind="click: _vvm.RejectProjectEstimation" />
+                                <input type="button" id="btn-approve" class="btn btn-custom btn-submit btn-success text-uppercase" value="Approve" data-bind="click: _vvm.ApproveProjectEstimation" />
+                            </div>
+
+                            <div class="btn-wrap pb-5 pt-3" data-bind="css: (_vvm.ProjectVM().ApproverId() == _vvm.ProjectVM().UserRefId() || _vvm.ProjectVM().UserRefId() == 1613) ? '' : 'd-none'">
+                                <input type="button" id="btn-submit" class="btn btn-custom btn-submit btn-success text-uppercase" value="Download" data-bind="click: _vvm.DownloadProjectEstimation" />
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+
+    </div>
+</div>
+
+<script src="~/Areas/Authority/Content/Script/ProjectEstimationKOVM.js"></script>
+<script>
+    var _PR_Id = '@ViewBag.PR_AcceptanceId' != '' ? '@ViewBag.PR_AcceptanceId' : '';
+    SetMenuAsSelected("Project");
+
+    var _vvm = new ProjectWorkInfoVVM();
+    ko.applyBindings(_vvm, document.getElementById('principle-form'));
+    ko.applyBindings(_vvm, document.getElementById('estimation-form'));
+    ko.applyBindings(_vvm, document.getElementById('etender-form'));
+    ko.applyBindings(_vvm, document.getElementById('submission-form-container'));
+
+    _vvm.InitializeEstimationVPage(_PR_Id);
+
+    $(document).ready(function () {
+        _vvm.JobReferenceCode();
+    });
+
+</script>

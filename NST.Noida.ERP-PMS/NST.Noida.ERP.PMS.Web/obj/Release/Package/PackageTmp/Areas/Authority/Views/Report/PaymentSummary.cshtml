@@ -1,0 +1,284 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+
+@{
+    ViewBag.Title = "Payment Summary";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var _apiURL = ViewBag.ApiUrl;
+    var _ProjectId = ViewBag.ProjectId;
+    var _PageTitle = ViewBag.PageTitle;
+
+    var _loginUserId = 0;
+    var RoleType = "";
+
+    //var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+    var user = (NST.Noida.ERP.PMS.Common.SessionUserInfoModel)Session["CurrentUserDetail"];
+    if (user != null)
+    {
+        _loginUserId = user.UserID;
+        RoleType = user.RoleType;
+    }
+}
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">'
+        + '<li class="breadcrumb-item"><a href="/">Home</a></li>'
+        + '<li class="breadcrumb-item active"><a href="/Authority/Report/Index">Reports</a></li>'
+        + '<li class="breadcrumb-item active"><a href="/Authority/Report/PaymentSummary">Payment Summary</a></li>'
+        + '</ol>');
+</script>
+
+<style>
+    .k-grid-header {
+        padding-right: 0 !important;
+    }
+
+    .k-grid-content {
+        position: relative;
+        width: 100%;
+        height: auto !important;
+        overflow: auto;
+        overflow-x: scroll;
+        overflow-y: hidden;
+        zoom: 1;
+    }
+
+    .btn-custom {
+        border-radius: 0;
+        padding: 4px 35px;
+        color: #fff;
+        font-size: .85rem;
+        margin-top: 0px !important;
+    }
+
+    .col-md-3.col-20 {
+        width: 20% !important;
+        flex: 0 0 20% !important;
+        max-width: 20% !important;
+    }
+    .col-md-3.col-40 {
+        width: 40% !important;
+        flex: 0 0 40% !important;
+        max-width: 40% !important;
+    }
+
+    span.k-dropdown {
+        border-radius: 0 !important;
+    }
+
+    .k-grid-content {
+        overflow-x: auto !important;
+    }
+
+    .gridcell-active {
+        background: #28a745 !important;
+        border-bottom: 1px solid black !important;
+        font-size: .85rem !important;
+        color: #fff !important;
+        text-transform: uppercase !important;
+        text-align: center !important;
+    }
+
+    .gridcell-closed {
+        background: black !important;
+        border-bottom: 1px solid #28a745 !important;
+        font-size: .85rem !important;
+        color: #fff !important;
+        text-transform: uppercase !important;
+        text-align: center !important;
+    }
+
+    .input-group-text {
+        padding: 0.15rem 0.75rem;
+        font-size: 14px;
+        background-color: #006cac;
+        color: #fff;
+    }
+
+    .financial-year span.k-input {
+        text-align: center !important;
+    }
+    .k-col-sm-font{
+        font-size: small !important;
+    }
+    .k-col-txt-rt{
+        text-align: right !important;
+    }
+    .k-grid-header th, .k-grid-content td {
+        font-size: small !important;
+    }
+    .k-hdr-txt-rt {
+        text-align: right !important;
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 pt-2 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pb-1">Project Payment Summary Report</h1>
+                
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group di-none">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0" style="border:1px solid #c5c5c5;">
+        <div class="row pb-3 m-0">
+            <div class="col-md-3 col-20">
+                <label class="full-width">Division</label>
+                <input id="DivisionDropDownList" class="form-control full-width rounded-0" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="full-width">WorkCode</label>
+                <input id="WorkCodeDropDownList" class="form-control full-width rounded-0" />
+            </div>
+            <div class="col-md-3 col-40">
+                <label class="full-width">Party/Contracor</label>
+                <input id="PartyDropDownList" class="form-control full-width rounded-0" />
+            </div>
+           
+            <div class="col-md-3 col-20 text-right">
+                <label class="full-width" style="visibility:hidden">Search Button</label>
+                <input id="btn-project-search" type="button" class="btn btn-success btn-primary btn-custom btn-sm text-uppercase" value="Search" />
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 p-0">
+        @(Html.Kendo().Grid<NST.Noida.ERP.PMS.Models.USPProjectPaymentSummaryReportVM>()
+                .Name("ProjectKendoGrid")
+                .Columns(columns =>
+                {
+                    columns.Bound(c => c.SNo).Width(40).Title("SNo").Sortable(false).Filterable(false);
+                    columns.Bound(c => c.Division).Width(120).Title("Division");
+                    columns.Bound(c => c.ProjectName).Width(330).Title("Work Name").HtmlAttributes(new { @class="k-col-sm-font"});
+                    columns.Bound(c => c.ContractBond).Width(200).Title("Contract Bond");
+                    columns.Bound(c => c.EMDAmount).Width(100).Title("EMD").Format("{0:n}").HtmlAttributes(new { @class = "k-col-txt-rt" }).HeaderHtmlAttributes(new { @class="k-hdr-txt-rt"}).Sortable(false);
+                    columns.Bound(c => c.SecurityAmount).Width(100).Title("Security").Format("{0:n}").HtmlAttributes(new { @class = "k-col-txt-rt" }).HeaderHtmlAttributes(new { @class = "k-hdr-txt-rt" }).Sortable(false);
+                    columns.Bound(c => c.WithheldAmount).Width(100).Title("Withheld").Format("{0:n}").HtmlAttributes(new { @class = "k-col-txt-rt" }).HeaderHtmlAttributes(new { @class = "k-hdr-txt-rt" }).Sortable(false);
+                    columns.Bound(c => c.Permanent).Width(100).Title("Permanent").Format("{0:n}").HtmlAttributes(new { @class = "k-col-txt-rt" }).HeaderHtmlAttributes(new { @class = "k-hdr-txt-rt" }).Sortable(false);
+                    columns.Bound(c => c.Miscellaneous).Width(100).Title("Misc").Format("{0:n}").HtmlAttributes(new { @class = "k-col-txt-rt" }).HeaderHtmlAttributes(new { @class = "k-hdr-txt-rt" }).Sortable(false);
+                    columns.Bound(c => c.TotalBondAmount).Width(110).Title("Bond Amount").Format("{0:n}").Sortable(false).HtmlAttributes(new { @class = "k-col-txt-rt" }).HeaderHtmlAttributes(new { @class = "k-hdr-txt-rt" }).Sortable(false);
+                    columns.Bound(c => c.DebitAmount).Width(110).Title("Debit").Format("{0:n}").HtmlAttributes(new { @class = "k-col-txt-rt" }).HeaderHtmlAttributes(new { @class = "k-hdr-txt-rt" }).Sortable(false);
+                    columns.Bound(p => p.CreditAmount).Title("Credit").Format("{0:n}").Width(110).HtmlAttributes(new { @class = "k-col-txt-rt" }).HeaderHtmlAttributes(new { @class = "k-hdr-txt-rt" }).Sortable(false);
+                    columns.Bound(c => c.WorkCode).Width(110).Title("WorkCode");
+                    columns.Bound(c => c.PartyName).Width(200).Title("Party Name");
+                })
+                .Pageable(pageable => pageable.Refresh(true).ButtonCount(5).Input(true).PageSizes(new[] { 10, 20, 50, 100 }).Messages(messages => messages.Empty("No data found")))
+                .Sortable().Scrollable().Filterable()
+                .Resizable(resize => resize.Columns(true))
+                .DataSource(dataSource => dataSource
+                    .Ajax()
+                    .ServerOperation(true)
+                    .PageSize(10)
+                    .Model(model => model.Id(p => p.ProjectId))
+                    .Read(read => read.Action("GetUSPProjectPaymentSummaryReportAsDataSource", "Report", new { area = "Authority" }).Data("FilterSearchParameter"))
+                )
+        )
+    </div>
+
+</div>
+
+<script>
+    SetMenuAsSelected("Reports");
+
+    jQuery("#FinancialYearDropDownList").kendoDropDownList({
+        //"change": self.AllocationDropDownListChangeEvent,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": {
+                "read": {
+                    "url": '/Authority/Project/GetFinancialYearDropDownAsDataSource'
+                }
+            },
+            "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "Text", "dataValueField": "Value", "filter": "contains", "optionLabel": "---select---"
+    });
+
+    jQuery("#DivisionDropDownList").kendoDropDownList({
+        //"change": self.AllocationDropDownListChangeEvent,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": {
+                "read": {
+                    "url": '/Authority/Project/GetDivisionListAsDataSource'
+                }
+            },
+            "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        //"template": "<label>#=PartyName# [#=PartyCode#]</label>",
+        "dataTextField": "Text", "dataValueField": "Id", "filter": "contains", "optionLabel": "---select---"
+    });
+
+    jQuery("#WorkCodeDropDownList").kendoDropDownList({
+        //"change": self.AllocationDropDownListChangeEvent,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": {
+                "read": {
+                    "url": '/Authority/Project/GetWorkCodeIdAsDataSource'
+                }
+            },
+            "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "Text", "dataValueField": "Id", "filter": "contains", "optionLabel": "---select---",
+        "cascadeFrom": "DivisionDropDownList",
+        "cascadeFromField": "RefId",
+    });
+
+    jQuery("#PartyDropDownList").kendoComboBox({
+        "change": self.PartyComboBoxChangeEvent,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": { "read": { "url": "/Authority/Project/GetContractorListAsDataSource" } },
+            "pageSize": 999, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "PartyName",
+        "dataValueField": "PartyId",
+        "template": "<label>#=PartyName# [#=PartyCode#]</label>",
+        "filter": "contains",
+        "height": 290, "minLength": 3,
+        "placeholder": "--Select Party--"
+    });
+
+    jQuery("#StatusDropDownList").kendoDropDownList({
+        "dataSource": [
+            { name: "ACTIVE", value: 1 },
+            { name: "ClOSED", value: 3 }
+        ],
+        "dataTextField": "name",
+        "dataValueField": "value",
+        "filter": "contains", "optionLabel": "---select---"
+    });
+
+ 
+    function FilterSearchParameter() {
+        return {
+            DivisionId: jQuery("#DivisionDropDownList").val(),
+            WorkCodeId: jQuery("#WorkCodeDropDownList").val(),
+            PartyId: jQuery("#PartyDropDownList").val()
+        };
+    }
+
+    $('#btn-project-search').click(function () {
+        $('#ProjectKendoGrid').data("kendoGrid").dataSource.read();
+    });
+    
+</script>
+
+
+

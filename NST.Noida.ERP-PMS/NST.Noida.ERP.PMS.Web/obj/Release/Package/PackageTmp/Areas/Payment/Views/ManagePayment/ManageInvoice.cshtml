@@ -1,0 +1,152 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@{
+    ViewBag.Title = "Manage Invoice";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var api = ViewBag.ApiUrl;
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var ProjectType = ViewBag.ProjectType;
+    var menuID = MenuMaster.ProjectDetails;
+    var IsEditUpdate = false;
+    var loginUserId = 0;
+    var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+<style>
+    .k-grid-content {
+        height: auto !important;
+        overflow-y: hidden;
+    }
+
+    .k-grid .k-grid-header {
+        padding-right: 0 !important;
+    }
+
+    .k-icon, .k-tool-icon {
+        background-image: inherit !important;
+    }
+</style>
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Payment/managePayment/ManageInvoice">Manage Booking</a></li></ol>');
+</script>
+
+<div class="content-area">
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="col-12 mt-2">
+            <div class="row mb-3">
+                <div class="col-12 pl-0 pr-0">
+                    <div class="d-block bdr-btm-green pb-1  bdr-btm-green">
+                        <h2 class="sub-title d-inline-block text-uppercase mb-0 p-0 pt-2 pb-2 px-0">Manage Booking</h2>
+                        <div class="text-right d-inline-block float-right">
+                            @Html.ActionLink("Book Invoice", "InvoiceEntry", "", htmlAttributes: new { @class = "btn btn-custom btn-submit text-uppercase pull-right" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 mb-3 mt-2 pl-0 pr-0 tableoverflowhidden">
+                    @(Html.Kendo().Grid<NST.Noida.ERP.PMS.Models.BusinessModels.InvoiceViewModel>()
+                    .Name("gridInvoiceData")
+                    .Columns(columns =>
+                    {
+                        columns.Bound(c => c.BookingId).Hidden(true);
+                        columns.Bound(c => c.BookingNo).Width(160).Title("Booking No").Sortable(false);
+                        columns.Bound(c => c.VendorCode).Width(140).Title("Party Code").Sortable(false);
+                        columns.Bound(c => c.BookingDate).Width(130).Title("Booking Date").Sortable(false).ClientTemplate("#= kendo.toString(BookingDate==null?'':BookingDate, \"dd-MMM-yyyy\") #");
+                        columns.Bound(c => c.WorkCircle).Width(150).Title("Department").Sortable(false);
+                        columns.Bound(c => c.ProjectName).Sortable(false).Title("Project");
+                        columns.Bound(c => c.BookingId).Width(100).Sortable(false).Title(" ").ClientTemplate("#if(StatusId!=3){#<div class='action_wrap'>  <a href='/Payment/ManagePayment/InvoiceEntry?id=#=BookingId#' target='_blank'><i class='edit' data-icon='edit' ></i></a> </div>#}else{#<div class='action_wrap'><a href='/Payment/ManagePayment/InvoiceEntry?id=#=BookingId#' target='_blank'><i class='eye pr - 2' data-icon='remove_red_eye'></i></a></div> #}#");
+                    })
+                    .Pageable(pageable => pageable.Refresh(true)
+                    .ButtonCount(5).Input(true)
+                    .PageSizes(new[] { 10, 20, 50, 100 })
+                    .Messages(messages => messages.Empty("No data found")))
+                    .Sortable()
+                    .Scrollable()
+                    .Filterable()
+                    .AutoBind(true)
+                    .Resizable(resize => resize.Columns(true))
+                    .DataSource(source =>
+                    {
+                        source.Custom()
+                        .Type("aspnetmvc-ajax")
+                        .Transport(
+                                transport =>
+                                {
+                                    transport.Read(read => read.Action("GetInvoiceDataListAsDataSource", "ManagePayment", new { area = "Payment" }).Data("AdditionalValue"));
+                                })
+                    .Schema(schema => { schema.Data("Data").Total("Total"); })
+                    .Sort(sort => sort.Add(i => i.BookingId).Descending());
+                    }) )
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="template1" type="text/kendo-tmpl">
+    @(Html.Kendo().Grid<NST.Noida.ERP.PMS.Models.BusinessModels.GeneratedInvoiceVM>()
+    .Name("invgrid_#=BookingId#") // template expression, to be evaluated in the master context
+    .Columns(columns =>
+    {
+        columns.Bound(c => c.InvoiceId).Hidden(true);
+        columns.Bound(c => c.InvoiceNo).Title("Invoice No").Width(110);
+        columns.Bound(c => c.InvoiceDate).Title("Invoice Date").Width(100).Format("{0:dd-MMM-yyyy}");
+        columns.Bound(c => c.InvoiceBillAmount).Title("Bill").Width(110);
+    })
+    .ClientDetailTemplateId("template2").AutoBind(true)
+    .DataSource(dataSource => dataSource
+    .Ajax()
+    .Read(read => read.Action("GetBookingInvoiceListAsDataSource", "ManagePayment", new { BookingId = "#=BookingId#" }))
+    )
+    .ToClientTemplate() )
+</script>
+
+<script id="template2" type="text/kendo-tmpl">
+    @(Html.Kendo().Grid<NST.Noida.ERP.PMS.Models.BusinessModels.InvoiceGridVM>()
+        .Name("grid_#=InvoiceId#") // template expression, to be evaluated in the master context
+        .Columns(columns =>
+        {
+            columns.Bound(c => c.BookingInvoiceDetail).Hidden(true);
+            columns.Bound(c => c.ServiceName).Title("Service/Item").Width(110);
+            columns.Bound(c => c.NetAmount).Title("Net Amount").Width(100);
+            columns.Bound(c => c.CGST).Title("CGST").Width(110);
+            columns.Bound(c => c.SGST).Title("SGST").Width(120);
+            columns.Bound(c => c.IGST).Title("IGST");
+            columns.Bound(c => c.EducationCess).Title("Edu Cess");
+            columns.Bound(c => c.LabourCess).Title("Labour Cess").Width(120);
+            columns.Bound(c => c.OtherCess).Title("Other Cess").Width(120);
+        })
+        .AutoBind(true)
+        .DataSource(dataSource => dataSource
+            .Ajax()
+            .Read(read => read.Action("GetInvoiceItemListAsDataSource", "ManagePayment", new { area = "Payment", InvoiceId = "#=InvoiceId#" }))
+        )
+            .ToClientTemplate()
+    )
+</script>
+<script>
+    
+    $(document).ready(function () {
+        SetMenuAsSelected("Manage Booking");
+    });
+
+    function dataBound() {
+        this.expandRow(this.tbody.find("tr.k-master-row").first());
+    }
+
+    function AdditionalValue() { return {}; }
+
+</script>

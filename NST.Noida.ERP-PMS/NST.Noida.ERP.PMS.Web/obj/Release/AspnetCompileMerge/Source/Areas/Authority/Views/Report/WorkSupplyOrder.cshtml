@@ -1,0 +1,161 @@
+﻿@model NST.Noida.ERP.PMS.Models.Common.SearchParameterVM
+@using Kendo.Mvc.UI
+@using Kendo.Mvc.Extensions
+@{
+    ViewBag.Title = "Work Supply Order";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">'
+        + '<li class="breadcrumb-item"><a href="/">Home</a></li>'
+        + '<li class="breadcrumb-item"><a href="/Authority/Report/">Manage Report</a></li>'
+        + '<li class="breadcrumb-item active"><a href="/Authority/Report/WorkSupplyOrder">Work Supply Order Report</a></li>'
+        + '</ol>');
+</script>
+
+<style>
+    .chk-inr-cont, .rdio-inr-cont {
+        margin-bottom: 12px;
+    }
+</style>
+
+@using (Html.BeginForm("WorkSupplyOrderReportDetail", "Report", new { area = "Authority" }, FormMethod.Post, new { enctype = "multipart/form-data", id = "WorkSupplyOrderForm" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="content-area page-spacing">
+
+        <div class="col-12 p-0 bdr-btm-green">
+            <div class="row m-0">
+                <div class="col-md-8 pl-0 pt-2 d-block" style="max-width:70%;flex:70% !important;">
+                    <h1 class="page-title d-inline-block text-uppercase mb-0 pb-1">Work / Supply Order Report</h1>
+                </div>
+                <div class="col-md-4 pr-0" style="max-width:30%;flex:30% !important; text-align:right;">
+                    <div class="financial-year input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0" style="width:35%;padding-left:12px;">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        @(Html.Kendo().DropDownListFor(m => m.FinancialYearCode)
+                                .HtmlAttributes(new { style = "width: 65%;" })
+                                .OptionLabel("--financial year--")
+                                .Filter("contains")
+                                .DataTextField("Text")
+                                .DataValueField("Value")
+                                .DataSource(source =>
+                                {
+                                    source.Custom()
+                                    .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                    .ServerFiltering(true)
+                                    .ServerPaging(true)
+                                    .Transport(transport => transport.Read(read => read.Url("/Authority/Project/GetFinancialYearDropDownAsDataSource")))
+                                    .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                    .PageSize(100);
+                                })
+                        )
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 p-0">
+
+            <div class="row">
+                <div class="col-md-8" style="text-align:left">
+                    <div class="form-group mt-2" style="margin-bottom:3px;">
+                        <div class="rdio-inr-cont pl-0 pr-0 ml-0 mr-0">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.FilterType, "WORKORDER", htmlAttributes: new { @class = "", @checked = true, @id = "Detail" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Work Order</label>
+                        </div>
+                        <div class="rdio-inr-cont">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.FilterType, "SUPPLYORDER", htmlAttributes: new { @class = "", @id = "Summary" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Supply Order</label>
+                        </div>
+                        <div class="rdio-inr-cont pl-0">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.FilterType, "WORKANDSUPPLY", htmlAttributes: new { @class = "", @id = "All" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Work & Supply Order</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" style="text-align:right;">
+                    <div class="form-group mt-2" style="margin-bottom:3px;">
+                        <div class="rdio-inr-cont pl-0 pr-0 ml-0 mr-0">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportTypeId, 1, htmlAttributes: new { @class = "", @checked = true, @id = "Detail" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Detail</label>
+                        </div>
+                        <div class="rdio-inr-cont">
+                            <label class="chk-inr-cont">
+                                @(Html.RadioButtonFor(m => m.ReportTypeId, 2, htmlAttributes: new { @class = "", @id = "Summary" }))
+                                <span class="circmark"></span>
+                            </label>
+                            <label style="vertical-align: middle;" for="Normal">Summary</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-md-3">
+                    <label class=" font-weight-bold mb-2">Division</label>
+                    @(Html.Kendo().DropDownListFor(m => m.DivisionId)
+                            .HtmlAttributes(new { style = "width:100%" })
+                            .OptionLabel("--select division--")
+                            .Filter("contains")
+                            .DataTextField("Text")
+                            .DataValueField("Id")
+                            .DataSource(source =>
+                            {
+                                source.Custom()
+                                .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                                .ServerFiltering(true)
+                                .ServerPaging(true)
+                                .Transport(transport => transport.Read(read => read.Url("/Authority/Project/GetDivisionListAsDataSource")))
+                                .Schema(schema => { schema.Data("Data").Total("Total"); })
+                                .PageSize(100);
+                            })
+                    )
+                </div>
+                <div class="col-md-3" id="divStartDate">
+                    <label class="required font-weight-bold mb-2">Project Start Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.StartDate).Format("dd-MMM-yyyy").HtmlAttributes(new { style = "width: 100%; ", @class = "full-width form-control" }))
+                </div>
+                <div class="col-md-3" id="divEndDate">
+                    <label class="required font-weight-bold mb-2">Project End Date</label>
+                    @(Html.Kendo().DatePickerFor(model => model.EndDate).Format("dd-MMM-yyyy").HtmlAttributes(new { style = "width: 100%; ", @class = "full-width form-control" }))
+                </div>
+                <div class="col-md-3">
+                    <label class="full-width" style="visibility:hidden">Search Button</label>
+                    <input type="button" value="Cancel" id="btnCancel" class="btn btn-secondary btn-sm btn-cancel" style="width:49%;" />
+                    <input type="submit" value="Search" id="btnSave" class="btn btn-success btn-sm btn-submit" style="width:49%;" />
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+}
+<script>
+    //jQuery(function () {
+    //    jQuery("#DivisionId").kendoDropDownList({
+    //        "dataSource": {
+    //            "type": "aspnetmvc-ajax", "transport": { "read": { "url": "/Authority/Project/GetDivisionListAsDataSource" } },
+    //            "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+    //            "schema": { "data": "Data", "total": "Total" }
+    //        },
+    //        "dataTextField": "Text", "filter": "contains", "dataValueField": "Id", "optionLabel": "--select division--"
+    //    });
+    //});
+
+</script>
+

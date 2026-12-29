@@ -1,0 +1,1140 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+@using System.Configuration;
+@{
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var projectType = ViewBag.ProjectType;
+    var APIUrl = ViewBag.ApiUrl;
+
+    var menuID = MenuMaster.ProjectDetails;
+    var IsEditUpdate = false; var loginUserId = 0; var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+
+<script src="~/Areas/Authority/Content/Script/ProjectKOVM.js"></script>
+<link href="~/Areas/Authority/Content/Style/ProjectSidebarStyle.css" rel="stylesheet" />
+
+<div id="ProjectDetailsDiv">
+    <div class="row m-0">
+        <div class="col-12 mb-3 bdr-btm-green">
+            <div class="d-block pb-1 pr-3">
+                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Project Details</h2>
+            </div>
+        </div>
+    </div>
+    <div class="row m-0">
+        <input type="hidden" id="txtTenderAmt" data-bind="value: _pvvm.projectInfo.pro_EstimatedCost" />
+        <input type="hidden" id="txtTenderAmtNegotiated" data-bind="value: _pvvm.projectInfo.pro_EstimatedCostNegotiated" />
+    </div>
+    <div class="row m-0">
+        <div class="col-12">
+            <label class="required" id="lblName">Name of Work</label>
+            <input type="text" maxlength="255" id="projectName"
+                   class="form-control rounded-0 mb-1 validate[required, maxSize[255]]"
+                   data-bind="value:_pvvm.projectInfo.pro_Name" />
+        </div>
+        <div class="col-4">
+            <label class="required">Divivion</label>
+            <div class="k-content">
+                <label type="hidden" class="validate[required] full-width" data-bind="value: _pvvm.projectInfo.CircleCodeUID" />
+                <input class="form-control full-width rounded-0 mb-1 "
+                       data-bind="kendoDropDownList: { data: _pvvm.projectInfo.WorkCircleDropDownlist, dataTextField: 'Text', dataValueField: 'Value',value: _pvvm.projectInfo.CircleCodeUID,  optionLabel : 'Choose Work Circle'}" />
+            </div>
+        </div>
+        <div class="col-4">
+            <label class="required">Work Code</label>
+            <div class="k-content">
+                <label type="hidden" class="validate[required] full-width" data-bind="value: _pvvm.projectInfo.WorkCodeId" />
+                <input id="workCode" class="form-control full-width rounded-0 "
+                       data-bind="kendoDropDownList: { data: _pvvm.projectInfo.pro_WorkCodeDropdown, dataTextField: 'Text', dataValueField: 'Value', value: _pvvm.projectInfo.WorkCodeId,  optionLabel : 'Choose...'}" />
+            </div>
+        </div>
+        <div class="col-4">
+            <label class="required">Project Type</label>
+            <div class="k-content">
+                <label type="hidden" id="projectType" class="validate[required] full-width" data-bind="value: _pvvm.projectInfo.pro_Type" />
+                <input class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: _pvvm.projectInfo.ProjectTypeList, dataTextField: 'Text', dataValueField: 'Value',value: _pvvm.projectInfo.pro_Type,  optionLabel : 'Choose @projectType Type'}" />
+            </div>
+        </div>
+        <div class="col-4">
+            <label class="required">Work Awarded Through</label>
+            <div class="k-content">
+                <label type="hidden" id="projectThrough" class="validate[required] full-width" data-bind="value: _pvvm.projectInfo.pro_Work_Awarded_Through" />
+                <input class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: _pvvm.projectInfo.ProjectThroughList, dataTextField: 'Text', dataValueField: 'Value',value: _pvvm.projectInfo.pro_Work_Awarded_Through,  optionLabel : '--Select--'}" />
+            </div>
+        </div>
+
+        <div class="col-4">
+            <label class="required">Select Sector/Village</label>
+            <div class="k-content">
+                <label type="hidden" class="validate[required] full-width" data-bind="value: _pvvm.projectInfo.pro_Is_VillageValue" />
+                <input class="form-control full-width rounded-0 mb-1 " data-bind="kendoDropDownList: { data: _pvvm.projectInfo.pro_Village_Sectors, dataTextField: 'Text', dataValueField: 'Value',value: _pvvm.projectInfo.pro_Is_VillageValue,  optionLabel : 'Choose'}" />
+            </div>
+        </div>
+
+        <div class="col-4" data-bind="">
+            <label class="required" data-bind="text: $root.textForRadio()"></label>
+            <div class="validate[required]" data-bind="value: _pvvm.projectInfo.pro_Village_Sector_Id">
+                <select id="villageId" class="form-control full-width rounded-0 " data-bind="kendoMultiSelect: { data: $root.VillageArray, dataTextField: 'Text', dataValueField: 'Value', value: _pvvm.projectInfo.pro_Village_Sector_Id, optionLabel : 'Choose...'}"></select>
+            </div>
+        </div>
+
+
+
+        @*<div class="col-8">
+            <label class="required" id="lblAddress">Address</label>
+            <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[required, custom[onlyLetterWithSpChar], maxSize[500]]" data-bind="value:_pvvm.projectInfo.Address" />
+        </div>*@
+
+        <div class="col-4">
+            <label class="required" id="lblStartDate">Project Start Date</label>
+            <div class="validate[required, custom[date]]" data-bind="value: moment(_pvvm.projectInfo.pro_StartDate()).format('DD-MM-YYYY'), attr: { id: 'StartDate_' + '1' }, css: { 'funcCall[checkDatesDetails[$this.id]]]': true }">
+                <div class="k-content" data-provide="datepicker">
+                    <input onchange="this.focus()" id="projectStartDate"
+                           class="full-width" onkeydown="event.preventDefault()"
+                           data-bind="kendoDatePicker:{ value: _pvvm.projectInfo.pro_StartDate, format: 'dd-MMM-yyyy'}" />
+                </div>
+            </div>
+
+        </div>
+        <div class="col-4">
+            <label class="required">Tentative Completion Date</label>
+            <div type="hidden" class="validate[required, custom[date]]" data-bind="value: moment(_pvvm.projectInfo.pro_EndDate()).format('DD-MM-YYYY'), attr: { id: 'EndDate_' + '1'  }">
+                <div class="k-content" data-provide="datepicker">
+                    <input onchange="this.focus()" id="projectEndDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.projectInfo.pro_EndDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+
+        </div>
+        <div class="col-4" style="float:left">
+            <label class="required">Special Project</label>
+
+            <label type="hidden" class="validate[required] full-width" data-bind="value: _pvvm.projectInfo.pro_SpecialProjectValue" />
+            <input id="specialproject" class="form-control full-width rounded-0 mb-1 "
+                   data-bind="kendoDropDownList: { data: _pvvm.projectInfo.pro_SpecialProjects, dataTextField: 'Text', dataValueField: 'Value',value: _pvvm.projectInfo.pro_SpecialProjectValue,  optionLabel : 'Choose'}" />
+        </div>
+
+        
+
+    </div>
+    <div class="row m-0">
+        <div class="col-4">
+            <label id="lblTendNo">Job/Tender Number</label>
+            <input maxlength="50" id="jobNumber" type="text" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpChar], maxSize[50]]" data-bind="value:_pvvm.projectInfo.pro_Job" />
+        </div>
+        <div class="col-4">
+            <label class="required" id="lblTendDate">Tender Date</label>
+            <div type="hidden" class="validate[required, custom[date]]" data-bind="value: moment(_pvvm.projectInfo.pro_TenderDate()).format('DD-MM-YYYY'), attr: { id: 'TenderDate_' + '1' }, css: { 'funcCall[checkTenderDates[$this.id]]]': true }">
+                <div class="k-content" data-provide="datepicker">
+                    <input onchange="this.focus()" id="projectTenderDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.projectInfo.pro_TenderDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <label class="required" id="lblTendAmount">Tender Amount(Rs.)</label>
+            <input maxlength="15" id="EstimateCost" onchange="Calculate()" type="text" class="form-control rounded-0 mb-1 validate[required, custom[price],min[1],maxSize[15]]" data-bind="value:_pvvm.projectInfo.pro_EstimatedCost" />
+        </div>
+
+        <div class="col-4">
+            <label id="lblNegoTendAmount">Negotiated Tender Amount(Rs.)</label>
+            <input maxlength="15" id="NegoEstimateCost" type="text" class="form-control rounded-0 mb-1 validate[custom[price],min[1],maxSize[15]]" data-bind="value:_pvvm.projectInfo.pro_EstimatedCostNegotiated" />
+        </div>
+       
+        <div class="col-4">
+            <label id="lblSanEstimDate">Date of Sanction Estimation</label>
+            <div type="hidden" class="validate[custom[date]]" data-bind="value: moment(_pvvm.projectInfo.pro_Sanction_Estimation_Date()).format('DD-MM-YYYY'), attr: { id: 'TenderDate_' + '1' }">
+                <div class="k-content" data-provide="datepicker">
+                    <input onchange="this.focus()" id="pro_Sanction_Estimation_Date" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.projectInfo.pro_Sanction_Estimation_Date, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-4">
+            <label>Revised Contract Bond Amount</label>
+            <input maxlength="15" type="text" class="form-control rounded-0 mb-1 validate[ custom[price], maxSize[15]]" data-bind="value:_pvvm.projectInfo.pro_Revised_Contractor_Bond_Amount" />
+        </div>
+    </div>
+    <div class="row m-0">
+        <div class="col-12 mb-3">
+            <div class="d-block bdr-btm-green pb-1 pr-3">
+                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Project Team</h2>
+            </div>
+        </div>
+        <div class="col-4">
+            <label>Project Engineer</label>
+            <div class="k-content">
+                <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:projectTeamKOVM.ProjectTeamData().ProjectErName" />
+            </div>
+        </div>
+        <div class="col-4">
+            <label>Assistant Engineer</label>
+            <div class="k-content">
+                <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:projectTeamKOVM.ProjectTeamData().ProjectAsstErName" />
+            </div>
+        </div>
+        <div class="col-4">
+            <label>Junior Engineer</label>
+            <div class="k-content">
+                <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:projectTeamKOVM.ProjectTeamData().ProjectJuniorErName" />
+            </div>
+        </div>
+    </div>
+    <div class="row m-0">
+        <div class="col-12">
+            <label>Description</label>
+            <input class="form-control rounded-0  mb-1 validate[maxSize[500]]" data-bind="value:_pvvm.projectInfo.pro_Desc" />
+        </div>
+    </div>
+
+        <form class="projectFirst">
+
+            <div class="row mx-0 mt-3">
+                <div class="col-12 text-center page-spacing">
+                    <div class="btn-wrap pb-3">
+                        <input type="button" value="Cancel" data-bind="click: _pvvm.btnCancel" class="btn btn-custom btn-cancel" />
+                        <input type="button" id="btnProjectDetailsSave" value="Save as Draft" class="btn btn-custom btn-submit" data-bind="click : $root.SaveAsDraft" />
+                        <input type="button" id="btnProjectDetailsSubmit" data-toggle="modal" value="Submit" class="btn btn-custom btn-submit" />
+                        <input type="button" id="btnApprovedProDetails" data-toggle="modal" data-target="#ApprovedPopUpProDetails" value="Approve" class="btn btn-custom btn-submit" data-bind="click : _pvvm.btnApprovedProDetails" />
+                        <input type="button" id="btnRejectProDetails" data-toggle="modal" data-target="#ApprovedPopUpProDetails" value="Reject" class="btn btn-custom btn-submit" data-bind="click : _pvvm.btnRejectProDetails" />
+                    </div>
+                </div>
+                <div class="row">
+                    <input type="hidden" id="hdnProjectDetailsapprovedby" data-bind="value:_pvvm.projectInfo.ApprovedBy()" />
+                    <input type="hidden" id="hdnProjectDetailsApprovedFlag" data-bind="value:_pvvm.projectInfo.ApprovedFlag()" />
+                    <input type="hidden" id="hdnProjectIsDraftFlag" data-bind="value:_pvvm.projectInfo.Is_Draft()" />
+                    <input type="hidden" id="hdnLoginUserId" value="@loginUserId" />
+                    <input type="hidden" id="hdnCreatedBy" data-bind="value:_pvvm.projectInfo.pro_AddedBy()" />
+                </div>
+            </div>
+        </form>
+        <div class="row">
+            <div class="col-sm-8 col-sm-offset-4">
+                <div class="modal fade" id="SelectProDetailsApproverPopUp" role="dialog">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="modal-dialog modal-md">
+                                <form class="ApproverListApprove">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Select Approver</h4>
+                                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        </div>
+                                        <div class="modal-body" style="overflow: auto;">
+                                            <div class="forms">
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <label class="required">Approver List</label>
+                                                        <div class="full-width validate[required]" data-bind="value: $root.pimsUserId">
+                                                            <input class="form-control full-width rounded-0 mb-1" type="text" data-bind="kendoDropDownList: { data: $root.pimsUsers, dataTextField :'text', dataValueField  :'id', value: $root.pimsUserId, optionLabel : ' -- Select --'}" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mx-0 mt-3">
+                                                <div class="col-12 text-center page-spacing">
+                                                    <div class="btn-wrap pb-3">
+                                                        <input type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" />
+                                                        <input type="button" id="btnProjectDetailsSave" value="Save" class="btn btn-custom btn-submit" data-bind="click : $root.Submit" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-8 col-sm-offset-4">
+                <div class="modal fade" id="ApprovedPopUpProDetails" role="dialog">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="modal-dialog modal-md">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        @*<label class="required">Remark</label>*@
+                                        <label>Remark</label>
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    </div>
+                                    <div class="modal-body" style="overflow: auto;">
+                                        <div class="forms">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+
+                                                    @*<div class="validate[required]" data-bind="value: $root.pimsUserId"></div>
+                                                        <div class="full-width">
+                                                            <input class="form-control full-width rounded-0 mb-1" type="text" data-bind="kendoDropDownList: { data: $root.pimsUsers, dataTextField :'Text', dataValueField  :'Value', value: $root.pimsUserId, optionLabel : ' -- Select --'}" />
+                                                        </div>*@
+                                                    <textarea class="form-control closure-txtarea rounded-0 mb-2 validate[required,maxSize[500]" data-bind="value: _pvvm.projectInfo.Remark"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row mx-0 mt-3">
+                                            <div class="col-12 text-center page-spacing">
+                                                <div class="btn-wrap pb-3">
+                                                    <input type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" />
+                                                    <input type="button" value="Save" class="btn btn-custom btn-submit" data-bind="click:$root.saveProDetailsRemark" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row mx-0 mt-3">
+                                            <div class="col-12 text-center page-spacing">
+                                                <a href="" data-toggle="modal" data-target="#AllRemarksPopUpDetails">View Previous Remarks</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-10 col-sm-offset-2">
+                <div class="modal fade" id="AllRemarksPopUpDetails" role="dialog">
+                    <div class="modal-dialog modal-md">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h1>Previous Remark</h1>
+                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            </div>
+                            <div class="modal-body" style="overflow: auto;">
+
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div class="col-md-12 my-3">
+                                            @(Html.Kendo().Grid<ApprovedRejectCommentVM>()
+                                                    .Name("gridRemarksData")
+                                                    .Columns(columns =>
+                                                    {
+                                                        columns.Bound(c => c.Remark).Width(120).Title("Remark").Filterable(true);
+                                                        columns.Bound(c => c.ApproveDate).Width(110).Title("Date").ClientTemplate("#= kendo.toString(ApproveDate==null?'':ApproveDate, \"dd-MMM-yyyy\") #");
+                                                    })
+                                                    .Pageable(pageable =>
+                                                    {
+                                                        pageable.Refresh(true);
+                                                        pageable.PageSizes(new[] { 10, 20, 50, 100 });
+                                                        pageable.Messages(messages => messages.Empty("No data found"));
+                                                    })
+                                                    .Sortable()
+                                                    .Scrollable()
+                                                    .Filterable(f => f.Operators(o => o.ForString(fs =>
+                                                    {
+                                                        fs.Clear().Contains("Contains");
+                                                        fs.DoesNotContain("Does not contain");
+                                                        fs.IsEqualTo("Is Equal to");
+                                                        fs.IsNotEqualTo("Not equal to");
+                                                        fs.StartsWith("Starts with");
+                                                        fs.EndsWith("Ends with");
+                                                    })))
+                                                    .Resizable(resize => resize.Columns(true))
+                                                    .HtmlAttributes(new { style = "height:405px;" })
+                                                    .DataSource(dataSource => dataSource
+                                                    .WebApi()
+                                                    .ServerOperation(true)
+                                                    .PageSize(10)
+                                                    .ServerOperation(false)
+                                                    .Model(model =>
+                                                    {
+                                                        model.Id(p => p.ApproveLog_Id);
+                                                    })
+                                                    .Read(read => read.Url(APIUrl + "/Project/ApproveRejectComments").Data("ProjectIdWiseRemark")
+                                                        //APIUrl
+                                                        //.Data("AdditionalValue")
+                                                        .Type(HttpVerbs.Get)
+                                                        ))
+                                            )
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        var proId = '@ViewBag.ProjectId' != '' ? '@ViewBag.ProjectId' : '';
+
+        var _pvvm = new ProjectVM();
+        ko.applyBindings(_pvvm, document.getElementById('ProjectDetailsDiv'));
+        _pvvm.InitializeNewProject();
+
+        $(document).ready(function () {
+            $("#gridRemarksData").data("kendoGrid").wrapper.find(".k-grid-header-wrap").off("scroll.kendoGrid");
+            if (proId != '') {
+                _pvvm.GetData(proId);
+                _pvvm.IsInEditMode(true);
+            }
+
+            if (proId != '0') {
+                _pvvm.projectInfo.pro_ParentProjectId(proId);
+            }
+
+            $(".projectFirst").validationEngine({});
+
+            $(".ApproverListApprove").validationEngine({});
+        });
+
+    $(function () {
+        $("#btnProjectDetailsSubmit").click(function () {
+            var mycodition = true; var roleType = '@RoleType';
+            var vglobalCreateBy = $("#hdnCreatedBy").val();
+            var vgloablLoginUserId = gloablLoginUserId;
+
+            // 22 jan 2019
+            var _UserID = LoggedIn_userId != null && LoggedIn_userId != '' ? parseInt(LoggedIn_userId) : 0;
+            if (_UserID > 0)
+            {
+                _pvvm.getPimsUsersData(_UserID, _appid);
+            }// 22 jan 2019
+
+            if (roleType == 'A') {
+                if (vglobalCreateBy == vgloablLoginUserId) {
+                    $("#SelectProDetailsApproverPopUp").modal('hide');
+                    _pvvm.projectInfo.ApprovedBy(vgloablLoginUserId);
+                    _pvvm.SubmitByAdmin();
+                    return false;
+                }
+                else {
+                    $("#SelectProDetailsApproverPopUp").modal('show');
+                    return false;
+                }
+            }
+            else {
+                $("#SelectProDetailsApproverPopUp").modal('show');
+                return false;
+            }
+
+
+        });
+    });
+    var checkDatesDetails = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];// Get ID
+            if (datename != '') {
+                var EndDate = ConvertToDateDetails(jQuery("#EndDate_" + datename).val());
+                var StartDate = ConvertToDateDetails(field.val());
+                // YYYY-MM-DD
+                if (Date.parse(StartDate) > Date.parse(EndDate)) {
+                    return "Start Date should be less than or equal to End Date."
+                }
+            }
+        }
+    };
+    var checkApprovalDates = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];// Get ID
+            if (datename != '') {
+                var startDate = ConvertToDateDetails(jQuery("#StartDate_" + datename).val());
+                var approvalDate = ConvertToDateDetails(field.val());
+                // YYYY-MM-DD
+                if (Date.parse(approvalDate) > Date.parse(startDate)) {
+                    return "Approval Date should be less than Start Date."
+                }
+            }
+        }
+    };
+    var checkTenderDates = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];// Get ID
+            if (datename != '') {
+                var startDate = ConvertToDateDetails(jQuery("#StartDate_" + datename).val());
+                var tenderDate = ConvertToDateDetails(field.val());
+                // YYYY-MM-DD
+                if (Date.parse(tenderDate) > Date.parse(startDate)) {
+                    return "Tender Date should be less than Start Date."
+                }
+            }
+        }
+    };
+    var checkUpdateApprovalDates = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[3];// Get ID
+            if (datename != '') {
+                var ExtendedDate = ConvertToDateDetails(jQuery("#Extended_Date_Completion_" + datename).val());
+                var ApprovalDate = ConvertToDateDetails(field.val());
+                var pro_Start_Date = ConvertToDateDetails(jQuery("#StartDate_" + datename).val());
+                var pro_End_Date = ConvertToDateDetails(jQuery("#EndDate_" + datename).val());
+
+                if (Date.parse(ApprovalDate) > Date.parse(ExtendedDate)) {
+                    return "Approval Date should be less than or equal to Extended Completion Date";
+                }
+                else if (Date.parse(ApprovalDate) < Date.parse(pro_Start_Date)) {
+                    return "Approval Date should be greater than or equal to Start Date"
+                }
+
+            }
+        }
+    };
+    var checkUpdateExtendeddDate = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[3];// Get ID
+            if (datename != '') {
+                var ExtendedDate = ConvertToDateDetails(field.val());
+                var pro_End_Date = ConvertToDateDetails(jQuery("#EndDate_" + datename).val());
+                if (Date.parse(ExtendedDate) <= Date.parse(pro_End_Date)) {
+                    return "Extended Date should be greater than Project End Date"
+                }
+            }
+        }
+    };
+
+    //Format date
+    function ConvertToDateDetails(OldDate) {
+        // DD- MM --YYYY
+        var pattern = new RegExp(/^(0?[1-9]|[12][0-9]|3[01])[\/\-\.](0?[1-9]|1[012])[\/\-\.](\d{4})$/);
+        var match = pattern.exec(OldDate);
+        if (match == null)
+            return false;
+
+        var year = match[3];
+        var month = match[2] * 1;
+        var day = match[1] * 1;
+        var date = new Date(year, month - 1, day); // because months starts from 0.
+        return date;
+    }
+
+   
+
+    function VisabledDraftButton(a,b,c,d,e,f,g,h,i,j)
+    {
+        if (a == '0') // hide
+        {
+            $("#btnProjectDetailsSave").hide();
+        }
+        else if (a != '0')  //show
+        {
+            $("#btnProjectDetailsSave").removeAttr("disabled", "disabled");
+            $("#btnProjectDetailsSave").show();
+        }
+
+        if (b == '0') {
+            $("#btnTeamSave").hide();
+        }
+        else if (b != '0')
+        {
+            $("#btnTeamSave").removeAttr("disabled", "disabled");
+            $("#btnTeamSave").show();
+        }
+
+
+        if (c == '0') {
+            $("#btnNITRatesSave").hide();
+        }
+        else if (c != '0') {
+            $("#btnNITRatesSave").removeAttr("disabled", "disabled");
+            $("#btnNITRatesSave").show();
+        }
+
+        if (d == '0') {
+            $("#btnWorkCodeSave").hide();
+        }
+        else if (d != '0') {
+            $("#btnWorkCodeSave").removeAttr("disabled", "disabled");
+            $("#btnWorkCodeSave").show();
+        }
+
+        if (e == '0') {
+            $("#btnContractorSave").hide();
+        }
+        else if(e != '0')
+        {
+            $("#btnContractorSave").removeAttr("disabled", "disabled");
+            $("#btnContractorSave").show();
+        }
+
+        if (f == '0') {
+            $("#btnSaveNegotiation").hide();
+        }
+        else if (e != '0') {
+            $("#btnSaveNegotiation").removeAttr("disabled", "disabled");
+            $("#btnSaveNegotiation").show();
+        }
+
+
+        if (g == '0') {
+            $("#btnSaveAsDraftMileStone").hide();
+        }
+        else if (g != '0') {
+            $("#btnSaveAsDraftMileStone").removeAttr("disabled", "disabled");
+            $("#btnSaveAsDraftMileStone").show();
+        }
+
+        if (h == '0') {
+            $("#btnSavePayment").hide();
+        }
+        else if (h != '0') {
+            $("#btnSavePayment").removeAttr("disabled", "disabled");
+            $("#btnSavePayment").show();
+        }
+
+
+        if (i == '0') {
+            $("#btnVariationSave").hide();
+        } else if (i != '0') {
+            $("#btnVariationSave").removeAttr("disabled", "disabled");
+            $("#btnVariationSave").show();
+        }
+
+        if (j == '0') {
+            $("#btnSaveClosure").hide();
+        }
+        else if (j != '0') {
+            $("#btnSaveClosure").removeAttr("disabled", "disabled");
+            $("#btnSaveClosure").show();
+        }
+    }
+
+    function VisabledSubmitButton(a, b, c, d, e, f, g, h, i, j) {
+        if (a == '0') // hide
+        {
+            $("#btnProjectDetailsSubmit").hide();
+        }
+        else if (a != '0')  //show
+        {
+            $("#btnProjectDetailsSubmit").removeAttr("disabled", "disabled");
+            $("#btnProjectDetailsSubmit").show();
+        }
+
+        if (b == '0') {
+            $("#btnTeamSubmit").hide();
+        }
+        else if (b != '0') {
+            $("#btnTeamSubmit").removeAttr("disabled", "disabled");
+            $("#btnTeamSubmit").show();
+        }
+
+
+        if (c == '0') {
+            $("#btnNITRatesSubmit").hide();
+        }
+        else if (c != '0') {
+            $("#btnNITRatesSubmit").removeAttr("disabled", "disabled");
+            $("#btnNITRatesSubmit").show();
+        }
+
+        if (d == '0') {
+            $("#btnWorkCodeSubmit").hide();
+        }
+        else if (d != '0') {
+            $("#btnWorkCodeSubmit").removeAttr("disabled", "disabled");
+            $("#btnWorkCodeSubmit").show();
+        }
+
+        if (e == '0') {
+            $("#btnContractorSubmit").hide();
+        }
+        else if (e != '0') {
+            $("#btnContractorSubmit").removeAttr("disabled", "disabled");
+            $("#btnContractorSubmit").show();
+        }
+
+        if (f == '0') {
+            $("#btnSendForApprovalNegotiation").hide();
+        }
+        else if (e != '0') {
+            $("#btnSendForApprovalNegotiation").removeAttr("disabled", "disabled");
+            $("#btnSendForApprovalNegotiation").show();
+        }
+
+
+        if (g == '0') {
+            $("#btnSendForApprovalMileStone").hide();
+        }
+        else if (g != '0') {
+            $("#btnSendForApprovalMileStone").removeAttr("disabled", "disabled");
+            $("#btnSendForApprovalMileStone").show();
+        }
+
+        if (h == '0') {
+            $("#btnSendForApproval").hide();
+        }
+        else if (h != '0') {
+            $("#btnSendForApproval").removeAttr("disabled", "disabled");
+            $("#btnSendForApproval").show();
+        }
+
+
+        if (i == '0') {
+            $("#btnVariationSubmit").hide();
+        } else if (i != '0') {
+            $("#btnVariationSubmit").removeAttr("disabled", "disabled");
+            $("#btnVariationSubmit").show();
+        }
+
+        if (j == '0') {
+            $("#btnSendForApprovalClosure").hide();
+        }
+        else if (j != '0') {
+            $("#btnSendForApprovalClosure").removeAttr("disabled", "disabled");
+            $("#btnSendForApprovalClosure").show();
+        }
+
+    }
+    function VisabledApproveRejectButton(a, b, c, d, e, f, g, h, i, j)
+    {
+        if (a == '0') // hide
+        {
+            $("#btnApprovedProDetails").hide();
+            $("#btnRejectProDetails").hide();
+        }
+        else if (a != '0')  //show
+        {
+            $("#btnApprovedProDetails").show();
+            $("#btnRejectProDetails").show();
+        }
+
+        if (b == '0') {
+            $("#btnApprovedTeam").hide();
+            $("#btnRejectTeam").hide();
+        }
+        else if (b != '0') {
+            $("#btnApprovedTeam").show();
+            $("#btnRejectTeam").show();
+        }
+
+
+        if (c == '0') {
+            $("#btnApprovedNITRates").hide();
+            $("#btnRejectNITRates").hide();
+        }
+        else if (c != '0') {
+            $("#btnApprovedNITRates").show();
+            $("#btnRejectNITRates").show();
+        }
+
+        if (d == '0') {
+            $("#btnApprovedWorkCode").hide();
+            $("#btnRejectWorkCode").hide();
+        }
+        else if (d != '0') {
+            $("#btnApprovedWorkCode").show();
+            $("#btnRejectWorkCode").show();
+        }
+
+        if (e == '0') {
+            $("#btnApprovedContractor").hide();
+            $("#btnRejectContractor").hide();
+        }
+        else if (e != '0') {
+            $("#btnApprovedContractor").show();
+            $("#btnRejectContractor").show();
+        }
+
+        if (f == '0') {
+            $("#btnApprovedNegotiation").hide();
+            $("#btnRejectNegotiation").hide();
+        }
+        else if (f != '0') {
+            $("#btnApprovedNegotiation").show(); $("#btnRejectNegotiation").show();
+        }
+
+
+        if (g == '0') {
+            $("#btnApprovedMileStone").hide();
+            $("#btnRejectMileStone").hide();
+        }
+        else if (g != '0') {
+            $("#btnRejectMileStone").removeAttr("disabled", "disabled");
+            $("#btnApprovedMileStone").removeAttr("disabled", "disabled");
+            $("#btnApprovedMileStone").show();
+            $("#btnRejectMileStone").show();
+        }
+
+        if (h == '0') {
+            $("#btnApprovedPayment").hide();
+            $("#btnRejectPayment").hide();
+        }
+        else if (h != '0') {
+            $("#btnApprovedPayment").show();
+            $("#btnRejectPayment").show();
+        }
+
+
+        if (i == '0') {
+            $("#btnApprovedTentative").hide();
+            $("#btnRejectTentative").hide();
+        } else if (i != '0') {
+            $("#btnApprovedTentative").show();
+            $("#btnRejectTentative").show();
+        }
+
+        if (j == '0') {
+            $("#btnApprovedClosure").hide();
+            $("#btnRejectClosure").hide();
+        }
+        else if (j != '0') {
+            $("#btnApprovedClosure").show();
+            $("#btnRejectClosure").show();
+        }
+
+    }
+
+    function EnabledControlsProjectCommon()
+    {
+        var hdnProjectDetailsapprovedby = $("#hdnProjectDetailsapprovedby").val();
+        var hdnProjectDetailApprovedRejectFlag = $("#hdnProjectDetailsApprovedFlag").val();//globallApprovedRejectFlag;
+        var hdnProjectDetailIsDraftFlag = $("#hdnProjectIsDraftFlag").val();// globalIsDraft;
+
+        var vgloablLoginUserId = $("#hdnLoginUserId").val();// gloablLoginUserId;
+        var vglobalCreateBy = $("#hdnCreatedBy").val();// globalCreateBy;
+
+        var isEditUpdate = '@IsEditUpdate';
+        var response = Response;
+        var roleType = '@RoleType';
+
+        if (isEditUpdate == 'True')  // has permission to access the page
+        {
+            if (vglobalCreateBy == null || vglobalCreateBy == '' || vglobalCreateBy == undefined) {
+                //VisabledSubmitButton(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+                VisabledSubmitButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                VisabledDraftButton(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+                VisabledApproveRejectButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+            }
+            else if (vglobalCreateBy != null && vglobalCreateBy != '' && vglobalCreateBy != undefined)
+            {
+                if (hdnProjectDetailIsDraftFlag == "true")// && (hdnProjectDetailApprovedRejectFlag == null || hdnProjectDetailApprovedRejectFlag == '' || hdnProjectDetailApprovedRejectFlag == undefined))
+                {
+                    if (vglobalCreateBy == gloablLoginUserId || vglobalCreateBy == 1334) {
+                        VisabledSubmitButton(1, 1, 1, 1, 1, 1, 1, 1, 1, 1); VisabledDraftButton(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+                        VisabledApproveRejectButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                    }
+                    else {
+                        VisabledSubmitButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0); VisabledDraftButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                        VisabledApproveRejectButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                    }
+                }
+                else if (hdnProjectDetailIsDraftFlag == "false" && (hdnProjectDetailApprovedRejectFlag != null && hdnProjectDetailApprovedRejectFlag != '' && hdnProjectDetailApprovedRejectFlag != undefined && hdnProjectDetailApprovedRejectFlag != 0)) {
+                    if (vglobalCreateBy == gloablLoginUserId || vglobalCreateBy == 1334) {
+                        VisabledSubmitButton(1, 1, 1, 1, 1, 1, 1, 1, 1, 1); VisabledDraftButton(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+                        VisabledApproveRejectButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                    }
+                    else {
+                        VisabledSubmitButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0); VisabledDraftButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                        VisabledApproveRejectButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                    }
+                }
+                else if (hdnProjectDetailIsDraftFlag == "false" && (hdnProjectDetailApprovedRejectFlag == null || hdnProjectDetailApprovedRejectFlag == '' || hdnProjectDetailApprovedRejectFlag == undefined || hdnProjectDetailApprovedRejectFlag == 0)) {
+                    if (vglobalCreateBy == gloablLoginUserId || vglobalCreateBy == 1334)
+                    {
+                        if (roleType == "A")
+                        {
+                            VisabledSubmitButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0); VisabledDraftButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                            VisabledApproveRejectButton(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+                        }
+                        else {
+                            VisabledSubmitButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0); VisabledDraftButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                            VisabledApproveRejectButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                        }
+                    }
+                    else {
+                        if (roleType = "A" && hdnProjectDetailsapprovedby == vgloablLoginUserId)
+                        {
+                            VisabledSubmitButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0); VisabledDraftButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                            VisabledApproveRejectButton(1,1,1,1,1,1,1,1,1,1);}
+                        else
+                        {
+                            VisabledSubmitButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0); VisabledDraftButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                            VisabledApproveRejectButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                        }
+                    }
+                }
+                else if (hdnProjectDetailIsDraftFlag == "true" && (hdnProjectDetailApprovedRejectFlag == null || hdnProjectDetailApprovedRejectFlag == '' || hdnProjectDetailApprovedRejectFlag == undefined || hdnProjectDetailApprovedRejectFlag == 0)) {
+                    if (roleType = "A" && hdnProjectDetailsapprovedby == vgloablLoginUserId)
+                    {
+                        VisabledSubmitButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0); VisabledDraftButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                        VisabledApproveRejectButton(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+                    }
+                    else if (roleType = "A" && hdnProjectDetailsapprovedby != vgloablLoginUserId)
+                    {
+                        VisabledSubmitButton(1, 1, 1, 1, 1, 1, 1, 1, 1, 1); VisabledDraftButton(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+                        VisabledApproveRejectButton(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+                    }
+                    else if (roleType != "A")
+                    {
+                        VisabledSubmitButton(1, 1, 1, 1, 1, 1, 1, 1, 1, 1); VisabledDraftButton(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+                        VisabledApproveRejectButton(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+                    }
+
+                }
+            }
+        }
+        else {
+            VisabledSubmitButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0); VisabledDraftButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+            VisabledApproveRejectButton(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        }
+    }
+
+
+
+    function ProjectIdWiseRemark() {
+        var projectId = proId;
+        if (projectId == 0 || projectId == "" || projectId == null || projectId == undefined) {
+            return {
+                projectId: 0
+            };
+        }
+        else {
+            return {
+                projectId: proId
+            };
+        }
+
+    }
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.7.7/xlsx.core.min.js"></script>
+
+    <script>
+
+    function DeleteUploadExtended(item) {
+        var id = parseInt(item.id);
+        $.each(_pvvm.ExtendedApprovedImageGet(), function (index, val) {
+            if (parseInt(val.proImage_Id()) == id) {
+                _pvvm.ExtendedApprovedImageGet()[index].proImage_IsActive(1);
+                $("#removeEA").remove();
+            }
+        });
+    }
+
+
+    function DeleteUploadTender(item) {
+        var id = parseInt(item.id);
+        $.each(_pvvm.tenderImageGet(), function (index, val) {
+            if (parseInt(val.proImage_Id()) == id) {
+                _pvvm.tenderImageGet()[index].proImage_IsActive(1);
+                $("#removeT").remove();
+            }
+        });
+    }
+
+
+    function DeleteUploadProject(item) {
+        var id = parseInt(item.id);
+        $.each(_pvvm.projectImageGet(), function (index, val) {
+            if (parseInt(val.proImage_Id()) == id) {
+                _pvvm.projectImageGet()[index].proImage_IsActive(1);
+                $("#removeP").remove();
+            }
+        });
+    }
+
+
+    function DeleteUploadContractor(item) {
+        var id = parseInt(item.id);
+        $.each(_pvvm.contractorImageGet(), function (index, val) {
+            if (parseInt(val.proImage_Id()) == id) {
+                _pvvm.contractorImageGet()[index].proImage_IsActive(1);
+                $("#removeC").remove();
+            }
+        });
+    }
+
+
+    function DeleteFileFromServer(items)
+    {
+        $.ajax({
+            type: "POST",
+            dataType: "Json",
+            url: '@Url.Action("DeleteFile", "ManageGeneralData", new { Area = "General" })',
+            data: JSON.stringify(items),
+            contentType: 'application/json; charset=utf-8',
+            success: function (data) {
+            },
+            error: function (textStatus, errorThrown) {
+                alertify.error("Something went wrong. Please contact ADMIN.").dismissOthers();
+            }
+        });
+    }
+
+function NitGrandTotal() {
+var totAmt = 0;
+var onePercent = 0;
+var twoPercent = 0;
+var sumTotal = 0;
+$.each(_pvvm.pro_Tran_NIT(), function (index, nits) {
+    if (typeof (nits.TranNit_Grandtotal) == "string" && nits.TranNit_Grandtotal != "")
+        totAmt += parseFloat(nits.TranNit_Grandtotal);
+    else if (nits.TranNit_Grandtotal == "" || isNaN(nits.TranNit_Grandtotal()))
+        totAmt += 0;
+    else
+        totAmt += nits.TranNit_Grandtotal();
+})
+onePercent = (1 / 100) * totAmt;
+_pvvm.NitonePercent(onePercent.toFixed(2));
+
+twoPercent = (2 / 100) * totAmt;
+_pvvm.NitTwoPercent(twoPercent.toFixed(2));
+
+sumTotal = totAmt + onePercent + twoPercent;
+_pvvm.NitSumTotal(sumTotal.toFixed(2));
+
+$("#grand_total").val(totAmt.toFixed(2));
+}
+
+function checkDuplicate(item) {
+
+var result = false;
+var currentItem = item.target.value;
+var i = 0;
+$.each(_pvvm.pro_Tran_NIT(), function (index, nits) {
+    if (nits.TranNit_ItemCode() == currentItem)
+        i += 1;
+})
+if (i > 1)
+    result = true;
+if (result) {
+    alertify.error("This itemCode already exist.");
+}
+}
+
+function Calculate() {
+var contracatorRate = parseFloat(100);
+var EstimatedCost = parseFloat($("#EstimateCost").val());
+if (isNaN(EstimatedCost) || isNaN(contracatorRate)) {
+    _pvvm.ContractorRateText("Contractor Rate Difference");
+    _pvvm.contractorRateDiff(0);
+}
+else {
+    var rateDiff = parseFloat(100 - ((contracatorRate / EstimatedCost) * 100)).toFixed(2);
+    if (rateDiff < 0) {
+        _pvvm.ContractorRateText("Contractor Rate Difference Above NIT rate");
+        _pvvm.contractorRateDiff(rateDiff);
+    }
+    else {
+        _pvvm.ContractorRateText("Contractor Rate Difference Below NIT rate");
+        _pvvm.contractorRateDiff(rateDiff);
+    }
+}
+}
+
+//form Submit
+    $(".projectFirst").submit(function (evt) {
+        evt.preventDefault();
+        var formData = new FormData($(this)[0]);
+        if (formData != null) {
+                    $.ajax({
+                    url: '@Url.Action("UploadFile", "ManageGeneralData", new { Area = "General" }) ',
+                    type: 'POST',
+                    data: formData,
+                    async: false,
+                    cache: false,
+                    contentType: false,
+                    enctype: 'multipart/form-data',
+                    processData: false,
+                    success: function (response) {
+                        if (response != null && response != '') {
+                        }
+                        evt.preventDefault();
+                    }
+                });
+            }
+    });
+
+    $("#uploadDocBOQ").submit(function (evt) {
+        evt.preventDefault();
+        var formData = new FormData($(this)[0]);
+        if (formData != null) {
+                    $.ajax({
+                    url: '@Url.Action("UploadFile", "ManageGeneralData", new { Area = "General" }) ',
+                    type: 'POST',
+                    data: formData,
+                    async: false,
+                    cache: false,
+                    contentType: false,
+                    enctype: 'multipart/form-data',
+                    processData: false,
+                    success: function (response) {
+                        if (response != null && response != '') {
+                        }
+                        evt.preventDefault();
+                    }
+                });
+            }
+    });
+
+
+    $("#uploadDocTender").submit(function (evt) {
+        evt.preventDefault();
+        var formData = new FormData($(this)[0]);
+        if (formData != null) {
+                    $.ajax({
+                    url: '@Url.Action("UploadFile", "ManageGeneralData", new { Area = "General" }) ',
+                    type: 'POST',
+                    data: formData,
+                    async: false,
+                    cache: false,
+                    contentType: false,
+                    enctype: 'multipart/form-data',
+                    processData: false,
+                    success: function (response) {
+                        if (response != null && response != '') {
+                        }
+                        evt.preventDefault();
+                    }
+                });
+            }
+    });
+
+    $("#uploadDocExtAppDoc").submit(function (evt) {
+        evt.preventDefault();
+        var formData = new FormData($(this)[0]);
+        if (formData != null) {
+                    $.ajax({
+                    url: '@Url.Action("UploadFile", "ManageGeneralData", new { Area = "General" }) ',
+                    type: 'POST',
+                    data: formData,
+                    async: false,
+                    cache: false,
+                    contentType: false,
+                    enctype: 'multipart/form-data',
+                    processData: false,
+                    success: function (response) {
+                        if (response != null && response != '') {
+                        }
+                        evt.preventDefault();
+                    }
+                });
+            }
+});
+
+function ShowSubProjects() {
+var projectId = _pvvm.projectInfo.pro_ProjectId();
+var status = _pvvm.projectInfo.Is_Draft();
+window.location.href = "@Url.Action("ManageProjects", "Project", new { Area = "Project" })" + "?proId=" + projectId;  //"~/Project/Project/ManageProjects?proId=" + projectId
+};
+
+$("#downloadFormat").on("click", function (evt) {
+    evt.preventDefault();
+    window.location.href = '@Url.Action("DownLoadFile", "ManageGeneralData", new { Area = "General" })' + "?path=\\UploadedFiles\\NITUploadFormat.xlsx";
+});
+    </script>

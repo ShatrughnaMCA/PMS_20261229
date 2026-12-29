@@ -1,0 +1,79 @@
+﻿
+@{
+    ViewBag.Title = "WorkInfo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Authority/Project/ManageDSR">Manage Estimation</a></li></ol>');
+</script>
+
+<form class="content-area page-spcaing" id="work-info-container">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 pt-2 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2">Work Information</h1>
+
+            </div>
+            <div class="col-md-4 pt-2 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-2">
+                <label>Division</label>
+                <input id="DivisionId" class="form-control rounded-0 full-width" data-bind="value: _vvm.WorkInfoVM().DivisionId" />
+            </div>
+            <div class="col-md-4">
+                <label>Project Work Code</label>
+                <input type="text" class="form-control rounded-0 full-width" data-bind="value: _vvm.WorkInfoVM().ProjectWorkCode" />
+            </div>
+            <div class="col-md-2">
+                <label>Work Type</label>
+                <input id="WorkType" class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: _vvm.WorkTypeDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _vvm.WorkInfoVM().WorkType}" />
+            </div>
+            <div class="col-md-4">
+                <label>Work Location</label>
+                <input type="text" class="form-control rounded-0 full-width" data-bind="value: _vvm.WorkInfoVM().Location" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <label>Work Name</label>
+                <input type="text" class="form-control rounded-0 full-width" data-bind="value: _vvm.WorkInfoVM().WorkName" />
+            </div>
+            <div class="col-md-12">
+                <label>Descriptioin</label>
+                <input type="text" class="form-control rounded-0 full-width" data-bind="value: _vvm.WorkInfoVM().Description" />
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <label class="full-width" style="visibility:hidden;">Button</label>
+                <input type="button" class="btn btn-custom btn-submit btn-sm text-uppercase" value="Submit" data-bind="click: _vvm.SaveProjectWorkInfo" />
+            </div>
+        </div>
+    </div>
+
+</form>
+
+<script src="~/Areas/Authority/Content/Script/ProjectWorkInfoKOVM.js"></script>
+<script>
+    SetMenuAsSelected("Project");
+
+    var _vvm = new ProjectWorkInfoVVM();
+    ko.applyBindings(_vvm, document.getElementById('work-info-container'));
+
+    _vvm.InitializeWorkInfoPage();
+
+</script>

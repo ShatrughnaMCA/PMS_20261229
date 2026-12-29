@@ -1,0 +1,143 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "User Info";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-dropdown-wrap, .k-datepicker, .k-picker-wrap, .form-control {
+        border-radius: 0 !important;
+    }
+
+
+    label {
+        font-weight: bold !important;
+    }
+
+    .row {
+        padding-top: 3px;
+        padding-bottom: 3px;
+    }
+</style>
+<div id="user-info-container" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 pt-2 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pb-1">User Info</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">User Name</div>
+                        </div>
+                        <input id="UserNameComboBox" class="form-control rounded-0 setWidth" data-bind="value: _vvm.UserInfoVM().UserRefId"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0 jumbotron">
+        <div class="row m-0 pt-4">
+            <div class="col-3">
+                <label>UserId</label>
+                <input id="UserName" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.UserInfoVM().UserName" />
+            </div>
+            <div class="col-6">
+                <label>User Name</label>
+                <input id="FullName" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.UserInfoVM().FullName" />
+            </div>
+            <div class="col-3">
+                <label>Mobile No</label>
+                <input id="MobileNo" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.UserInfoVM().MobileNo" />
+            </div>
+
+        </div>
+        <div class="row m-0">
+            <div class="col-md-12" data-bind="css: _vvm.IsApplicationRole() ? '' : 'di-none'">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pb-1">Application and Role</h1>
+            </div>
+            <div class="col-md-12" data-bind="css: _vvm.IsApplicationRole() ? '' : 'di-none'">
+                <div class="row">
+                    <div class="col-md-2">
+                        <label  class="text-uppercase">Username</label>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="text-uppercase">Application</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="text-uppercase">Role Name</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12" data-bind="foreach: _vvm.UsersAppRoleList">
+                <div class="row">
+                    <div class="col-md-2">
+                        <label data-bind="text: UserName"></label>
+                    </div>
+                    <div class="col-md-4">
+                        <label data-bind="text: Application" class="text-uppercase"></label>
+                    </div>
+                    <div class="col-md-3">
+                        <label data-bind="text: RoleName" class="text-uppercase"></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="row m-0 di-none">
+            <div class="col-md-3">
+
+            </div>
+            <div class="col-md-3 text-right">
+                <label>New Password</label>
+                <input id="NewPassword" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.UserInfoVM().NewPassword" />
+            </div>
+            <div class="col-md-3 text-right">
+                <label>Confirm Password</label>
+                <input id="ConfirmPassword" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.UserInfoVM().ConfirmPassword" />
+            </div>
+
+            <div class="col-md-3">
+
+            </div>
+        </div>
+        
+        <div class="row m-0 pt-3 pb-5 di-none" >
+
+            <div class="col-md-3">
+
+            </div>
+            <div class="col-md-3">
+                <label style="visibility:hidden;">Submit Button</label>
+            </div>
+            <div class="col-md-3">
+
+                <input type="button" class="btn btn-submit btn-custom btn-success full-width text-uppercase" value="Submit" data-bind="click: _vvm.ChangeUserPassword" />
+            </div>
+            <div class="col-md-3">
+
+            </div>
+        </div>
+        <div class="row m-0">
+
+        </div>
+    </div>
+</div>
+
+<script src="~/Areas/Authority/Content/Script/UserInfoKOVM.js"></script>
+<script>
+    var _vvm = new UserInfoVVM();
+    ko.applyBindings(_vvm, document.getElementById('user-info-container'));
+    _vvm.InitializeUserInfoPage();
+</script>
+
+
+

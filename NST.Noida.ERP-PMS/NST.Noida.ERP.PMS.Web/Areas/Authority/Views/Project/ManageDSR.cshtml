@@ -1,0 +1,97 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "ManageDSR";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Authority/Project/ManageDSR">Manage Estimation</a></li></ol>');
+</script>
+<style>
+    .btn-custom {
+        border-radius: 0;
+        padding: 3px 35px;
+        color: #fff;
+        font-size: .85rem;
+        margin-top: 6px;
+    }
+</style>
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 pt-2 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2">Manage DSR</h1>
+                <div class="text-right d-inline-block float-right float-end">
+                    <a href="~/Authority/Project/WorkDSR" target="_blank" class="btn btn-success btn-custom btn-submit btn-sm text-uppercase">Add DSR</a>
+                </div>
+            </div>
+            <div class="col-md-4 pt-2 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 p-0">
+        @(Html.Kendo().Grid<NST.Noida.ERP.PMS.Models.ProjectWorkDSRViewModel>()
+                        .Name("ProjectKendoGrid")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(c => c.Id).Width(55).Title("SN").Filterable(false).Sortable(false).Hidden(true);
+                            columns.Bound(c => c.FinancialYear).Width(130).Title("Financial Year");
+                            columns.Bound(c => c.DSRCode).Width(130).Title("DSR Code");
+                            columns.Bound(c => c.DSRType).Width(130).Title("Type");
+                            columns.Bound(c => c.DSRRate).Width(130).Title("Rate");
+                            columns.Bound(c => c.Description).Width(420).Title("Description").HtmlAttributes(new { @class = "k-col-sm-font" });
+                            columns.Bound(c => c.WorkType).Width(130).Title("Work Type");
+                            columns.Bound(c => c.IsActive).Width(100).Title("Status").HtmlAttributes(new { @class = "#if(IsActive == false){# gridcell-draft #}else if(IsActive == true){# gridcell-active #}#" });
+                            columns.Bound(p => p.StatusId).Width(50).Title(" ").ClientTemplate("#if(StatusId == 3){ if(UserRefId==1613 ||UserRefId == 1241 || UserRefId == 1373){# <a class='edit' data-icon='edit' href='/Authority/Project/WorkDSR?id=#=Id#'></a> #}}else{# <a class='edit' data-icon='edit' href='/Authority/Project/WorkDSR?id=#=Id#'></a> #}#").Filterable(false).Sortable(false);
+                            //columns.Bound(c => c.Id).Width(80).Title("Task").ClientTemplate("#if(StatusId != 3){#<a href='/Authority/Project/WorkDSR?id=#=Id#'>Task</a>#}#");
+                        })
+                        .Pageable(pageable => pageable.Refresh(true).ButtonCount(5).Input(true).PageSizes(new[] { 10, 20, 50, 100 }).Messages(messages => messages.Empty("No data found")))
+                        .Sortable().Scrollable().Filterable()
+                        .Resizable(resize => resize.Columns(true))
+                        .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .ServerOperation(true)
+                            .PageSize(10)
+                            .Model(model => model.Id(p => p.Id))
+                            .Read(read => read.Action("GetProjectDSRListAsDataSource", "Project", new { area = "Authority" }))
+                        //.Read(read => read.Action("GetProjectInformationAsDataSource", "Project", new { area = "Authority" }).Data("FilterSearchParameter"))
+                        )
+        )
+    </div>
+</div>
+
+<script>
+    SetMenuAsSelected("Project");
+
+    jQuery("#FinancialYearDropDownList").kendoDropDownList({
+        "dataBound": FinancialYearDropDownListDataBoundEvent,
+        //"change": FinancialYearDropDownListChangeEvent,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": {
+                "read": {
+                    "url": '/Authority/Project/GetFinancialYearDropDownAsDataSource'
+                }
+            },
+            "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "Text", "dataValueField": "Value", "filter": "contains", "optionLabel": "---select---"
+    });
+
+    function FinancialYearDropDownListDataBoundEvent(e) {
+        var _FY = e.sender.dataSource.data().find(x => x.IsActive == true);
+        jQuery("#FinancialYearDropDownList").data("kendoDropDownList").value(_FY.Text);
+    };
+</script>
+
+

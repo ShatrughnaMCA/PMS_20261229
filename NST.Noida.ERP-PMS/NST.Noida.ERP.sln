@@ -1,0 +1,88 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.27130.2003
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NST.Noida.ERP.PMS.API", "NST.Noida.ERP.PMS.API\NST.Noida.ERP.PMS.API.csproj", "{764E9729-A142-4F54-ACD0-070A2690A0B5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NST.Noida.ERP.PMS.BusinessLogics", "NST.Noida.ERP.PMS.BusinessLogics\NST.Noida.ERP.PMS.BusinessLogics.csproj", "{A6061789-1E08-4B7D-8588-40305C37B4F4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NST.Noida.ERP.PMS.DataAccess", "NST.Noida.ERP.PMS.DataAccess\NST.Noida.ERP.PMS.DataAccess.csproj", "{6E538385-1E8F-4805-8809-9E29B982F0DD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NST.Noida.ERP.PMS.Entities", "NST.Noida.ERP.PMS.Entities\NST.Noida.ERP.PMS.Entities.csproj", "{0B38B8ED-31D7-4F51-BBEC-1AE1B9F492C8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NST.Noida.ERP.PMS.Common", "NST.Noida.ERP.PMS.Common\NST.Noida.ERP.PMS.Common.csproj", "{42F20BF1-EDF9-4A24-B404-98AF651ADFC3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NST.Noida.ERP.PMS.Models", "NST.Noida.ERP.PMS.Models\NST.Noida.ERP.PMS.Models.csproj", "{2DCA7BBA-39EB-40FA-8080-9A86F7035204}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NST.Noida.ERP.PMS.Web", "NST.Noida.ERP.PMS.Web\NST.Noida.ERP.PMS.Web.csproj", "{379A3681-37CE-4251-8693-357DC41B3B54}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{764E9729-A142-4F54-ACD0-070A2690A0B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{764E9729-A142-4F54-ACD0-070A2690A0B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{764E9729-A142-4F54-ACD0-070A2690A0B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{764E9729-A142-4F54-ACD0-070A2690A0B5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A6061789-1E08-4B7D-8588-40305C37B4F4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A6061789-1E08-4B7D-8588-40305C37B4F4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A6061789-1E08-4B7D-8588-40305C37B4F4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A6061789-1E08-4B7D-8588-40305C37B4F4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6E538385-1E8F-4805-8809-9E29B982F0DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E538385-1E8F-4805-8809-9E29B982F0DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E538385-1E8F-4805-8809-9E29B982F0DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E538385-1E8F-4805-8809-9E29B982F0DD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0B38B8ED-31D7-4F51-BBEC-1AE1B9F492C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0B38B8ED-31D7-4F51-BBEC-1AE1B9F492C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0B38B8ED-31D7-4F51-BBEC-1AE1B9F492C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0B38B8ED-31D7-4F51-BBEC-1AE1B9F492C8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{42F20BF1-EDF9-4A24-B404-98AF651ADFC3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{42F20BF1-EDF9-4A24-B404-98AF651ADFC3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{42F20BF1-EDF9-4A24-B404-98AF651ADFC3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{42F20BF1-EDF9-4A24-B404-98AF651ADFC3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2DCA7BBA-39EB-40FA-8080-9A86F7035204}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2DCA7BBA-39EB-40FA-8080-9A86F7035204}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2DCA7BBA-39EB-40FA-8080-9A86F7035204}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2DCA7BBA-39EB-40FA-8080-9A86F7035204}.Release|Any CPU.Build.0 = Release|Any CPU
+		{379A3681-37CE-4251-8693-357DC41B3B54}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{379A3681-37CE-4251-8693-357DC41B3B54}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{379A3681-37CE-4251-8693-357DC41B3B54}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{379A3681-37CE-4251-8693-357DC41B3B54}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {381110F6-15C8-4407-B7AE-55615FB4A521}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 8
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://10.3.2.19:8080/tfs/nst_noida_erp
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = NST.Noida.ERP.PMS.Entities\\NST.Noida.ERP.PMS.Entities.csproj
+		SccProjectName1 = NST.Noida.ERP.PMS.Entities
+		SccLocalPath1 = NST.Noida.ERP.PMS.Entities
+		SccProjectUniqueName2 = NST.Noida.ERP.PMS.Models\\NST.Noida.ERP.PMS.Models.csproj
+		SccProjectName2 = NST.Noida.ERP.PMS.Models
+		SccLocalPath2 = NST.Noida.ERP.PMS.Models
+		SccProjectUniqueName3 = NST.Noida.ERP.PMS.API\\NST.Noida.ERP.PMS.API.csproj
+		SccProjectName3 = NST.Noida.ERP.PMS.API
+		SccLocalPath3 = NST.Noida.ERP.PMS.API
+		SccProjectUniqueName4 = NST.Noida.ERP.PMS.BusinessLogics\\NST.Noida.ERP.PMS.BusinessLogics.csproj
+		SccProjectName4 = NST.Noida.ERP.PMS.BusinessLogics
+		SccLocalPath4 = NST.Noida.ERP.PMS.BusinessLogics
+		SccProjectUniqueName5 = NST.Noida.ERP.PMS.DataAccess\\NST.Noida.ERP.PMS.DataAccess.csproj
+		SccProjectName5 = NST.Noida.ERP.PMS.DataAccess
+		SccLocalPath5 = NST.Noida.ERP.PMS.DataAccess
+		SccProjectUniqueName6 = NST.Noida.ERP.PMS.Common\\NST.Noida.ERP.PMS.Common.csproj
+		SccProjectName6 = NST.Noida.ERP.PMS.Common
+		SccLocalPath6 = NST.Noida.ERP.PMS.Common
+		SccProjectUniqueName7 = NST.Noida.ERP.PMS.Web\\NST.Noida.ERP.PMS.Web.csproj
+		SccProjectName7 = NST.Noida.ERP.PMS.Web
+		SccLocalPath7 = NST.Noida.ERP.PMS.Web
+	EndGlobalSection
+EndGlobal

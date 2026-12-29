@@ -1,0 +1,349 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+
+@{
+    ViewBag.Title = "Manage Work & Supply Order";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var _apiURL = ViewBag.ApiUrl;
+    var _ProjectId = ViewBag.ProjectId;
+    var _PageTitle = ViewBag.PageTitle;
+    var menuID = MenuMaster.ProjectDetails;
+    var IsEditUpdate = false;
+    var _loginUserId = 0;
+    var RoleType = "";
+
+    var user = (NST.Noida.ERP.PMS.Common.SessionUserInfoModel)Session["CurrentUserDetail"];
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            _loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Authority/Project/Manage">Manage Project</a></li></ol>');
+</script>
+
+<style>
+    .k-grid-header {
+        padding-right: 0 !important;
+    }
+
+    .k-grid-content {
+        position: relative;
+        width: 100%;
+        height: auto !important;
+        overflow: auto;
+        overflow-x: scroll;
+        overflow-y: hidden;
+        zoom: 1;
+    }
+
+    .btn-custom {
+        border-radius: 0;
+        padding: 4px 35px;
+        color: #fff;
+        font-size: .85rem;
+        margin-top: 0px !important;
+    }
+
+    .col-md-3.col-20 {
+        width: 20% !important;
+        flex: 0 0 20% !important;
+        /*max-width: 20% !important;*/
+    }
+
+    span.k-dropdown {
+        border-radius: 0 !important;
+    }
+
+    .k-grid-content {
+        overflow-x: auto !important;
+    }
+
+    .gridcell-active {
+        background: #28a745 !important;
+        border-bottom: 1px solid black !important;
+        font-size: .85rem !important;
+        color: #fff !important;
+        text-transform: uppercase !important;
+        text-align: center !important;
+    }
+
+    .gridcell-approved {
+        background: #3524d0 !important;
+        border-bottom: 1px solid #28a745 !important;
+        font-size: .85rem !important;
+        color: #fff !important;
+        text-transform: uppercase !important;
+        text-align: center !important;
+    }
+    .gridcell-rejected {
+        background: red !important;
+        border-bottom: 1px solid #28a745 !important;
+        font-size: .85rem !important;
+        color: #fff !important;
+        text-transform: uppercase !important;
+        text-align: center !important;
+    }
+
+    .input-group-text {
+        padding: 0.15rem 0.75rem;
+        font-size: 14px;
+        background-color: #006cac;
+        color: #fff;
+    }
+
+    .financial-year span.k-input {
+        text-align: center !important;
+    }
+    .k-col-sm-font{
+        font-size: small !important;
+    }
+    .tr-rejected {
+        background: #ff0000 !important;
+        border-bottom: 1px solid #28a745 !important;
+        font-size: .85rem !important;
+        color: #fff !important;
+        /*text-transform: uppercase !important;*/
+    }
+    .k-col-sm-font{
+        font-size: 12px !important;
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 pt-2 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pb-1">Manage Work & Supply Order</h1>
+                <div class="text-right d-inline-block float-right float-end">
+                    <a href="~/Authority/Project/WorkSupplyOrder" target="_blank" class="btn btn-success btn-custom btn-submit btn-sm text-uppercase">Add Order</a>
+                </div>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0" style="border:1px solid #c5c5c5;">
+        <div class="row pb-3 m-0">
+            <div class="col-md-3 col-20">
+                <label class="full-width">Division</label>
+                <input id="DivisionDropDownList" class="form-control full-width rounded-0" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="full-width">WorkCode</label>
+                <input id="WorkCodeDropDownList" class="form-control full-width rounded-0" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="full-width">Project Type</label>
+                <input id="ProjectTypeDropDownList" class="form-control full-width rounded-0" />
+            </div>
+            <div class="col-md-3 col-20">
+                <label class="full-width">Status</label>
+                <input id="StatusDropDownList" class="form-control full-width rounded-0" />
+            </div>
+            <div class="col-md-3 col-20 text-right">
+                <label class="full-width" style="visibility:hidden">Search Button</label>
+                <input id="btn-project-search" type="button" class="btn btn-success btn-primary btn-custom btn-sm text-uppercase" value="Search" />
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 p-0">
+        @(Html.Kendo().Grid<NST.Noida.ERP.PMS.Models.WorkSupplyOrderViewModel>()
+                .Name("WorkSupplyOrderKendoGrid")
+                .Columns(columns =>
+                {
+                    columns.Bound(c => c.OrderId).Width(55).Title("SN").Filterable(false).Sortable(false).Hidden(true);
+                    columns.Bound(c => c.InvoiceCode).Width(170).Title("Invoice Code").HtmlAttributes(new { @class = "k-col-sm-font" });
+                    columns.Bound(c => c.Division).Width(130).Title("Division");
+                    columns.Bound(c => c.WorkCode).Width(130).Title("WorkCode");
+                    columns.Bound(c => c.OrderType).Width(150).Title("Order Type").HtmlAttributes(new { @class = "k-col-sm-font" });
+                    columns.Bound(c => c.SupplyOrderName).Width(280).Title("Work/Supply Order").HtmlAttributes(new { @class="k-col-sm-font"});
+                    columns.Bound(c => c.Description).Width(380).Title("Order Name/Description").HtmlAttributes(new { @class = "k-col-sm-font" });
+                    columns.Bound(c => c.StartDate).Width(120).Title("Start Date").ClientTemplate("#= kendo.toString(StartDate==null?'':StartDate, \"dd-MMM-yyyy\") #");
+                    columns.Bound(c => c.EndDate).Width(120).Title("End Date").ClientTemplate("#= kendo.toString(EndDate==null?'':EndDate, \"dd-MMM-yyyy\") #");
+                    columns.Bound(c => c.PartyName).Width(250).Title("Party Name").HtmlAttributes(new { @class = "k-col-sm-font" });
+                    columns.Bound(c => c.OrderDate).Width(120).Title("Order Date").Format("{0:dd-MMM-yyyy}");
+                    columns.Bound(c => c.ApprovalDate).Width(120).Title("Approval Date").Format("{0:dd-MMM-yyyy}");
+                    columns.Bound(c => c.Approver).Width(200).Title("Approver");
+                    columns.Bound(c => c.Status).Width(120).Title("Status").HtmlAttributes(new { @class = "#if(StatusId == 2){# gridcell-approved #}else if(StatusId==3){#gridcell-rejected #} else {# gridcell-active #}#" });
+                    columns.Bound(p => p.StatusId).Title("").Width(50).ClientTemplate("#if(StatusId == 3){#<a class='edit' data-icon='edit' href='/Authority/Project/WorkSupplyOrder?id=#= OrderId#'></a>#} else  {#<a class='eye pr-2' data-icon='remove_red_eye' href='/Authority/Project/WorkSupplyOrderDetail?id=#= OrderId#'></a>#}#").Filterable(false).Sortable(false);
+                })
+                .Pageable(pageable => pageable.Refresh(true).ButtonCount(5).Input(true).PageSizes(new[] { 10, 20, 50, 100 }).Messages(messages => messages.Empty("No data found")))
+                .Sortable().Scrollable().Filterable()
+                .Resizable(resize => resize.Columns(true))
+                .DataSource(dataSource => dataSource
+                    .Ajax()
+                    .ServerOperation(true)
+                    .PageSize(10)
+                    .Model(model => model.Id(p => p.OrderId))
+                    .Read(read => read.Action("GetWorkSupplyOrderAsDataSource", "Project", new { area = "Authority" }).Data("FilterSearchParameter"))
+                    .Sort(s=>s.Add(sc=>sc.OrderId).Descending())
+                )
+                .Events(ev => ev.DataBound("InvoiceDataBoundEvent"))
+        )
+    </div>
+
+</div>
+
+<script>
+    var _FY = "2025-26";
+    SetMenuAsSelected("WorkSupplyOrder");
+
+    jQuery("#FinancialYearDropDownList").kendoDropDownList({
+        "dataBound": FinancialYearDropDownListDataBoundEvent,
+        "change": ReadWorkSupplyOrderKendoGridData,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": {
+                "read": {
+                    "url": '/Authority/Project/GetFinancialYearDropDownAsDataSource'
+                }
+            },
+            "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "Text", "dataValueField": "Value", "filter": "contains", "optionLabel": "---select---"
+    });
+
+    jQuery("#DivisionDropDownList").kendoDropDownList({
+        "change": ReadWorkSupplyOrderKendoGridData,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": {
+                "read": {
+                    "url": '/Authority/Project/GetDivisionListAsDataSource'
+                }
+            },
+            "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        //"template": "<label>#=PartyName# [#=PartyCode#]</label>",
+        "dataTextField": "Text", "dataValueField": "Id", "filter": "contains", "optionLabel": "---select---"
+    });
+
+    jQuery("#WorkCodeDropDownList").kendoDropDownList({
+        "change": ReadWorkSupplyOrderKendoGridData,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": {
+                "read": {
+                    "url": '/Authority/Project/GetWorkCodeIdAsDataSource'
+                }
+            },
+            "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "Text", "dataValueField": "Id", "filter": "contains", "optionLabel": "---select---",
+        "cascadeFrom": "DivisionDropDownList",
+        "cascadeFromField": "RefId",
+    });
+
+    jQuery("#ProjectTypeDropDownList").kendoDropDownList({
+        "change": ReadWorkSupplyOrderKendoGridData,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": {
+                "read": {
+                    //"url": '/Authority/Project/GetMasterDataConfigValueByTypeAsDataSource?FilterType=ProjectType'
+                    "url": '/Authority/Project/GetBudgetTypeListAsDataSource'
+                }
+            },
+            "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "Text", "dataValueField": "Id", "filter": "contains", "optionLabel": "---select---"
+    });
+
+    jQuery("#StatusDropDownList").kendoDropDownList({
+        "change": ReadWorkSupplyOrderKendoGridData,
+        "dataSource": [
+            { name: "ACTIVE", value: 1 },
+            { name: "ClOSED", value: 3 }
+        ],
+        "dataTextField": "name",
+        "dataValueField": "value",
+        "filter": "contains", "optionLabel": "---select---"
+    });
+
+    // Serial Number
+    var rowNumber = 0;
+    function resetRowNumber(e) {
+        rowNumber = 0;
+    }
+    function renderNumber(data) {
+        return ++rowNumber;
+    }
+
+    function FilterSearchParameter() {
+        return {
+            FinancialYearCode: jQuery("#FinancialYearDropDownList").val() == undefined ? _FY : jQuery("#FinancialYearDropDownList").val(),
+            DivisionId: jQuery("#DivisionDropDownList").val(),
+            WorkCodeId: jQuery("#WorkCodeDropDownList").val(),
+            OrderTypeId: jQuery("#ProjectTypeDropDownList").val(),
+            UserRefId: '@_loginUserId'
+        };
+    }
+
+    function FinancialYearDropDownListDataBoundEvent(e) {
+        if (e.sender != undefined) {
+            var _FY = e.sender.dataSource.data().find(x => x.IsActive == true);
+            jQuery("#FinancialYearDropDownList").data("kendoDropDownList").value(_FY.Text);
+            jQuery("#FinancialYearDropDownList").data("kendoDropDownList").text(_FY.Text);
+            $('#WorkSupplyOrderKendoGrid').data("kendoGrid").dataSource.read();
+        }
+    }
+
+    function ReadWorkSupplyOrderKendoGridData() {
+       
+        $('#WorkSupplyOrderKendoGrid').data("kendoGrid").dataSource.read();
+    }
+
+    $('#btn-project-search').click(function () {
+        $('#WorkSupplyOrderKendoGrid').data("kendoGrid").dataSource.read();
+    });
+
+    // Serial Number
+
+    //$(document).ready(function () {
+    //    $("#gridMasterData").data("kendoGrid").wrapper.find(".k-grid-header-wrap").off("scroll.kendoGrid");
+    //    SetMenuAsSelected("Project");
+    //});
+    var result = window.location.hash.substring(1);
+    if (result)
+        alertify.success("Data Saved Successfully");
+    history.replaceState("", document.title, window.location.pathname);
+
+
+    function EditProjectInfo(evt, Id) {
+        // evt.preventDefault();
+        window.location.href = "/Authority/Project/Edit?id=" + Id + "&draftName=''";
+    }
+
+    function ViewProject(evt, Id) {
+        window.location.href = "/Authority/Project/Details?id="+parseInt(Id);
+    }
+
+    function InvoiceDataBoundEvent(e) {
+        //alert("ev");
+        var ptr = $('.gridcell-rejected').parent();
+        ptr.addClass("tr-rejected");
+    }
+</script>
+

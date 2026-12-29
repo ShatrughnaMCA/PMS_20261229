@@ -1,0 +1,203 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions; 
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+
+@{
+    ViewBag.Title = "Manage " + ViewBag.ProjectTy;
+}
+
+@{
+    var api = ViewBag.ApiUrl;
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy; var ProjectType = ViewBag.ProjectType;
+}
+
+@{
+
+    var menuID = MenuMaster.ProjectDetails;
+    var IsEditUpdate = false; var loginUserId = 0; var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+<script>
+    if ("@ViewBag.ProjectTy" == "Project") {
+        $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Project/Project/ManageProjects">Manage Project</a></li></ol>');
+    }
+    else if ("@ViewBag.ProjectTy" == "Sub Project") {
+        $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Project/Project/ManageProjects">Manage Projects</a></li><li class="breadcrumb-item active"><a href="/Project/Project/Edit/@proId" >Edit Project</a></li><li class="breadcrumb-item active"><a href="/Project/Project/ManageProjects?proId=@proId">Manage Sub Projects</a></li></ol>');         @*/@proId*@
+    }
+     var projectStatus_Active = @NST.Noida.ERP.PMS.Common.Constants.StatusType.active;
+</script>
+<div class="content-area">
+    <div class="row m-0">
+        <div class="col-12 page-spcaing">
+            <div class="d-block bdr-btm-green pb-1 pr-3">
+                @*pb-1 pr-3*@
+                @*<h1 class="page-title d-inline-block text-uppercase mb-0 p-15 pt-4 pb-2">Manage @ViewBag.ProjectTy</h1>*@
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-15 pt-4 pb-2">All Projects</h1>
+                <div class="text-right d-inline-block float-right">
+                    @*@if (IsEditUpdate == true)
+                    {*@
+                    @*<label>Project Type</label>
+                    @(Html.Kendo().DropDownList()
+                    .Name("DDLproType")
+                    .DataTextField("Text")
+                    .DataValueField("Value")
+                    .OptionLabel(" --- Select ---")
+                    .BindTo(new List<SelectListItem>
+    () {
+    new SelectListItem() { Text = "Running", Value = "1" },
+    new SelectListItem() { Text = "Completed", Value = "2" },
+    new SelectListItem() { Text = "Rejected", Value = "3" },
+    new SelectListItem() { Text = "All", Value = "4" }
+    })
+    .Events(e => e.Change("ChangeGrid"))
+    .HtmlAttributes(new { style = "width: 100%;" })
+    )*@
+
+
+    @*}*@
+    <input id="addProject" type="button" value="Add @ViewBag.ProjectTy" class="btn btn-custom btn-submit" />
+</div>
+                @*<div class="col-3">
+                    <input id="addProject" type="button" value="Add @ViewBag.ProjectTy" class="btn btn-custom btn-submit" />
+                </div>*@
+            </div>
+        </div>
+    </div>
+    <div class="row m-0 col-12 page-spcaing">
+        <div class="col-md-12 my-3" style="padding-left:0;padding-right:0;">
+            @(Html.Kendo().Grid<ProjectInfoVM>()
+                    .Name("gridMasterData")
+                    .Columns(columns =>
+                    {
+                        columns.Bound(c => c.SNo).Width(55).Title("SN").Filterable(false).Sortable(false);
+                        columns.Bound(c => c.pro_Name).Width(180).Title(ProjectType + " Name");
+                        columns.Bound(c => c.WorkCircleName).Width(180).Title("Work Circle");
+                        columns.Bound(c => c.pro_StartDate).Width(110).Title("Date of Start").ClientTemplate("#= kendo.toString(pro_StartDate==null?'':pro_StartDate, \"dd-MMM-yyyy\") #");
+                        columns.Bound(c => c.pro_EndDate).Width(140).Title("Date of Completion").ClientTemplate("#= kendo.toString(pro_EndDate==null?'':pro_EndDate, \"dd-MMM-yyyy\") #");
+                        columns.Bound(c => c.pro_ContractorName).Width(140).Title("Contractor Name");
+                        columns.Bound(c => c.is_Draft_Name).Width(140).Title("Type");
+
+                        // columns.Bound(c => c.is_Draft_Name).Width(60).Title("Type").ClientTemplate("# if(Is_Draft != null && Is_Draft == true){# <span class='badge badge-success white' >Draft</span>#}else{# #}#");
+                        columns.Bound(c => c.pro_Status_Name).Width(70).Title("Status").ClientTemplate("#if(pro_Status_Name == 'active' && is_Draft_Name != 'Rejected'){# <span class='badge badge-success white' >Active</span> #}else if(pro_Status_Name == 'monitored' && is_Draft_Name != 'Rejected'){# <span class='badge badge-warning white' >Monitored</span> #}else if(pro_Status_Name == 'Under Tender Process' && is_Draft_Name != 'Rejected'){# <span class='badge badge-info white' >Tentative</span> #}else if(pro_Status_Name == 'closed'){# <span class='badge badge-danger white' >Closed</span> #}else{# <span class='badge badge-danger white' >Closed</span> #}#");
+                        //  columns.Bound(c => c.).Width(140).Title("Approver Name");
+                        //columns.Bound(p => p.pro_ProjectId).Width(65).Title("Action").ClientTemplate("#if(mileStoneExists == '0' && pro_Status_Name != 'closed'){#<a class=\"edit\" data-icon=\"edit\" href='javascript: void(0);' onclick=\"ProjectPreview(event,'#= pro_ProjectId#');\"></a> &nbsp;<a class=\"eye pr-2\" data-icon=\"remove_red_eye\" href='javascript: void(0);' onclick=\"ViewProject(event,'#= pro_ProjectId#');\">#} else  {#<a class=\"eye pr-2\" data-icon=\"remove_red_eye\" href='javascript: void(0);' onclick=\"ViewProject(event,'#= pro_ProjectId#');\"></a>#}#").Title("").Filterable(false);
+                        columns.Bound(p => p.pro_ProjectId).Width(65).Title("Action").ClientTemplate("#if(pro_Status_Name != 'closed'){#<div class='action_wrap'><a class=\"edit\" data-icon=\"edit\" href='javascript: void(0);' onclick=\"ProjectPreview(event,'#= pro_ProjectId#');\"></a> &nbsp;<a class=\"eye pr-2\" data-icon=\"remove_red_eye\" href='javascript: void(0);' onclick=\"ViewProject(event,'#= pro_ProjectId#');\"></a></div>#} else  {#<div class='action_wrap'><a class=\"eye pr-2\" data-icon=\"remove_red_eye\" href='javascript: void(0);' onclick=\"ViewProject(event,'#= pro_ProjectId#');\"></a></div>#}#").Title("Action").Filterable(false).Sortable(false);
+                    })
+
+                    .Pageable(pageable => pageable.Refresh(true).ButtonCount(5).Input(true).PageSizes(new[] { 10, 20, 50, 100 }).Messages(messages => messages.Empty("No data found")))
+                    .Sortable().Scrollable().Filterable()
+                    //.Filterable(f => f.Operators(o => o.ForString(fs =>
+                    //{
+                    //    fs.Clear().Contains("Contains");
+                    //    fs.DoesNotContain("Does not contain");
+                    //    fs.IsEqualTo("Is Equal to");
+                    //    fs.IsNotEqualTo("Not equal to");
+                    //    fs.StartsWith("Starts with");
+                    //    fs.EndsWith("Ends with");
+                    //})))
+                    .Resizable(resize => resize.Columns(true))
+                    .HtmlAttributes(new { style = "height:405px;" })
+                    .DataSource(dataSource => dataSource
+                        .Ajax()
+                        .ServerOperation(true)
+                        .PageSize(10)
+                        .Model(model => model.Id(p => p.pro_ProjectId))
+                        .Read(read => read.Url(api + "Project/GetAllProjectDataByDept").Data("AdditionalValue").Type(HttpVerbs.Get))
+                        .Group(groups => groups.Add(p => p.WorkCircleName))
+                    )
+            )
+        </div>
+    </div>
+    <div class="row mx-0 mt-3">
+        <div class="col-12 text-center page-spacing">
+            <div class="btn-wrap pb-3">
+                @*<input type="button" value="Cancel" onclick="history.back(-1)" class="btn btn-custom btn-cancel" />*@
+                @*<input type="button" value="Cancel" id="btnBack" class="btn btn-custom btn-cancel" />*@
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    // Serial Number
+    var rowNumber = 0;
+    function resetRowNumber(e) {
+        rowNumber = 0;
+    }
+    function renderNumber(data) {
+        return ++rowNumber;
+    }
+    // Serial Number
+
+    $(document).ready(function () {
+        $("#gridMasterData").data("kendoGrid").wrapper.find(".k-grid-header-wrap").off("scroll.kendoGrid");
+        SetMenuAsSelected("Project");
+    });
+    var result = window.location.hash.substring(1);
+    if (result)
+        alertify.success("Data Saved Successfully");
+    history.replaceState("", document.title, window.location.pathname);
+
+    function AdditionalValue() {
+        return {
+            parentProjId: @proId ,
+            loginUserId:@loginUserId,  
+            proType: $("#DDLproType").val()
+        };
+    }
+
+    function ProjectPreview(evt, Id) {
+        // evt.preventDefault();
+        var draftName = "";
+        $.ajax({
+            type: "GET",
+            dataType: "Json",
+            url: APIUrl + 'Project/ProjectDraftTypeName?ProjectID=' + Id,
+            success: function (response) {
+                draftName = response;
+                
+                window.location.href = "/Project/Project/Edit?id=" + Id + "&draftName=" + draftName;
+            }
+        });
+
+
+    }
+
+    function ViewProject(evt, Id) {
+        // evt.preventDefault();
+        window.location = '@Url.Action("ViewProject", "Project", new { Area = "Project" })/' + Id;
+    }
+
+    $('#btnBack').click(function (e)
+      {
+          location.href = '@Url.Content("~/Home/Index/")';
+    });
+
+    $("#addProject").on("click", function () {
+        //evt.preventDefault();
+        if ('@proId' != '0') {
+
+            window.location = '@Url.Action("AddProject", "Project", new { Area = "Project" })/@proId';
+        }
+        else {
+             window.location = '@Url.Action("AddProject", "Project", new { Area = "Project" })';
+        }
+
+    })
+    function ChangeGrid(){
+        $('#gridMasterData').data('kendoGrid').dataSource.read();
+    }
+</script>

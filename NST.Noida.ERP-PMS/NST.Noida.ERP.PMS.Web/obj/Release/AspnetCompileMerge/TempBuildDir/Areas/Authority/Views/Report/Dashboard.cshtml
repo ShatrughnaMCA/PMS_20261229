@@ -1,0 +1,468 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Models
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var api = ViewBag.ApiUrl;
+}
+<style>
+    .hyperlink {
+        color: blue;
+        cursor: pointer;
+    }
+
+    .k-grid .k-grid-header .k-header .k-link {
+        overflow: visible !important;
+        white-space: normal !important;
+        text-align: center;
+    }
+
+    .k-grid tr td {
+        text-align: center;
+    }
+
+    .head_cls {
+        color: white;
+    }
+    #DivisionalProjectKendoGrid .k-grid-content{
+        overflow-x: auto !important;
+        font-size: 12px;
+    }
+
+    .btn-custom {
+        border-radius: 0;
+        padding: 3px 35px;
+        color: #fff;
+        font-size: .85rem;
+        /*margin-top: 0px;*/
+    }
+</style>
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Authority/Report/Dashboard">Report Dashboard</a></li></ol>');
+</script>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 pt-2 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2 pb-1">Dashboard</h1>
+                <div class="text-right d-inline-block float-right">
+                    <input id="btn-download" type="button" class="btn btn-sm btn-custom btn-success btn-danger text-uppercase mt-0" value="download" />
+                </div>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:25%;flex:25% !important; text-align:right;">
+                <div class="financial-year input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                    <div class="input-group-prepend rounded-0" style="width:40%;padding-left:0;">
+                        <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                    </div>
+                    @(Html.Kendo().DropDownList()
+                        .Name("FinancialYearCode")
+                        .HtmlAttributes(new { style = "width: 60%;" })
+                        .OptionLabel("--select year--")
+                        .Filter("contains")
+                        .DataTextField("Text")
+                        .DataValueField("Value")
+                        .DataSource(source =>
+                        {
+                            source.Custom()
+                            .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                            .ServerFiltering(true)
+                            .ServerPaging(true)
+                            .Transport(transport => transport.Read(read => read.Url("/Authority/Project/GetFinancialYearDropDownAsDataSource")))
+                            .Schema(schema => { schema.Data("Data").Total("Total"); })
+                            .PageSize(100);
+                        })
+                    )
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row hidden">
+            <div class="col-md-12">
+                <input type="hidden" id="hdn-division-id" />
+                <input type="hidden" id="hdn-report-type-id" />
+            </div>
+        </div>
+       
+        <div class="row">
+            <div class="col-md-3">
+                <label class=" font-weight-bold mb-2">Department</label>
+                @(Html.Kendo().DropDownList()
+                        .Name("DepartmentDropDownList")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .OptionLabel("--select department--")
+                        .Filter("contains")
+                        .DataTextField("Text")
+                        .DataValueField("Id")
+                        .DataSource(source =>
+                        {
+                            source.Custom()
+                            .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                            .ServerFiltering(true)
+                            .ServerPaging(true)
+                            .Transport(transport => transport.Read(read => read.Url("/Authority/Project/GetDepartmentListAsDataSource")))
+                            .Schema(schema => { schema.Data("Data").Total("Total"); })
+                            .PageSize(100);
+                        })
+                )
+            </div>
+            <div class="col-md-3">
+                <label class=" font-weight-bold mb-2">Division</label>
+                @(Html.Kendo().DropDownList()
+                    .Name("DivisionDropDownList")
+                    .HtmlAttributes(new { style = "width:100%" })
+                    .OptionLabel("--select division--")
+                    .Filter("contains")
+                    .DataTextField("Text")
+                    .DataValueField("Id")
+                    .DataSource(source =>
+                    {
+                        source.Custom()
+                        .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                        .ServerFiltering(true)
+                        .ServerPaging(true)
+                        .Transport(transport => transport.Read(read => read.Url("/Authority/Project/GetDivisionListAsDataSource")))
+                        .Schema(schema => { schema.Data("Data").Total("Total"); })
+                        .PageSize(100);
+                    })
+                    .CascadeFrom("DepartmentDropDownList")
+                    .CascadeFromField("RefId")
+                )
+            </div>
+            <div class="col-md-3" id="div-type">
+                <label class="font-weight-bold mb-2">Project Type</label>
+                @(Html.Kendo().DropDownList()
+                    .Name("ProjectTypeDropDownList")
+                    .HtmlAttributes(new { style = "width:100%" })
+                    .OptionLabel("--select type--")
+                    .Filter("contains")
+                    .DataTextField("Text")
+                    .DataValueField("Id")
+                    .DataSource(source =>
+                    {
+                        source.Custom()
+                        .Type("aspnetmvc-ajax") //Set this type if you want to use DataSourceRequest and ToDataSourceResult instances.
+                        .ServerFiltering(true)
+                        .ServerPaging(true)
+                        .Transport(transport => transport.Read(read => read.Url("/Authority/Project/GetMasterDataConfigValueByTypeAsDataSource?FilterType=ProjectType")))
+                        .Schema(schema => { schema.Data("Data").Total("Total"); })
+                        .PageSize(100);
+                    })
+                )
+            </div>
+            <div class="col-md-3" id="div-type">
+                <label class="font-weight-bold mb-2">Project Status</label>
+                @(Html.Kendo().DropDownList()
+                    .Name("ProjectStatusDropDownList")
+                    .HtmlAttributes(new { style = "width:100%" })
+                    .OptionLabel("--select status--")
+                    .Filter("contains")
+                    .DataTextField("Text")
+                    .DataValueField("Id")
+                    .BindTo(new List<SelectListItem>()
+                    {
+                      new SelectListItem() { Text = "DRAFT", Value = "0" },
+                      new SelectListItem() { Text = "ACTIVE", Value ="1" },
+                      new SelectListItem() { Text = "COMPLETED", Value ="5" },
+                      new SelectListItem() { Text = "CLOSED", Value ="3" }
+                  })
+                )
+            </div>
+            
+        </div>
+        <div class="row pb-3">
+            <div class="col-md-4">
+                <label class="full-width" style="visibility:hidden">Report Type</label>
+
+                <input type="radio" id="ReportType2" name="ReportType" value="2"  checked="checked"/>
+                <label for="ReportType2">Project Start Date</label>
+                &nbsp;&nbsp;
+                <input type="radio" id="ReportTypeId3" name="ReportType" value="3" />
+                <label for="ReportTypeId3">Project End Date</label>
+                &nbsp;&nbsp;
+                <input type="radio" id="ReportType1" name="ReportType" value="1" />
+                <label for="ReportType1">Entry Date</label>
+
+            </div>
+            <div class="col-md-3" id="divStartDate">
+                <label class="font-weight-bold mb-2">From Date</label>
+                @(Html.Kendo().DatePicker().Name("StartDate").Format("dd-MMM-yyyy").HtmlAttributes(new { onkeydown = "javascript:return false;", style = "width: 100%; ", @class = "full-width form-control" }))
+            </div>
+            <div class="col-md-3" id="divEndDate">
+                <label class="font-weight-bold mb-2">To Date</label>
+                @(Html.Kendo().DatePicker().Name("EndDate").Format("dd-MMM--yyyy").HtmlAttributes(new { style = "width: 100%; ", @class = "full-width form-control" }))
+            </div>
+
+            <div class="col-md-2 text-right">
+                <label class="full-width" style="visibility:hidden">Search Button</label>
+                <input type="button" value="Search" id="btn-search" class="btn btn-custom btn-success btn-sm btn-submit text-uppercase" style="" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12" style="">
+                @(Html.Kendo().Grid<USP_ProjectStatusReportVM>()
+                                .Name("ProjectStatusKendoGrid")
+                                .Columns(columns =>
+                                {
+                                    columns.Bound(c => c.DivisionId).Hidden(true);
+                                    columns.Bound(c => c.SNo).Title("S.No");
+                                    columns.Bound(c => c.Division).Title("Division").ClientTemplate("<label style='font-weight:bold;'>#= Division #</label>").HeaderHtmlAttributes(new { style = "background-color:violet;" });
+                                    columns.Bound(c => c.TotalProject).Title("Total").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= DivisionId #,0,\"#= Division #\")'>#= TotalProject #</label>").ClientFooterTemplate("#=sum#").HeaderHtmlAttributes(new { style = "background-color:aqua;" }); //0
+                                    columns.Bound(c => c.ActiveProject).Title("Active").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= DivisionId #,1,\"#= Division #\")'>#= ActiveProject #</label>").ClientFooterTemplate("#=sum#").HeaderHtmlAttributes(new { style = "background-color:yellow;" }); //1
+                                    columns.Bound(c => c.CompletedProject).Title("Completed").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= DivisionId #,4,\"#= Division #\")'>#= CompletedProject #</label>").ClientFooterTemplate("#=sum#").HeaderHtmlAttributes(new { style = "background-color:lawngreen;" }); //4
+                                    columns.Bound(c => c.ClosedProject).Title("Closed").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= DivisionId #,2,\"#= Division #\")'>#= ClosedProject #</label>").ClientFooterTemplate("#=sum#").HeaderHtmlAttributes(new { style = "background-color:gray;" }); //2
+                                    columns.Bound(c => c.DraftProject).Title("Draft").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= DivisionId #,7,\"#= Division #\")'>#= DraftProject #</label>").ClientFooterTemplate("#=sum#").HeaderHtmlAttributes(new { style = "background-color:orangered;" });//7
+                                    columns.Bound(c => c.DelayedProject).Title("Delayed").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= DivisionId #,3,\"#= Division #\")'>#= DelayedProject #</label>").ClientFooterTemplate("#=sum#").HeaderHtmlAttributes(new { style = "background-color:orange;" }); //3
+                                    columns.Bound(c => c.InspectedProject).Title("Inspected").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= DivisionId #,5,\"#= Division #\")'>#= InspectedProject #</label>").ClientFooterTemplate("#=sum#").HeaderHtmlAttributes(new { style = "background-color:yellow;" }); //5
+                                    //columns.Bound(c => c.HoldOnProject).Title("On Hold").ClientTemplate("<label class='hyperlink' onclick='javascript:ProjectDetailsByCatId(#= DivisionId #,6,\"#= Division #\")'>#= HoldOnProject #</label>").ClientFooterTemplate("#=sum#").HeaderHtmlAttributes(new { style = "background-color:red;" }); //6                                   
+                                })
+                                .DataSource(dataSource => dataSource
+                                    .Ajax()
+                                    .ServerOperation(true)
+                                    .Read(read => read.Action("GetUSPProjectsStatusReportAsDataSource", "Report", new { area = "Authority" }).Data("ProjectFilterParameter"))
+                                    .Sort(s => s.Add(c => c.SNo).Ascending())
+                                    .Aggregates(aggregates =>
+                                    {
+                                        aggregates.Add(p => p.TotalProject).Sum();
+                                        aggregates.Add(p => p.ActiveProject).Sum();
+                                        aggregates.Add(p => p.ClosedProject).Sum();
+                                        aggregates.Add(p => p.DelayedProject).Sum();
+                                        aggregates.Add(p => p.CompletedProject).Sum();
+                                        aggregates.Add(p => p.InspectedProject).Sum();
+                                        aggregates.Add(p => p.DraftProject).Sum();
+                                        aggregates.Add(p => p.HoldOnProject).Sum();
+                                    })
+                                )
+                )
+
+            </div>
+        </div>
+        <div class="row" id="projectDetails_row">
+            <div class="col-12">
+                <div class="d-block bdr-btm-green pb-1 pr-3">
+                    <h1 class="page-title d-inline-block text-uppercase mb-0 pt-4 pb-2" id="detailHeading">Project Details</h1>
+                </div>
+            </div>
+        </div>
+        <div class="row" id="ProjectDetailCatWise">
+            <div class="col-12">
+                @(Html.Kendo().Grid<USP_DivisionalProjectSummaryReportVM>()
+                        .Name("DivisionalProjectKendoGrid")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(c => c.ProjectId).Hidden(true);
+                            columns.Bound(c => c.SNo).Width(50).Title("SNo");
+                            columns.Bound(c => c.ContractBond).Width(220).Title("Contract Bond").HtmlAttributes(new { style = "text-align: left; font-size: 12px;" }).ClientTemplate("<a href='/Authority/Project/Details?id= #=ProjectId#'>#= ContractBond #</a>");
+                            columns.Bound(c => c.ProjectName).Title("Project Name").Width(500).HtmlAttributes(new { style = "text-align: left; font-size: 11px;" });//.ClientTemplate("<a href='javascript: void(0);' onclick=\"ViewProject(event,'# =ProjectId#');\">#= ProjectName #</a>");
+                            columns.Bound(c => c.BondAmount).Width(120).Title("Bond Amount").Format("{0:#,##}").HtmlAttributes(new { style = "text-align: right;" });
+                            columns.Bound(c => c.DebitAmount).Width(120).Title("Debit").Format("{0:#,##}").HtmlAttributes(new { style = "text-align: right;" });
+                            columns.Bound(c => c.CreditAmount).Width(120).Title("Credit").Format("{0:#,##}").HtmlAttributes(new { style = "text-align: right;" });
+                            columns.Bound(c => c.BalanceAmount).Width(120).Title("Balance").Format("{0:#,##}").HtmlAttributes(new { style = "text-align: right;" });
+                            columns.Bound(c => c.StartDate).Width(120).Title("Start Date").Format("{0:dd-MMM-yyyy}");
+                            columns.Bound(c => c.EndDate).Width(120).Title("End Date").Format("{0:dd-MMM-yyyy}");
+                            columns.Bound(c => c.CompletionDate).Width(120).Title("Completion").Format("{0:dd-MMM-yyyy}");
+                            columns.Bound(c => c.Contractor).Width(220).Title("Contractor");
+                            columns.Bound(c => c.ProjectType).Width(180).Title("Project Type");
+                            columns.Bound(c => c.Status).Width(100).Title("Status");
+                        })
+                        .Scrollable()
+                        .ToolBar(tools => tools.Excel())
+                        .Excel(excel => excel.FileName("DivisionalProjectStatus.xlsx").AllPages(true))//.Filterable(true)
+                        .Events(ev=>ev.ExcelExport("DownloadExcelStatusReport"))
+                        .Pageable(pageable => pageable.Refresh(true).PageSizes(new[] { 10, 50, 100, 500 }).Input(true).ButtonCount(5))
+                        .DataSource(dataSource => dataSource
+                        .Ajax()
+                        .ServerOperation(true)
+                        .PageSize(10)
+                        .Read(read => read.Action("GetUSPDivisionalProjectSummaryReportAsDataSource", "Report", new { area = "Authority" }).Data("AdditionalValue"))
+                        )
+                        .HtmlAttributes(new { style="height: auto" })
+                )
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    SetMenuAsSelected("Reports");
+
+    $(document).ready(function () {
+        $('#ProjectDetailCatWise').hide();
+        $('#projectDetails_row').hide();
+
+        var statusDataSource = new kendo.data.DataSource({
+            data: [
+                { Id: 0, Text: "DRAFT" },
+                { Id: 1, Text: "ACTIVE" },
+                { Id: 5, Text: "COMPLETED" },
+                { Id: 3, Text: "CLOSED" }
+            ]
+        });
+
+        $('#btn-search').click(function () {
+            $('#ProjectDetailCatWise').hide();
+            $('#projectDetails_row').hide();
+
+            $('#ProjectStatusKendoGrid').data('kendoGrid').dataSource.read();
+        });
+
+        $("#StartDate").on("keydown", function (e) {
+            var keyCode = e.keyCode || e.which;
+            if (keyCode == 84) {
+                e.preventDefault();
+            } else {
+                return;
+            }
+        });
+    });
+    function ChangeGrid() {
+        $('#ProjectStatusKendoGrid').data('kendoGrid').dataSource.read();
+    }
+
+    function ProjectFilterParameter() {
+        var rbtn_checked = $('input[name="ReportType"]:checked').val();
+        return {
+            ReportTypeId: parseInt(rbtn_checked),
+            FinancialYearCode: $('#FinancialYearCode').val(),
+            DepartmentId: $('#DepartmentDropDownList').val(),
+            DivisionId: $('#DivisionDropDownList').val(),
+            ProjectTypeId: $('#ProjectTypeDropDownList').val(),
+            ProjectStatusId: $('#ProjectStatusDropDownList').val(),
+            StartDate: $('#StartDate').val(),
+            EndDate: $('#EndDate').val()
+        }
+    }
+
+    function AdditionalValue() {
+        var rbtn_checked = $('input[name="ReportType"]:checked').val();
+        return {
+            FilterTypeId: parseInt(rbtn_checked),
+            FinancialYearCode: $('#FinancialYearCode').val(),
+            DivisionId: $('#hdn-division-id').val(),
+            ReportTypeId: $('#hdn-report-type-id').val(),
+            ProjectTypeId: $('#ProjectTypeDropDownList').val(),
+            ProjectStatusId: $('#ProjectStatusDropDownList').val(),
+            StartDate: $('#StartDate').val(),
+            EndDate: $('#EndDate').val()
+        }
+    }
+
+    function AdditionalValueII() {
+        return {
+            categoryId: 93
+        };
+    }
+    function ViewProject(evt, Id) {
+        // evt.preventDefault();
+        window.location = '@Url.Action("ViewProject", "Project", new { Area = "Project" })/' + Id;
+    }
+    function ProjectDetailsByCatId(catId, type, cat_Name) {
+        var statusType = type == 0 ? "Total Project" : (type == 1 ? "Active" : (type == 2 ? "Closed" : (type == 3 ? "Delayed" : (type == 4 ? "Completed" : (type == 5 ? "Inspected" : (type == 7 ? "Draft" : ""))))));
+        $('#hdn-division-id').val(catId);
+        $('#hdn-report-type-id').val(type);
+        $('#DivisionalProjectKendoGrid').data("kendoGrid").dataSource.read();
+        $('#ProjectDetailCatWise').show();
+        $('#projectDetails_row').show();
+        $('#detailHeading').html('Project Details [' + cat_Name + ", " + statusType + ']');
+        location.href = "#DivisionalProjectKendoGrid";
+    }
+
+    $('#btn-download').click(function () {
+        var _reportTypeId = parseInt($('input[name="ReportType"]:checked').val());
+        var _fy = $('#FinancialYearCode').val();
+        var _deptId = $('#DepartmentDropDownList').val();
+        var _typeId = $('#ProjectTypeDropDownList').val();
+        var _statusId = $('#ProjectStatusDropDownList').val();
+        var _sdate = $('#StartDate').val();
+        var _edate = $('#EndDate').val();
+        window.location.href = "/Authority/Report/DownloadProjectStatusReport?fy=" + _fy + "&departmentId=" + _deptId + "&typeId=" + _typeId + "&statusId=" + _statusId + "&startDate=" + _sdate + "&endDate=" + _edate + "&refId=" + _reportTypeId;
+    });
+
+    //$("#StartDate").on("click", function (e) { e.preventDefault(); })
+
+    function DownloadExcelStatusReport (e) {
+        //var ttn = self.TaxReport().TaxTypeName();
+        var hname = "NEW OKHLA INDUSTRIAL DEVELOPEMENT AUTHORITY";
+        
+        var hnameSubstring = " [ From " + $('#StartDate').val() + " To " + $('#EndDate').val() + " ]";
+        //var tcolnanme = "TDS";
+
+        //if (ttn == "Deduction") {
+        //    hname = $('#DeductedTaxTypeDropDown').data("kendoDropDownList").text() + hnameSubstring;
+        //    tcolnanme = $('#DeductedTaxTypeDropDown').data("kendoDropDownList").text();
+        //}
+        //else {
+        //    hname = ((self.TaxReport().TaxTypeName() == "TaxSummary" || self.TaxReport().TaxTypeName() == "TaxSummaryII") ? "Tax Summary Report" : "Income Tax Report") + hnameSubstring;
+        //    tcolnanme = "TDS";
+        //}
+
+        var data = e.data;
+        var gridColumns = e.sender.columns;
+        var sheet = e.workbook.sheets[0];
+
+        var sheet = e.workbook.sheets[0];
+        sheet.frozenRows = 2;
+        sheet.mergedCells = ["A1:M1"];
+        sheet.name = "Status Report";
+
+        var myHeaders = [{
+            value: hname.toUpperCase(),
+            textAlign: "center",
+            background: "#7a7a7a",
+            color: "#ffffff",
+            font: "bold",
+            fontSize: 16,
+            border: 1,
+            borderColor: "#000"
+        }];
+
+        //sheet.rows.splice(0, 0, { cells: myHeaders, type: "header", height: 20 });
+        sheet.rows.splice(0, 0, { cells: myHeaders, type: "header", height: 30 });
+
+        var visibleGridColumns = [];
+        var columnTemplates = [];
+        var dataItem;
+        // Create element to generate templates in.
+        var elem = document.createElement('div');
+
+        // Get a list of visible columns
+        for (var i = 0; i < gridColumns.length; i++) {
+            if (!gridColumns[i].hidden) {
+                visibleGridColumns.push(gridColumns[i]);
+            }
+        }
+
+        // Create a collection of the column templates, together with the current column index
+        for (var i = 0; i < visibleGridColumns.length; i++) {
+            if (visibleGridColumns[i].template) {
+                columnTemplates.push({ cellIndex: i, template: kendo.template(visibleGridColumns[i].template) });
+            }
+        }
+
+        // Traverse all exported rows.
+        for (var i = 1; i < sheet.rows.length; i++) {
+            var row = sheet.rows[i];
+            //if (row.type == "header") {
+            //    if (self.TaxReport().TaxTypeName() != "TaxSummary") {
+            //        row.cells[3].value = tcolnanme;
+            //    }
+            //}
+
+            // Traverse the column templates and apply them for each row at the stored column position.
+
+            // Get the data item corresponding to the current row.
+            var dataItem = data[i - 1];
+            for (var j = 0; j < columnTemplates.length; j++) {
+                var columnTemplate = columnTemplates[j];
+                // Generate the template content for the current cell.
+                elem.innerHTML = columnTemplate.template(dataItem);
+                if (row.cells[columnTemplate.cellIndex] != undefined)
+                    // Output the text content of the templated cell into the exported cell.
+                    row.cells[columnTemplate.cellIndex].value = elem.textContent || elem.innerText || "";
+            }
+        }
+    }
+</script>

@@ -1,0 +1,79 @@
+﻿@Scripts.Render("~/bundles/TaskPartial")
+
+
+<div class="row m-0 mt-2 mb-2 pb-2">
+    @*<div class="col-md-3">
+            <label>Choose Project</label>
+            <div class="k-content">
+                <input class="form-control full-width rounded-0 mb-1 "  data-bind="kendoDropDownList: {  data: $root.DropDownvalues, dataTextField: 'pro_Name', dataValueField: 'pro_ProjectId', value: $root.selectedValue ,optionLabel: 'Choose Project' }" />
+            </div>
+
+        </div>*@
+
+</div>
+<div class="row my-0">
+    <div class="col-4">
+        <label class="s-label d-block font-weight-bold">Date of Start</label>
+        <label id="Pro_start_Date" class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text: moment(taskPartialViewKOVM.pro_StartDate()).format('DD-MMM-YYYY'), style: { paddingTop: taskPartialViewKOVM.pro_StartDate() == '' ? '20px' : '' }"></label>
+    </div>
+    <div class="col-4">
+        <label class="s-label d-block font-weight-bold">Date of Completion</label>
+        <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text: moment(taskPartialViewKOVM.pro_EndDate()).format('DD-MMM-YYYY'), style: { paddingTop: taskPartialViewKOVM.pro_EndDate() == '' ? '20px' : '' }"></label>
+    </div>
+    <div class="col-4 d-none">
+        <label class="s-label d-block font-weight-bold">Project Driven By</label>
+        <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text: taskPartialViewKOVM.pro_StackholderName(), style: { paddingTop: taskPartialViewKOVM.pro_StackholderName() == null ? '20px' : '' }"></label>
+    </div>
+    @*<div class="col-md-2">
+            <label class="s-label d-block font-weight-bold">Job Number</label>
+            <label class="l-label bdr-btm-grey d-block pb-1 lbl-prjct-name" data-bind="text: $root.pro_Job, attr: {title: $root.pro_Job},style: { paddingTop: $root.pro_Job() == null ? '20px' : '' }"></label>
+        </div>*@
+    <div class="col-4">
+        <label class="s-label d-block font-weight-bold">Department</label>
+        <label class="label-value l-label bdr-btm-grey d-block pb-1"
+               data-bind="text: taskPartialViewKOVM.pro_StackholderName(), style: { paddingTop: taskPartialViewKOVM.pro_StackholderName() == null ? '20px' : '' }"></label>
+    </div>
+    <div class="col-4">
+        <label class="s-label d-block font-weight-bold">Estimated Cost</label>
+        <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text: taskPartialViewKOVM.pro_EstimatedCost, style: { paddingTop: taskPartialViewKOVM.pro_EstimatedCost() == null ? '20px' : '' }"></label>
+    </div>
+    <div class="col-4">
+        <label class="s-label d-block font-weight-bold">Tender Date</label>
+        <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text: moment(taskPartialViewKOVM.pro_TenderDate()).format('DD-MMM-YYYY'), style: { paddingTop: taskPartialViewKOVM.pro_TenderDate() == null ? '20px' : '' }"></label>
+    </div>
+    <div class="col-4">
+        <label class="s-label d-block font-weight-bold">Contractor Bond Number</label>
+        <label class="label-value l-label bdr-btm-grey d-block pb-1 lbl-prjct-name"
+               data-bind="text: taskPartialViewKOVM.cbNumber, attr: {title: taskPartialViewKOVM.cbNumber}, style: { paddingTop: taskPartialViewKOVM.cbNumber() == null ? '20px' : '' }"></label>
+    </div>
+    <div class="col-4">
+        <label class="s-label d-block font-weight-bold">Contractor Bond Amount</label>
+        <label class="label-value l-label bdr-btm-grey d-block pb-1 lbl-prjct-name" data-bind="text: taskPartialViewKOVM.TranPro_ContractorBondAmount , attr: {title: taskPartialViewKOVM.TranPro_ContractorBondAmount},style: { paddingTop: taskPartialViewKOVM.TranPro_ContractorBondAmount() == null ? '20px' : '' }"></label>
+    </div>
+    <div class="col-4">
+        <label class="s-label d-block font-weight-bold">Contractor Name</label>
+        <label class="label-value l-label bdr-btm-grey d-block pb-1 lbl-prjct-name" data-bind="text: taskPartialViewKOVM.pro_ContractorName(), attr: {title: taskPartialViewKOVM.pro_ContractorName},style: { paddingTop: taskPartialViewKOVM.pro_ContractorName() == null ? '20px' : '' }"></label>
+    </div>
+
+</div>
+
+
+
+<script type="text/javascript">
+    var taskPartialViewKOVM = new TaskPartialViewKOVM();
+    ko.applyBindings(taskPartialViewKOVM, document.getElementById("TaskPartialView"));
+
+    $(document).ready(function () {
+        taskPartialViewKOVM.pro_ProjectId($("#hdnProjectId").val());
+        var projectid = $("#hdnProjectId").val();
+        if (projectid != undefined && projectid != 0 && projectid != "" && projectid != null) {
+            taskPartialViewKOVM.GetProjectDetailsByProjectId(projectid);
+        }
+    });
+</script>
+
+
+
+
+
+

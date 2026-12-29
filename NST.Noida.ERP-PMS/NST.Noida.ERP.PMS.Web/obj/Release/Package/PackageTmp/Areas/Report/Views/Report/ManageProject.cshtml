@@ -1,0 +1,153 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+@{
+    ViewBag.Title = "Manage Project";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="content-area">
+    <div class="row m-0">
+        <div class="col-12 page-spcaing">
+            <div class="d-block bdr-btm-green pb-1 pr-3">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-15 pt-4 pb-2">Manage Projects</h1>
+                <div class="text-right d-inline-block float-right">
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row m-0 col-12 page-spcaing">
+        <div class="col-md-12 my-3" style="padding-left:0;padding-right:0;">
+            @(Html.Kendo().Grid<ProjectViewModel>()
+                    .Name("gridProjectData")
+                    .ToolBar(tools => tools.Excel())
+                    .Excel(excel => excel.FileName("ProjectReport.xlsx").Filterable(true).AllPages(true))
+                    .Columns(columns =>
+                    {
+                        columns.Bound(c => c.DivisionId).Hidden(true);
+                        columns.Bound(c => c.SNo).Width(100).Title("SNo");
+                        columns.Bound(c => c.WorkCircleName).Title("Division");
+                        columns.Bound(c => c.TotalProject).Title("Total Project");
+                    })
+                    //.HtmlAttributes(new {@class="k-i-expand"})
+                    .DataSource(dataSource => dataSource
+                        .Ajax()
+                        .ServerOperation(true)
+                        .PageSize(100)
+                        .Model(model => model.Id(p => p.WorkCircleCode))
+                        .Read(read => read.Action("GetTotalProjectCountByDivisionAsDataSource", "Report"))
+                    )
+                    .ClientDetailTemplateId("template1")
+                    //.Events(e => e.DataBound("ProjectGridDataBoundEvent"))
+                    .Events(events => events.DataBound("dataBound"))
+            )
+
+            <script id="template1" type="text/kendo-tmpl">
+                @(Html.Kendo().Grid<ProjectViewModel>()
+                    .Name("grid_#=WorkCircleCode#")
+                    .Columns(columns =>
+                    {
+                        //columns.Bound(c => c.dep_Id).Width(55).Title("SN").HtmlAttributes(new { style="width:50px;"}); //.ClientTemplate("#= renderNumber(data) #")
+                        columns.Bound(c => c.pro_Name).Title("Project").Width(400);
+                        //columns.Bound(c => c.WorkCircleName).Width(180).Title("Division");
+                        columns.Bound(c => c.pro_StartDate).Width(110).Title("Start Date").Format("{0:dd-MMM-yyyy}"); //.ClientTemplate("#= kendo.toString(pro_StartDate==null?'':pro_StartDate, \"dd-MMM-yyyy\") #");
+                        columns.Bound(c => c.pro_EndDate).Width(140).Title("Completion Date").Format("{0:dd-MMM-yyyy}");//.ClientTemplate("#= kendo.toString(pro_EndDate==null?'':pro_EndDate, \"dd-MMM-yyyy\") #");
+                        columns.Bound(c => c.pro_ContractorName).Width(140).Title("Contractor");
+                        columns.Bound(c => c.is_Draft_Name).Width(120).Title("Type");
+                        columns.Bound(c => c.pro_Status_Name).Width(70).Title("Status");//.ClientTemplate("#if(pro_Status_Name == 'active' && is_Draft_Name != 'Rejected'){# <span class='badge badge-success white' >Active</span> #}else if(pro_Status_Name == 'monitored' && is_Draft_Name != 'Rejected'){# <span class='badge badge-warning white' >Monitored</span> #}else if(pro_Status_Name == 'closed'){# <span class='badge badge-danger white' >Closed</span> #}else{# <span class='badge badge-danger white' >Closed</span> #}#");
+                        ////columns.Bound(p => p.pro_ProjectId).Width(65).Title("Action").ClientTemplate("#if(pro_Status_Name != 'closed'){#<div class='action_wrap'><a class=\"edit\" data-icon=\"edit\" href='javascript: void(0);' onclick=\"ProjectPreview(event,'#= pro_ProjectId#');\"></a> &nbsp;<a class=\"eye pr-2\" data-icon=\"remove_red_eye\" href='javascript: void(0);' onclick=\"ViewProject(event,'#= pro_ProjectId#');\"></a></div>#} else  {#<div class='action_wrap'><a class=\"eye pr-2\" data-icon=\"remove_red_eye\" href='javascript: void(0);' onclick=\"ViewProject(event,'#= pro_ProjectId#');\"></a></div>#}#").Title("Action").Filterable(false).Sortable(false);
+                    })
+                    .Pageable()
+                    .DataSource(dataSource => dataSource
+                        .Ajax()
+                        .PageSize(10)
+                        .Read(read => read.Action("GetProjectInfoDetailsAsDataSource", "Report", new { DivisionId = "#=WorkCircleCode#" }))
+                    )
+                    //.Events(e => e.DataBound("ProjectGridDataBoundEvent"))
+                    .ToClientTemplate()
+                )
+            </script>
+            <script>
+                function dataBound() {
+                    this.expandRow(this.tbody.find("tr.k-master-row").first());
+                }
+            </script>
+        </div>
+    </div>
+    @*<div class="row m-0 col-12 page-spcaing">
+        <div class="col-md-12 my-3" style="padding-left:0;padding-right:0;">
+            @(Html.Kendo().Grid<ProjectViewModel>()
+                        .Name("gridMasterData")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(c => c.SNo).Width(55).Title("SN").Filterable(false).Sortable(false);
+                            columns.Bound(c => c.pro_Name).Width(180).Title(" Name");
+                            columns.Bound(c => c.WorkCircleName).Width(180).Title("Division");
+                            columns.Bound(c => c.pro_StartDate).Width(110).Title("Date of Start").ClientTemplate("#= kendo.toString(pro_StartDate==null?'':pro_StartDate, \"dd-MMM-yyyy\") #");
+                            columns.Bound(c => c.pro_EndDate).Width(140).Title("Date of Completion").ClientTemplate("#= kendo.toString(pro_EndDate==null?'':pro_EndDate, \"dd-MMM-yyyy\") #");
+                            columns.Bound(c => c.pro_ContractorName).Width(140).Title("Contractor Name");
+                            columns.Bound(c => c.is_Draft_Name).Width(140).Title("Type");
+                            columns.Bound(c => c.pro_Status_Name).Width(70).Title("Status").ClientTemplate("#if(pro_Status_Name == 'active' && is_Draft_Name != 'Rejected'){# <span class='badge badge-success white' >Active</span> #}else if(pro_Status_Name == 'monitored' && is_Draft_Name != 'Rejected'){# <span class='badge badge-warning white' >Monitored</span> #}else if(pro_Status_Name == 'closed'){# <span class='badge badge-danger white' >Closed</span> #}else{# <span class='badge badge-danger white' >Closed</span> #}#");
+                        //columns.Bound(p => p.pro_ProjectId).Width(65).Title("Action").ClientTemplate("#if(pro_Status_Name != 'closed'){#<div class='action_wrap'><a class=\"edit\" data-icon=\"edit\" href='javascript: void(0);' onclick=\"ProjectPreview(event,'#= pro_ProjectId#');\"></a> &nbsp;<a class=\"eye pr-2\" data-icon=\"remove_red_eye\" href='javascript: void(0);' onclick=\"ViewProject(event,'#= pro_ProjectId#');\"></a></div>#} else  {#<div class='action_wrap'><a class=\"eye pr-2\" data-icon=\"remove_red_eye\" href='javascript: void(0);' onclick=\"ViewProject(event,'#= pro_ProjectId#');\"></a></div>#}#").Title("Action").Filterable(false).Sortable(false);
+                    })
+
+                        .Pageable(pageable => pageable.Refresh(true).ButtonCount(5).Input(true).PageSizes(new[] { 10, 20, 50, 100 }).Messages(messages => messages.Empty("No data found")))
+                        .Sortable().Scrollable().Filterable()
+                        .Resizable(resize => resize.Columns(true))
+                        .HtmlAttributes(new { style = "height:405px;" })
+                        .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .ServerOperation(true)
+                            .PageSize(10)
+                            .Model(model => model.Id(p => p.pro_ProjectId))
+                            .Read(read => read.Action("GetProjectInfoDetailsAsDataSource", "Report"))
+                            .Group(groups => groups.Add(p => p.WorkCircleName))
+                        )
+            )
+        </div>
+    </div>*@
+
+</div>
+
+<script>
+    function ProjectGridDataBoundEvent(e) {
+        //for (var i = 0; i < e.sender._data.length; i++) {
+        //    e.sender._data[i].SNo = i++;
+        //}
+        for (var i = 0; i < this.columns.length; i++) {
+            this.autoFitColumn(i);
+        }
+        //this.expandRow(this.tbody.find("tr.k-master-row").first());
+    }
+
+
+    // Serial Number
+    var rowNumber = 0;
+    function resetRowNumber(e) {
+        rowNumber = 0;
+    }
+    function renderNumber(data) {
+        //data.dep_id = ++rowNumber;
+        return ++rowNumber;
+    }
+    // Serial Number
+
+    $(document).ready(function () {
+        //$("#gridMasterData").data("kendoGrid").wrapper.find(".k-grid-header-wrap").off("scroll.kendoGrid");
+       
+    });
+  
+    function AdditionalValue() {
+        return {
+            
+        };
+    }
+
+    function ChangeGrid(){
+        $('#gridMasterData').data('kendoGrid').dataSource.read();
+    }
+</script>
+

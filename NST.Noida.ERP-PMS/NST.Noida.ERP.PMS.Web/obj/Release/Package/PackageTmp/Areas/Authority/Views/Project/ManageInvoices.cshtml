@@ -1,0 +1,311 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+
+@{
+    ViewBag.Title = "Manage Invoice";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var api = ViewBag.ApiUrl;
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var ProjectType = ViewBag.ProjectType;
+    var menuID = MenuMaster.ProjectDetails;
+    var IsEditUpdate = false;
+    var loginUserId = 0;
+    var RoleType = "";
+    //var user = (NST.Noida.ERP.PMS.Common.CurrentUserDetail)Session["CurrentUserDetail"];
+    var user = (NST.Noida.ERP.PMS.Common.SessionUserInfoModel)Session["CurrentUserDetail"];
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+<style>
+    .k-grid-content {
+        height: auto !important;
+        overflow-y: hidden;
+    }
+
+    .k-grid .k-grid-header {
+        padding-right: 0 !important;
+    }
+
+    .k-icon, .k-tool-icon {
+        background-image: inherit !important;
+    }
+</style>
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">'
+        + '<li class="breadcrumb-item"><a href="/">Home</a></li>'
+        + '<li class="breadcrumb-item active"><a href="/Authority/Project/ManageInvoices">Manage Invoices</a></li>'
+        + '</ol>');
+</script>
+<style>
+    .k-col-sm-font{
+        font-size: small !important;
+    }
+    .btn-custom {
+        border-radius: 0;
+        padding: 4px 35px;
+        color: #fff;
+        font-size: .85rem;
+        margin-top: 0px !important;
+    }
+    .gridcell-cancelled {
+        background: #000 !important;
+        border-bottom: 1px solid black !important;
+        font-size: .85rem !important;
+        color: #fff !important;
+        text-transform: uppercase !important;
+        text-align: center !important;
+    }
+
+    .gridcell-approved {
+        background: #2523c7 !important;
+        border-bottom: 1px solid black !important;
+        font-size: .85rem !important;
+        color: #fff !important;
+        text-transform: uppercase !important;
+        text-align: center !important;
+    }
+
+    .gridcell-initiated {
+        background: #b6ff00 !important;
+        border-bottom: 1px solid black !important;
+        font-size: .85rem !important;
+        color: #000 !important;
+        text-transform: uppercase !important;
+        text-align: center !important;
+    }
+
+    .gridcell-rejected {
+        background: #ff0000 !important;
+        border-bottom: 1px solid #28a745 !important;
+        font-size: .85rem !important;
+        color: #fff !important;
+        text-transform: uppercase !important;
+        text-align: center !important;
+    }
+    .tr-rejected {
+        background: #ff0000 !important;
+        border-bottom: 1px solid #28a745 !important;
+        font-size: .85rem !important;
+        color: #fff !important;
+        /*text-transform: uppercase !important;*/
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green d-block pt-2 pb-2">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2">Manage Invoice/Booking</h1>
+                <div class="text-right d-inline-block float-right float-end">
+                    <a href="~/Authority/Project/Invoice" target="_blank" class="btn btn-success btn-custom btn-submit btn-sm text-uppercase">Invoice Entry</a>
+                </div>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0" style="border:1px solid #c5c5c5;">
+        <div class="row pb-3 m-0">
+            <div class="col-md-3 col-20 mt-2">
+                <label class="full-width">Division</label>
+                <input id="DivisionDropDownList" class="form-control full-width rounded-0" />
+            </div>
+            <div class="col-md-6 col-20 mt-2">
+                <label class="full-width">Project</label>
+                <input id="ProjectDropDownList" class="form-control full-width rounded-0" />
+            </div>
+            
+            <div class="col-md-3 col-20 text-right">
+                <label class="full-width" style="visibility:hidden">Search Button</label>
+                <input id="btn-invoice-search" type="button" class="btn btn-success btn-primary btn-custom btn-sm text-uppercase" value="Search" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 mb-3 mt-2 p-0 tableoverflowhidden">
+        @(Html.Kendo().Grid<NST.Noida.ERP.PMS.Models.ProjectInvoiceViewModel>()
+                        .Name("gridInvoiceData")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(c => c.Id).Hidden(true);
+                            columns.Bound(c => c.InvoiceCode).Width(170).Title("Invoice Code").Sortable(false);
+                            columns.Bound(c => c.Division).Width(130).Title("Division").Sortable(false);
+                            columns.Bound(c => c.ContractBondNo).Title("Contract Bond").Width(250).HtmlAttributes(new { @class = "k-col-sm-font" }).Sortable(false);
+                            columns.Bound(c => c.ProjectName).Title("Project Name").Width(450).HtmlAttributes(new { @class = "k-col-sm-font" }).Sortable(false);
+                            columns.Bound(c => c.InvoiceNo).Width(110).Title("Invoice").Sortable(false);
+                            columns.Bound(c => c.InvoiceDate).Title("Booking Date").Width(130).Sortable(false).ClientTemplate("#= kendo.toString(InvoiceDate==null?'':InvoiceDate, \"dd-MMM-yyyy\") #");
+                            columns.Bound(c => c.PartyName).Title("Party Name").Width(240).Sortable(false);
+                            columns.Bound(c => c.GrossAmount).Title("Amount").Width(100).Sortable(false);
+                            columns.Bound(c => c.BillNo).Title("Bill No").Width(100).Sortable(false);
+                            columns.Bound(c => c.Description).Title("Description").Width(280).HtmlAttributes(new { @class = "k-col-sm-font" }).Sortable(false);
+                            columns.Bound(c => c.Status).Title("Status").Width(120).Sortable(false).HtmlAttributes(new { @class = "#if(StatusId == 0){# gridcell-cancelled #}else if(StatusId == 1){# gridcell-initiated #}else if(StatusId == 2){# gridcell-approved #}else if(StatusId == 3){#gridcell-rejected #}#" });
+                            columns.Bound(c => c.ApprovalDate).Title("Approval").Width(130).Sortable(false).Format("{0:dd-MM-yyyy}");
+                            columns.Bound(c => c.Approver).Title("Approver").Width(220).Sortable(false);
+                            columns.Bound(c => c.Id).Title("").Width(50).Sortable(false).ClientTemplate("#if(StatusId==3){# <a href='/Authority/Project/Invoice?id=#=Id#'><i class='edit' data-icon='edit'></i></a>#}else{#<a href='/Authority/Project/InvoiceDetail?id=#=Id#' target='_blank'><i class='eye pr - 2' data-icon='remove_red_eye'></i></a>#}#");
+                            columns.Bound(c => c.InvoiceType).Width(120).Sortable(false).Title("Bill Type");//.ClientTemplate("#if(StatusId!=3){#<div class='action_wrap'>  <a href='/Payment/ManagePayment/InvoiceEntry?id=#=BookingId#' target='_blank'><i class='edit' data-icon='edit' ></i></a> </div>#}else{#<div class='action_wrap'><a href='/Payment/ManagePayment/InvoiceEntry?id=#=BookingId#' target='_blank'><i class='eye pr - 2' data-icon='remove_red_eye'></i></a></div> #}#");
+                        })
+                        .Pageable(pageable => pageable.Refresh(true)
+                        .ButtonCount(5).Input(true)
+                        .PageSizes(new[] { 10, 50, 100, 500 })
+                        .Messages(messages => messages.Empty("No data found")))
+                        .Sortable().Scrollable().Filterable()
+                        .AutoBind(true)
+                        .Resizable(resize => resize.Columns(true))
+                        .DataSource(source =>
+                        {
+                            source.Custom()
+                            .Type("aspnetmvc-ajax")
+                            .ServerFiltering(true)
+                            .ServerPaging(true)
+                            .ServerSorting(true)
+                            .Transport(
+                                    transport =>
+                                    {
+                                        transport.Read(read => read.Action("GetProjectInvoiceAsDataSource", "Project", new { area = "Authority" }).Data("GetSearchParameter"));
+                                    })
+                        .Schema(schema => { schema.Data("Data").Total("Total"); })
+                        .Sort(sort => sort.Add(i => i.Id).Descending());
+                        })
+                        .Events(ev=>ev.DataBound("InvoiceDataBoundEvent")))
+    </div>
+    <div class="col-12 mb-3">
+        <div class="col-12 mt-2">
+            <div class="row mb-3">
+                <div class="col-12 pl-0 pr-0">
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="kendo-popup-window">
+    <div class="">
+        <p class="pl-3 pt-3">
+            Notes: <br>
+            <b>1. Running Bill: Invoice should be raised before completion date.</b><br>
+            <b>2. Final Bill:  Project Status should be completed.</b><br>
+            <b>3. Security Refund:  Project Status should be closed.</b>
+        </p>
+    </div>
+</div>
+
+
+<script>
+
+    $(document).ready(function () {
+        SetMenuAsSelected("Manage Invoice");
+
+        jQuery("#FinancialYearDropDownList").kendoDropDownList({
+            //"change": self.FinancialYearDropDownListChangeEvent,
+            "dataBound": FinancialYearDropDownListDataBoundEvent,
+            "dataSource": {
+                "type": "aspnetmvc-ajax",
+                "transport": {
+                    "read": {
+                        "url": '/Authority/Project/GetFinancialYearDropDownAsDataSource'
+                    }
+                },
+                "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+                "schema": { "data": "Data", "total": "Total" }
+            },
+            "dataTextField": "Text", "dataValueField": "Value", "filter": "contains", "optionLabel": "---select---"
+        });
+
+        jQuery("#DivisionDropDownList").kendoDropDownList({
+            //"change": self.AllocationDropDownListChangeEvent,
+            "dataSource": {
+                "type": "aspnetmvc-ajax",
+                "transport": {
+                    "read": {
+                        "url": '/Authority/Project/GetDivisionListAsDataSource'
+                    }
+                },
+                "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+                "schema": { "data": "Data", "total": "Total" }
+            },
+            "dataTextField": "Text", "dataValueField": "Id", "filter": "contains", "optionLabel": "---select---"
+        });
+
+        jQuery("#ProjectDropDownList").kendoDropDownList({
+            "dataSource": {
+                "type": "aspnetmvc-ajax",
+                "transport": {
+                    "read": {
+                        "url": '/Authority/Project/GetContractBondDropDownAsDataSource'
+                    }
+                },
+                "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+                "schema": { "data": "Data", "total": "Total" }
+            },
+            "dataTextField": "Text", "dataValueField": "Id", "filter": "contains", "optionLabel": "---select---",
+            "cascadeFrom": "DivisionDropDownList",
+            "cascadeFromField": "RefId"
+        });
+
+
+        $('#btn-invoice-search').click(function () {
+            $('#gridInvoiceData').data("kendoGrid").dataSource.read();
+        });
+
+        //$("#kendo-popup-window").kendoWindow();
+        $("#kendo-popup-window").kendoWindow({
+            width: "500px",
+            height: "200px",
+            modal: true,
+            title: "Invoice Info",
+            visible: false
+        });
+        $("#kendo-popup-window").data("kendoWindow").center();
+        $("#kendo-popup-window").data("kendoWindow").open();
+    });
+
+    //function dataBound() {
+    //    this.expandRow(this.tbody.find("tr.k-master-row").first());
+    //}
+
+    function GetSearchParameter() {
+        return {
+            FinancialYearCode: jQuery("#FinancialYearDropDownList").val(),
+            DivisionId: $('#DivisionDropDownList').val(),
+            ProjectId: $('#ProjectDropDownList').val()
+        };
+    }
+
+    function FinancialYearDropDownListDataBoundEvent(e) {
+        //alert("BOUND EVENT");
+        if (e.sender != undefined) {
+            var _FY = e.sender.dataSource.data().find(x => x.IsActive == true);
+            jQuery("#FinancialYearDropDownList").data("kendoDropDownList").value(_FY.Text);
+            jQuery("#FinancialYearDropDownList").data("kendoDropDownList").text(_FY.Text);
+            $('#gridInvoiceData').data("kendoGrid").dataSource.read();
+        }
+    }
+
+    function InvoiceDataBoundEvent(e) {
+        //alert("ev");
+        var ptr = $('.gridcell-rejected').parent();
+        ptr.addClass("tr-rejected");
+    }
+
+</script>
+

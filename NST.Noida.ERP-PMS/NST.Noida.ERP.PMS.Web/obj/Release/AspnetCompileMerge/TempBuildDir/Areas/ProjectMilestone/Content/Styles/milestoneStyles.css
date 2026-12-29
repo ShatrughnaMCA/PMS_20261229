@@ -1,0 +1,25 @@
+﻿.k-grid-header .k-header, .k-grid-header .k-header .k-link, .k-grid-header .k-link, .k-grid-header .k-link:link, .k-pager-info, .k-scheduler-agendaview .k-scheduler-datecolumn, .k-scheduler-header {
+	color: #000;
+}
+.k-grid-footer, .k-grid-footer td, .k-grid-header, .k-grid-header .k-header, .k-pager-numbers .k-state-selected, .k-pager-wrap, .km-pane-wrapper .k-grid-header .k-header {
+	color: #444;
+	background-color: #b5ccff;
+}
+
+.glyphicon glyphicon-remove {
+	color: red;
+}
+.k-grid td {
+	padding: .4em .6em;
+}
+.k-animation-container, .k-animation-container *, .k-animation-container :after, .k-block .k-header, .k-dialog .k-window-content, .k-list-container, .k-widget, .k-widget *, .k-widget :before {
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box !important;
+}
+.container-fluid {
+	padding: 0px;
+	margin-bottom:76px;
+}
+table {
+	table-layout:fixed;
+}

@@ -1,0 +1,185 @@
+﻿@using System.Configuration;
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NOIDA ERP::Project Management System</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600" rel="stylesheet" />
+    <link href="~/Areas/ProjectRisk/Content/Styles/riskStyles.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous" />
+
+    @Styles.Render("~/Content/bootstrapcss")
+    @Styles.Render("~/Content/Kendostyle")
+    @Styles.Render("~/Content/stylecss")
+    @Styles.Render("~/Content/validation")
+    @Styles.Render("~/Content/AlertifyCss")
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/KendoJS")
+    @Scripts.Render("~/bundles/KnockOut")
+    @Scripts.Render("~/bundles/Kendo-Knockout")
+    @Scripts.Render("~/bundles/validation")
+
+    @Scripts.Render("~/bundles/alertifyjs")
+    @Scripts.Render("~/bundles/Kendo-Grid")
+    @Scripts.Render("~/bundles/commonjs")
+
+    <link href="~/Content/kendo.custom.css" rel="stylesheet" />
+</head>
+<body class="d-flex flex-column">
+    <div id="loader">
+        <img id="loaderImg" src="~/images/loader.gif">
+    </div>
+    <!-- main wrapper starts here  -->
+    <div class="wrapper">
+        <header>
+            <!-- header wrapper starts here  -->
+            <div class="row m-0 page-spcaing">
+                <div class="col-6">
+                    <!-- Brand/logo -->
+                    @*<a class="navbar-brand p-0" href="#"><img src="~/images/logo.png" alt="logo" style="width:auto;"></a>*@
+                    @{
+                        string PMISurlPage = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["PMISurlMainScreen"]) ? ConfigurationManager.AppSettings["PMISurlMainScreen"] : string.Empty;
+
+                    }
+                    <a class="navbar-brand p-0" href=@PMISurlPage><img src="~/images/logo.png" alt="logo" style="width:auto;"></a>
+
+                    <!-- Toggler/collapsibe Button -->
+                    <button class="navbar-toggler d-sm-block d-md-none" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+                        <span class="navbar-toggler-icon" data-icon="storage"></span>
+                    </button>
+                </div>
+                <div class="col-6 d-md-block d-none wlcme-usr-blck text-right">
+                    <!-- welcome user section starts here -->
+                    <span class="usr-nme d-inline-block text-uppercase pr-3 pt-3">Welcome, @Session["UserName"]</span>
+
+                    <a class="usr-logout d-inline-block text-uppercase pt-3" href="/Home/Logout/">Logout</a>
+                </div>
+            </div>
+            <div class="row m-0">
+                <div class="col-12 page-spcaing">
+                    <!-- Top Navigation Links -->
+                    <nav class="navbar navbar-expand-md navbar-toggleable-sm navbar-inverse bg-inverse bg-nav p-0">
+                        <div class="collapse navbar-collapse" id="collapsibleNavbar">
+                            <ul id="navlist" class="navbar-nav">
+                                <li class="nav-item" parentlititle="Dashboard">
+                                    <a class="nav-link link-space" href="@Url.Action("Dashboard","Home", new { Area = "" })">
+                                        <span class="nav-tp-mnu-icn nav-icn-dashboard">
+                                        </span><span class="nav-tp-txt">Dashboard</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item" parentlititle="Home">
+                                    <a class="nav-link link-space" href="@Url.Action("Index","Home", new { Area = "" })"><span class="nav-tp-mnu-icn nav-icn-home"></span><span class="nav-tp-txt">Home</span></a>
+                                </li>
+                                @*<li class="nav-item" parentlititle="AddProject">
+            <a class="nav-link link-space" href="@Url.Action("AddProject","Project", new { Area = "Project" })"><span class="nav-tp-mnu-icn nav-icn-addProjects"></span><span class="nav-tp-txt">Add Project</span></a>
+        </li>*@
+                                <li class="nav-item" parentlititle="Project">
+                                    <a class="nav-link link-space" href="@Url.Action("ManageProjects","Project", new { Area = "Project" })"><span class="nav-tp-mnu-icn nav-icn-projects"></span><span class="nav-tp-txt">Manage Project</span></a>
+                                </li>
+                                @*<li class="nav-item" parentlititle="AddContractor">
+            <a class="nav-link link-space" href="@Url.Action("Contractor","ManageContractor", new { Area = "General" })"><span class="nav-tp-mnu-icn nav-icn-addcontractors"></span><span class="nav-tp-txt">Add Contractor</span></a>
+        </li>*@
+                                @*<li class="nav-item" parentlititle="Contractor">
+            <a class="nav-link link-space" href="@Url.Action("ManageContractors","ManageContractor", new { Area = "General" })"><span class="nav-tp-mnu-icn nav-icn-contractorList"></span><span class="nav-tp-txt">Manage Contractor</span></a>
+        </li>*@
+                                <li class="nav-item" parentlititle="Administration">
+                                    <a class="nav-link link-space" href="@Url.Action("ManageMasterData","ManageGeneralData", new { Area = "General" })"><span class="nav-tp-mnu-icn nav-icn-admin"></span><span class="nav-tp-txt">Manage Master Data</span></a>
+                                </li>
+                                <li class="nav-item" parentlititle="ManageContractor">
+                                    <a class="nav-link link-space" href="@Url.Action("ManagePartyMaster","ManageContractor", new { Area = "General" })"><span class="nav-tp-mnu-icn nav-icn-library"></span><span class="nav-tp-txt">Manage Contractor</span></a>
+                                </li>
+
+                                <li class="nav-item" parentlititle="Manage Booking">
+                                    <a class="nav-link link-space" href="@Url.Action("ManageInvoice","managePayment", new { Area = "Payment" })"><span class="nav-tp-mnu-icn nav-icn-library"></span><span class="nav-tp-txt">Manage Booking</span></a>
+                                </li>
+                                <li class="nav-item" parentlititle="Reports">
+                                    <a class="nav-link link-space" href="@Url.Action("ProjectReport","Report", new { Area = "Report" })"><span class="nav-tp-mnu-icn nav-icn-report"></span><span class="nav-tp-txt">Reports</span></a>
+                                </li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+                <div class="col-12 page-spcaing"><hr class="line-green m-0" /></div>
+                <div class="col-12 page-spcaing" id="breadCrumb">
+                </div>
+
+            </div>
+            <!-- header wrapper ends here  -->
+        </header>
+
+        <section class="container-fluid inner-wrapper">
+            @{
+                string apiUrl = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["ApiUrl"]) ? ConfigurationManager.AppSettings["ApiUrl"] : string.Empty;
+                string mvcurl = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["MvcUrl"]) ? ConfigurationManager.AppSettings["MvcUrl"] : string.Empty;
+                string ApiUrlLMS = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["ApiUrlLMS"]) ? ConfigurationManager.AppSettings["ApiUrlLMS"] : string.Empty;
+
+                // new code on 22 Jan 2019 for login user id and role
+                var user_details = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+
+                var _userId_log = 0;
+                var _userRole_Log = string.Empty;
+                if (user_details != null)
+                {
+                    _userId_log = user_details.UserID;
+                    _userRole_Log = user_details.RoleType;
+                }
+                // new code on 22 Jan 2019 for login user id and role
+            }
+
+            <!-- Api Url for script-->
+            <script type="text/javascript">
+                var APIUrl = '@apiUrl';
+                var MvcURL = '@mvcurl';
+                var ProjectOverView = @NST.Noida.ERP.PMS.Common.Constants.MenuMaster.ProjectOverView;
+                var ProjectDetails = @NST.Noida.ERP.PMS.Common.Constants.MenuMaster.ProjectDetails;
+                var ProjectTeam =@NST.Noida.ERP.PMS.Common.Constants.MenuMaster.ProjectTeam;
+                var NITRates =@NST.Noida.ERP.PMS.Common.Constants.MenuMaster.NITRates;
+                var WorkcodeDetails =@NST.Noida.ERP.PMS.Common.Constants.MenuMaster.WorkcodeDetails;
+                var ContractorDetails =@NST.Noida.ERP.PMS.Common.Constants.MenuMaster.ContractorDetails;
+                var ProjectMilestone =@NST.Noida.ERP.PMS.Common.Constants.MenuMaster.ProjectMilestone;
+                var ProjectTask =@NST.Noida.ERP.PMS.Common.Constants.MenuMaster.ProjectTask;
+                var PaymentDetails =@NST.Noida.ERP.PMS.Common.Constants.MenuMaster.PaymentDetails;
+                var TentativeVariation =@NST.Noida.ERP.PMS.Common.Constants.MenuMaster.TentativeVariation;
+                var NegotiationRate =@NST.Noida.ERP.PMS.Common.Constants.MenuMaster.NegotiationRate;
+                var ProjectClosure =@NST.Noida.ERP.PMS.Common.Constants.MenuMaster.ProjectClosure;
+                var apiUrlLMS = '@ApiUrlLMS';
+                // new code on 22 Jan 2019 for login user id and role
+                var _appid = @NST.Noida.ERP.PMS.Common.Constants.Constants.ApplicationId;
+                var LoggedIn_userId = '@_userId_log';
+                var _userRole = '@_userRole_Log';
+                 // new code on 22 Jan 2019 for login user id and role
+            </script>
+            <!-- inner content wrapper starts here  -->
+            @RenderBody()
+            <!-- inner content wrapper ends here  -->
+        </section>
+
+        <footer class="pb-md-5 pb-lg-1 pb-xl-1">
+            <!-- footer wrapper starts here  -->
+            <div class="row m-0">
+                <div class="col-12 page-spcaing">
+                    <div class="row m-0 ftr-bdr-tp">
+                        <div class="col-12 col-md-8 text-left p-0">Copyright &copy; 2018, North Shore Technologies Pvt. Ltd. All Rights Reserved</div>
+                        <div class="col-12 col-md-4 text-right p-0">
+                            <a href="~/PrivacyPolicy.html">Privacy Policy</a> | <a href="~/TermOfUse.html">Terms of Use</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- footer wrapper ends here  -->
+        </footer>
+
+    </div>
+</body>
+</html>
+
+@*@Scripts.Render("~/bundles/KendoCSS")*@
+@RenderSection("scripts", required: false)
+

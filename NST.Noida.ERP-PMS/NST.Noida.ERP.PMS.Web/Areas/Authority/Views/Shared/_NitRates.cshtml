@@ -1,0 +1,440 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+
+@{
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var projectType = ViewBag.ProjectType;
+    var APIUrl = ViewBag.ApiUrl;
+    //var APIUrl = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["ApiUrl"]) ? ConfigurationManager.AppSettings["ApiUrl"] : string.Empty;
+    var menuID = MenuMaster.NITRates;
+    var IsEditUpdate = false; var loginUserId = 0; var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+
+<script src="~/Areas/Authority/Content/Script/NITRatesKOVM.js"></script>
+
+<div id="divNITRates">
+
+    <form id="NITRatesForm" method="post" action="submit.action">
+        <div>
+            <div class="row m-0">
+                <div class="col-12 mb-3 ">
+                    <div class="d-block bdr-btm-green pb-1 pr-3">
+                        <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">NIT Amount</h2>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <label>Tender Amount (in Rs.)</label>
+                    <input maxlength="15" id="tenderAmount" readonly type="text" class="form-control rounded-0 mb-1 validate[custom[price], maxSize[15]]" data-bind="value:nITRatesKOVM.NITRateData().TenderAmount" />
+                </div>
+                <div class="col-4">
+                    <label>Bill Of Quantity (BOQ)</label>
+                    <input maxlength="15" type="text" class="form-control rounded-0 mb-1 validate[custom[price], maxSize[15]]" data-bind="value:isNaN(nITRatesKOVM.NITRateData().BOQAmount()) == true ? 0 : nITRatesKOVM.NITRateData().BOQAmount" />
+                </div>
+                <div class="col-4">
+                    <label>Cess Rate(in Rs.)</label>
+                    <input maxlength="15" type="text" class="form-control rounded-0 mb-1 validate[custom[price], maxSize[15]]" data-bind="value:nITRatesKOVM.NITRateData().CessRate" />
+                </div>
+                <div class="col-4">
+                    <label>NIT Amount (in Rs.)</label>
+                    <input maxlength="15" type="text" readonly class="form-control rounded-0 mb-1 validate[custom[price], maxSize[15]]" data-bind="value:nITRatesKOVM.NITRateData().pro_Nit_Amount" />
+                </div>
+                <div class="col-4">
+                    <label data-bind="if : parseFloat(nITRatesKOVM.NITRateData().pro_Nit_BelowAbove()) >= 0">Percentage Above NIT</label>
+                    <label data-bind="if : parseFloat(nITRatesKOVM.NITRateData().pro_Nit_BelowAbove()) < 0">Percentage Below NIT</label>
+                    <input maxlength="15" type="text" readonly class="form-control rounded-0 mb-1 validate[custom[price]]" data-bind="value:Math.abs(nITRatesKOVM.NITRateData().pro_Nit_BelowAbove())" />
+                </div>
+                <div class="col-4">
+                    <label>NIT Approval  Date</label>
+                    <div type="hidden" class="validate[custom[date]]" data-bind="value: moment($root.NITRateData().pro_Nit_Approval_Date).format('DD-MM-YYYY'), attr: { id: 'TenderDate_' + '1' }">
+                        <div class="k-content" data-provide="datepicker">
+                            <input onchange="this.focus()" id="pro_Nit_Approval_Date" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: $root.NITRateData().pro_Nit_Approval_Date, format: 'dd-MMM-yyyy' }" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row m-0">
+                <div class="col-12 mb-3">
+                    <div class="d-block bdr-btm-green pb-1 pr-3">
+                        <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Tender Approver Committee Team</h2>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <label>First Member</label>
+                    <div class="k-content">
+                        <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:projectTeamKOVM.ProjectTeamData().NITApproveCommitteeFirstMember" />
+                    </div>
+                </div>
+                <div class="col-4">
+                    <label>Second Member</label>
+                    <div class="k-content">
+                        <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:projectTeamKOVM.ProjectTeamData().NITApproveCommitteeSecondMember" />
+                    </div>
+                </div>
+                <div class="col-4">
+                    <label>Third Member</label>
+                    <div class="k-content">
+                        <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:projectTeamKOVM.ProjectTeamData().NITApproveCommitteeThirdMember" />
+                    </div>
+                </div>
+                <div class="col-4">
+                    <label>Fourth Member</label>
+                    <div class="k-content">
+                        <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:projectTeamKOVM.ProjectTeamData().NITApproveCommitteeFourthMember" />
+                    </div>
+                </div>
+                <div class="col-4">
+                    <label>Fifth Member</label>
+                    <div class="k-content">
+                        <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:projectTeamKOVM.ProjectTeamData().NITApproveCommitteeFifthMember" />@*onlyLetterNumber*@
+                    </div>
+                </div>
+            </div>
+
+           
+            <div class="row m-0" data-bind="css: $root.IsContractorVisible() || $root.NITRateData().BOQAmount() != null ? '' : 'di-none'">
+                <div class="col-12 mb-3 ">
+                    <div class="d-block bdr-btm-green pb-1 pr-3">
+                        <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Contractor Data</h2>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <label>Contractor Name</label>
+                    <input maxlength="15" id="ContractorName" readonly type="text" class="form-control rounded-0 mb-1" data-bind="value:$root.NITRateData().pro_VendorName" />
+                </div>
+                <div class="col-4">
+                    <label>Contractor Rate (in Rs.)</label>
+                    <input maxlength="15" type="text" readonly class="form-control rounded-0 mb-1 validate[custom[price], maxSize[15]]" data-bind="value : isNaN(nITRatesKOVM.NITRateData().BOQAmount()) == true ? 0 : nITRatesKOVM.NITRateData().BOQAmount" />
+                </div>
+                <div class="col-4">
+                    <label>Tender Amount (in Rs.)</label>
+                    <input maxlength="15" id="tenderAmount" readonly type="text" class="form-control rounded-0 mb-1 validate[custom[price], maxSize[15]]" data-bind="value:nITRatesKOVM.NITRateData().TenderAmount" />
+                </div>
+                <div class="col-4">
+                    <label data-bind="if : nITRatesKOVM.NITRateData().pro_Justification_BelowAbove() >= 0">Percentage Above Justification</label>
+                    <label data-bind="if : nITRatesKOVM.NITRateData().pro_Justification_BelowAbove() < 0">Percentage Below Justification</label>
+                    <input maxlength="15" type="text" readonly class="form-control rounded-0 mb-1 validate[custom[price]]" data-bind="value:Math.abs(nITRatesKOVM.NITRateData().pro_Justification_BelowAbove())" />
+                </div>
+                <div class="col-4">
+                    <label data-bind="if : nITRatesKOVM.NITRateData().pro_Nit_BelowAbove() >= 0">Percentage Above NIT</label>
+                    <label data-bind="if : nITRatesKOVM.NITRateData().pro_Nit_BelowAbove() < 0">Percentage Below NIT</label>
+                    <input maxlength="15" type="text" readonly class="form-control rounded-0 mb-1 validate[custom[price]]" data-bind="value:Math.abs(nITRatesKOVM.NITRateData().pro_Nit_BelowAbove())" />
+                </div>
+            </div>
+
+            <div class="row mx-0 mt-3">
+                <div class="col-12 text-center page-spacing">
+                    <div class="btn-wrap pb-3">
+                        <input type="button" value="Cancel" data-bind="click:$root.btnCancel" class="btn btn-custom btn-cancel" />
+                        <input type="button" id="btnNITRatesSave" value="Save as Draft" class="btn btn-custom btn-submit" data-bind="click : $root.SaveAsDraft" />
+                        <input type="button" id="btnNITRatesSubmit" data-toggle="modal" data-target="#SelectNITRatesApproverPopUp" value="Submit" class="btn btn-custom btn-submit" />
+                        <input type="button" id="btnApprovedNITRates" data-toggle="modal" data-target="#ApprovedPopUpNITRates" value="Approve" class="btn btn-custom btn-submit" data-bind="click : $root.btnApprovedNITRates" />
+                        <input type="button" id="btnRejectNITRates" data-toggle="modal" data-target="#ApprovedPopUpNITRates" value="Reject" class="btn btn-custom btn-submit" data-bind="click : $root.btnRejectNITRates" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </form>
+
+    <div class="modal fade" id="SelectNITRatesApproverPopUp" role="dialog">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="modal-dialog modal-md">
+                    <form class="ApproverListApprove">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h4 class="modal-title">Select Approver</h4>
+                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            </div>
+                            <div class="modal-body" style="overflow: auto;">
+                                <div class="forms">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <label class="required">Approver List</label>
+                                            <div class="full-width validate[required]" data-bind="value: $root.pimsUserId">
+                                                <input id="ddlApproverList" class="form-control full-width rounded-0 mb-1" type="text" data-bind="kendoDropDownList: { data: $root.pimsUsers, dataTextField :'text', dataValueField  :'id', value: $root.pimsUserId, optionLabel : 'Select'}" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mx-0 mt-3">
+                                    <div class="col-12 text-center page-spacing">
+                                        <div class="btn-wrap pb-3">
+                                            <input type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" data-bind="click : $root.CloseModal" />
+                                            <input type="button" id="btnNITRatesApproveSave" value="Save" class="btn btn-custom btn-submit" data-bind="click : $root.Submit" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ApprovedPopUpNITRates" role="dialog">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <label>Remark</label>
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+                        <div class="modal-body" style="overflow: auto;">
+                            <div class="forms">
+                                <div class="row">
+                                    <div class="col-sm-12">
+
+
+                                        <textarea class="form-control closure-txtarea rounded-0 mb-2 validate[required,maxSize[500]" data-bind="value: nITRatesKOVM.NITRateData().Remark"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mx-0 mt-3">
+                                <div class="col-12 text-center page-spacing">
+                                    <div class="btn-wrap pb-3">
+                                        <input type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" />
+                                        <input type="button" value="Save" class="btn btn-custom btn-submit" data-bind="click:$root.saveNITRateRemark" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mx-0 mt-3">
+                                <div class="col-12 text-center page-spacing">
+                                    <a href="" data-toggle="modal" data-target="#AllRemarksPopUpNIT">View Previous Remarks</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="AllRemarksPopUpNIT" role="dialog">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1>Previous Remark</h1>
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+                        <div class="modal-body" style="overflow: auto;">
+
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    @*@{ Html.RenderPartial("_AllProjectRemarks");}*@
+
+                                    <div class="col-md-12 my-3">
+                                        @(Html.Kendo().Grid<ApprovedRejectCommentVM>()
+                                        .Name("gridRemarksDataNIT")
+                                        .Columns(columns =>
+                                        {
+                                            columns.Bound(c => c.Remark).Width(120).Title("Remark").Filterable(true);
+                                            columns.Bound(c => c.ApproveDate).Width(110).Title("Date").ClientTemplate("#= kendo.toString(ApproveDate==null?'':ApproveDate, \"dd-MMM-yyyy\") #");
+                                        })
+                                        .Pageable(pageable =>
+                                        {
+                                            pageable.Refresh(true);
+                                            pageable.PageSizes(new[] { 10, 20, 50, 100 });
+                                            pageable.Messages(messages => messages.Empty("No data found"));
+                                        })
+                                        .Sortable()
+                                        .Scrollable()
+                                        .Filterable(f => f.Operators(o => o.ForString(fs =>
+                                        {
+                                            fs.Clear().Contains("Contains");
+                                            fs.DoesNotContain("Does not contain");
+                                            fs.IsEqualTo("Is Equal to");
+                                            fs.IsNotEqualTo("Not equal to");
+                                            fs.StartsWith("Starts with");
+                                            fs.EndsWith("Ends with");
+                                        })))
+                                        .Resizable(resize => resize.Columns(true))
+                                        .HtmlAttributes(new { style = "height:405px;" })
+                                        .DataSource(dataSource => dataSource
+                                        .WebApi()
+                                        .ServerOperation(true)
+                                        .PageSize(10)
+                                        .ServerOperation(false)
+                                        .Model(model =>
+                                        {
+                                            model.Id(p => p.ApproveLog_Id);
+                                        })
+                                        .Read(read => read.Url(APIUrl + "/Project/ApproveRejectComments").Data("ProjectIdWiseRemark")
+
+                                            //.Data("AdditionalValue")
+                                            .Type(HttpVerbs.Get)
+                                            ))
+                                        )
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<script>
+
+    var checkDates = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];// Get ID
+            if (datename != '') {
+                var EndDate = ConvertToDate(jQuery("#EndDate_" + datename).val());
+                var StartDate = ConvertToDate(field.val());
+                // YYYY-MM-DD
+                if (Date.parse(StartDate) > Date.parse(EndDate)) {
+                    return "Start Date should be less than or equal to End Date."
+                }
+            }
+        }
+    };
+
+    //Format date
+    function ConvertToDate(OldDate) {
+        // DD- MM --YYYY
+        var pattern = new RegExp(/^(0?[1-9]|[12][0-9]|3[01])[\/\-\.](0?[1-9]|1[012])[\/\-\.](\d{4})$/);
+        var match = pattern.exec(OldDate);
+        if (match == null)
+            return false;
+
+        var year = match[3];
+        var month = match[2] * 1;
+        var day = match[1] * 1;
+        var date = new Date(year, month - 1, day); // because months starts from 0.
+        return date;
+    }
+
+    var nITRatesKOVM = new NITRatesKOVM();
+    ko.cleanNode(document.getElementById("divNITRates"));
+    ko.applyBindings(nITRatesKOVM, document.getElementById("divNITRates"));
+
+    $(document).ready(function () {
+        $("#gridRemarksDataNIT").data("kendoGrid").wrapper.find(".k-grid-header-wrap").off("scroll.kendoGrid");
+        $("#NITRatesForm").validationEngine({});
+
+        $(".ApproverListApprove").validationEngine({});
+
+        var projectid = $("#hdnProjectId").val();
+        //var tenderAmt = $("#txtTenderAmt").val();
+        nITRatesKOVM.projectID(projectid);
+        //nITRatesKOVM.NITRateData().TenderAmount(tenderAmt);
+        if (projectid != undefined && projectid != 0 && projectid != null && projectid != "") {
+            GetNITRatesDataByProjectId(projectid);
+        }
+        // 22 jan 2019
+        var _UserID = LoggedIn_userId != null && LoggedIn_userId != '' ? parseInt(LoggedIn_userId) : 0;
+        if (_UserID > 0) {
+            nITRatesKOVM.getPimsUsersData(_UserID, _appid);
+        }// 22 jan 2019
+    });
+    //window.onload = function () {
+    //    nITRatesKOVM.NITRateData().TenderAmount(parseFloat(projectVM.projectInfo.pro_EstimatedCost()));
+    //}
+
+
+     $(function () {
+         $("#btnNITRatesSubmit").click(function () {
+            var mycodition = true; var roleType = '@RoleType';
+            var vglobalCreateBy = $("#hdnCreatedBy").val();
+            var vgloablLoginUserId = gloablLoginUserId;
+            if (roleType == 'A') {
+                if (vglobalCreateBy == vgloablLoginUserId) {
+                    $("#SelectNITRatesApproverPopUp").modal('hide');
+                    nITRatesKOVM.NITRateData().ApprovedBy(vgloablLoginUserId)
+                    nITRatesKOVM.SubmitByAdmin();
+                    return false;
+                }
+                else {
+                    $("#SelectNITRatesApproverPopUp").modal('show');
+                    return false;
+                }
+            }
+            else {
+                $("#SelectNITRatesApproverPopUp").modal('show');
+                return false;
+            }
+        });
+    });
+
+    function GetNITRatesDataByProjectId(projectId) {
+        $.ajax({
+            type: "GET",
+            dataType: "Json",
+            url: APIUrl + 'project/GetNITRatesDataByProjectId?projectId=' + projectId,
+            beforeSend: function () {
+                $("#loader").show();
+            },
+            complete: function () {
+                $("#loader").hide();
+            },
+            success: function (response) {
+
+                if (response != null && response.pro_Nit_Amount!=null) {
+                    ko.mapping.fromJS(response, {}, nITRatesKOVM.NITRateData());
+                }
+                else {
+                    nITRatesKOVM.AfterSaveFlag(false);
+                }
+                $("#loader").hide();
+            },
+            error: function (textStatus, errorThrown) {
+                alertify.error("Something went wrong. Please contact ADMIN.").dismissOthers();
+                $("#loader").hide();
+            }
+        });
+    }
+
+    ko.computed(function () {
+        return ko.toJSON(nITRatesKOVM.NITRateData());
+    }).subscribe(function () {
+        $("#btnNITRatesSave").removeAttr("disabled");
+        $("#btnNITRatesSubmit").attr("disabled", "disabled");
+        });
+
+
+    $("#NITFileUpload").submit(function (evt) {
+        evt.preventDefault();
+        var formData = new FormData($(this)[0]);
+        if (formData != null) {
+            $.ajax({
+                url: '@Url.Action("UploadNITFileAndRead", "ManageGeneralData", new { Area = "General"})',
+                type: "POST",
+                data: formData,
+                contentType: false,
+                enctype: 'multipart/form-data',
+                processData: false,
+                success: function (response) {
+                    var JsonData = $.parseJSON(response);
+                    nITRatesKOVM.NITRateData().BOQAmount(parseFloat(JsonData.TotalAmt));
+                    nITRatesKOVM.NITRateData().pro_VendorName(JsonData.BidderName);
+                }
+        });
+        }
+        return false;
+});
+</script>

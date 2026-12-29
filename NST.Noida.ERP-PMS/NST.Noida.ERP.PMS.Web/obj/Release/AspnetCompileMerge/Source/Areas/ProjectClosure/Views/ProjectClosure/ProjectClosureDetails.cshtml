@@ -1,0 +1,246 @@
+﻿@{
+    ViewBag.Title = "Project Closure";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/ProjectClosure/ProjectClosure/ProjectClosureDetails">Project Closure</a></li></ol>');
+</script>
+
+<section class="container-fluid flex-grow">
+    <!-- inner content wrapper starts here  -->
+    <div class="content-area">
+        <div class="row m-0">
+            <div class="col-12 page-spcaing">
+                <div class="d-block bdr-btm-green pb-1 pr-3">
+                    <h1 class="page-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2">Project Closure</h1>
+                </div>
+            </div>
+            <div class="col-12 page-spcaing">
+                @Html.Partial("~/Areas/General/Views/Shared/ProjectPMS_PartialView.cshtml")
+            </div>
+        </div>
+        <div id="Projectclosertable">
+            <div class="row mt-4 mx-0">
+                <div class="col-12 page-spcaing mb-3">
+                    <div class="k-content">
+                        <span id="ErrorMsg" class="float-right col-sm-3"></span>
+                        <div id="projectStatusGrid" class="custom-grid" data-bind="kendoGrid: {
+                            data: $root.ProjectMilestone,
+                          columns: [
+                                { field: 'mil_Name()', title: 'Milestone Name' },
+                                { field: 'mil_StartDate()', title: 'Start Date',type:'date' },
+                                { field: 'mil_EndDate()', title: 'End Date' },
+                                { field: 'mil_ActualWorkPercentage()', title: '% of Total Work' },
+                                { field: 'mil_InspectedDate()' , title: 'Inspected Date' },
+                                { field: 'milInspectedStatus_Name()' ,title: 'Inspected Status' },
+                                { field: 'mil_CompletionPercentage_Name()' , title: 'Completion (In %)' },
+                                { field: 'mil_InspectedBy_Name()' , title: 'Inspected By' },
+                                { field: 'mil_Remarks()' , title: 'Remarks' },
+
+                         ],
+                         rowTemplate: 'rowTmpl',
+                         useKOTemplates: true ,
+                         scrollable: true,
+                         filterable: true,
+                         sortable: true,
+                         pageable: { pageSize: 5 } }"></div>
+                    </div>
+                </div>
+            </div>
+
+
+            <script id="rowTmpl" type="text/html">
+                <tr>
+                    <td>
+                        <span class="truncate" data-toggle="tooltip" data-placement="top" data-bind="text:mil_Name,attr:{title:mil_Name()}"> </span>
+                    </td>
+                    <td>
+                        <span data-bind="text: moment(mil_StartDate()).format('DD-MMM-YYYY')"> </span>
+                    </td>
+                    <td>
+                        <span data-bind="text: moment(mil_EndDate()).format('DD-MMM-YYYY')"> </span>
+                    </td>
+                    <td>                        
+                        <span data-bind="text: mil_ActualWorkPercentage"> </span>
+                        <span data-bind="text: mil_TotalWorkPercentage,visible:false"> </span>
+
+                    </td>
+                    <td>
+                        <span data-bind="text: moment(mil_InspectedDate()).format('DD-MMM-YYYY')"> </span>
+                    </td>
+                    <td>
+                        <span data-bind="text: mil_InspectedStatus_Name"> </span>
+                    </td>
+                    <td>
+                        <span data-bind="text: mil_CompletionPercentage_Name"> </span>
+                    </td>
+                    <td>
+                        <span data-bind="text: mil_InspectedBy_Name"> </span>
+                    </td>
+                    <td>
+                        <span class="truncate" data-toggle="tooltip" data-placement="top" data-bind="text: mil_Remarks,attr:{title:mil_Remarks()}"> </span>
+                    </td>
+                </tr>
+            </script>
+            <form id="ClosureForm">
+                <div class="row m-0">
+                    <div class="col-12 page-spcaing">
+                        <div class="row m-0">
+                            <div class="col-md-3 ">
+                                <div class="full-width">
+                                    <label class="required">Project Status</label>
+                                    <div class="k-content">
+                                        <label type="hidden" class="full-width validate[required]" data-bind="value: $root.ClosureUpdate.pro_status" />
+                                        <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: {  data: $root.projectStatus, dataTextField: 'Text', dataValueField: 'Value',value: $root.ClosureUpdate.pro_status, optionLabel : 'Choose status' }" />
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="required">Project Closure Date</label>
+                                    <div style="visibility:hidden" data-bind="value: $root.projectClosureDate()!=null? moment($root.projectClosureDate()).format('DD-MM-YYYY'):$root.projectClosureDate(), attr: { id: 'closureDate'},css:{ 'validate[required,custom[date],funcCall[checkDates[$this.id]]]': true } "></div>
+                                    <input class="rounded-0 full-width" type="datetime" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: $root.projectClosureDate,format: 'dd-MMM-yyyy'}" />
+                                    <div class="input-group-addon">
+                                        <span class="cal-icn"></span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="required">Bond Closure Date</label>
+                                    <div style="visibility:hidden" data-bind="value: $root.bondClosureDate()!=null? moment($root.bondClosureDate()).format('DD-MM-YYYY'):$root.bondClosureDate(), attr: { id: 'b_closureDate'},css:{ 'validate[required,custom[date],funcCall[checkDates[$this.id]]]': true } "></div>
+                                    <input class="rounded-0 full-width" type="datetime" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: $root.bondClosureDate,format: 'dd-MMM-yyyy'}" />
+                                    <div class="input-group-addon">
+                                        <span class="cal-icn"></span>
+                                    </div>
+                                </div>
+                                <div class="full-width">
+                                    <label>Variation Amount</label>
+                                    <input maxlength="15" type="text" class="form-control rounded-0 mb-2 validate[custom[price],maxSize[15]]" data-bind="value: $root.ClosureUpdate.pro_VariationAmount" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-3 ">
+                                <div class="full-width">
+                                    <label class="required">Closure Amount</label>
+                                    <input maxlength="10" type="text" class="form-control rounded-0 validate[required,custom[price],maxSize[10]]" data-bind="value: $root.ClosureUpdate.pro_ClosureAmount, event: {change : $root.CheckClosureAmount}">
+                                </div>
+                                <div class="full-width">
+                                    <label>Contractor Bond Amount</label>
+                                    @*<input type="text" class="form-control rounded-0 mb-2" data-bind="value: $root.ClosureUpdate.pro_CBAmount" />*@
+                                    <input class="form-control rounded-0" data-bind="value: $root.ClosureUpdate.pro_CBAmount" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6 ">
+                                <div class="full-width">
+                                    <label>Remarks</label>
+                                    <textarea class="form-control closure-txtarea rounded-0 mb-2 validate[maxSize[100]" data-bind="value: $root.ClosureUpdate.pro_Remarks"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <div id="projectClosureHead">
+                <div class="row m-0">
+                    <div class="col-12 page-spcaing">
+                        <h3 class="text-warning">Project Closed</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="row m-0">
+                <div class="col-12 text-center page-spacing">
+                    <div class="btn-wrap pb-3">
+                        <input type="button" value="Cancel" data-bind="click:$root.btnCancel" class="btn btn-custom btn-cancel" />
+                        @*<input type="submit" class="btn btn-custom btn-submit" data-bind="click: $root.Submit,disable:projectPMSPartialKOVM.pro_status()==undefined?false:!projectPMSPartialKOVM.pro_status()" value="Submit" />*@
+                        <input type="submit" class="btn btn-custom btn-submit" data-bind="click: $root.Submit" value="Submit" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- inner content wrapper ends here  -->
+</section>
+@*<script>
+       projectPMSPartialKOVM.CurrentPage("closure")
+    </script>*@
+<script type="text/javascript">
+    var status_type_closed = '@NST.Noida.ERP.PMS.Common.Constants.StatusType.closed';
+</script>
+@Scripts.Render("~/bundles/ProjectClosure")
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#projectClosureHead").hide();
+        $("#ClosureForm").validationEngine('attach', { 'updatePromptsPosition': true });
+    });
+    var projectClosureKOVM = new ProjectClosureKOVM();
+    ko.applyBindings(projectClosureKOVM, document.getElementById('Projectclosertable'));
+
+    var checkDates = function (field, rules, i, options) {
+        //if (field.context.id != '') {
+
+        //    var projectEndDate = ConvertToDate(moment(projectPMSPartialKOVM.pro_EndDate()).format('DD-MM-YYYY'));
+        //    var projectClosureDate = ConvertToDate(field.val());
+        //    // YYYY-MM-DD
+        //    if (Date.parse(projectEndDate) > Date.parse(projectClosureDate)) {
+        //        return "Closure Date should be greater than or equal to Project End Date."
+        //    }
+        //}
+        if (field.context.id != '') {
+            var name = (field.context.id).split('_');
+            if (name != '' && name.length > 0) {
+                var datename = name[1];// Get ID
+                if (datename != '') {
+                    var startDate = ConvertToDateClosure(moment(projectPMSPartialKOVM.pro_EndDate()).format('DD-MM-YYYY')); //project end date
+                    var approvalDate = ConvertToDateClosure(field.val()); // Closure date
+                    // YYYY-MM-DD
+                    if (Date.parse(startDate) > Date.parse(approvalDate)) {
+                        return "Closure Date should be greater than or equal to Project End Date."
+                    }
+                }
+            }
+        }
+    }
+
+    //Format date
+    function ConvertToDateClosure(OldDate) {
+        // DD- MM --YYYY
+        var pattern = new RegExp(/^(0?[1-9]|[12][0-9]|3[01])[\/\-\.](0?[1-9]|1[012])[\/\-\.](\d{4})$/);
+        var match = pattern.exec(OldDate);
+        if (match == null)
+            return false;
+
+        var year = match[3];
+        var month = match[2] * 1;
+        var day = match[1] * 1;
+        var date = new Date(year, month - 1, day); // because months starts from 0.
+        return date;
+    }
+
+
+    function dateFilter(e) {
+        e.removeAttr("data-bind");
+        e.kendoDatePicker({
+            format: "MMMM yyyy",
+            depth: "year",
+            start: "year",
+            change: function () {
+                var ds = $("#projectStatusGrid").data().kendoGrid.dataSource;
+                var filter = {
+                    "logic": "and",
+                    "filters": [
+                        {
+                            "field": "mil_StartDate",
+                            "operator": "gte",
+                            "value": new Date(this.value().getFullYear(), this.value().getMonth(), 0)
+                        },
+                        {
+                            "field": "mil_StartDate",
+                            "operator": "lte",
+                            "value": new Date(this.value().getFullYear(), this.value().getMonth() + 1, 0)
+                        }
+                    ]
+                };
+                ds.filter(filter);
+                this.element.closest("form").data().kendoPopup.close();
+            }
+        });
+    }
+</script>

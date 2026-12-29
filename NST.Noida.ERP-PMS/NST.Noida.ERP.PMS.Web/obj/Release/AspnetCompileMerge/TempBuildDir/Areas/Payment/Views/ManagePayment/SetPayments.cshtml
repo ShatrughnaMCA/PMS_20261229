@@ -1,0 +1,344 @@
+﻿@{
+    ViewBag.Title = "Manage Payment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Areas/Payment/Content/Script/ProjectPaymentKOVM.js"></script>
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Payment/ManagePayment/SetPayments">Manage Payment</a></li></ol>');
+</script>
+<div class="content-area">
+    <div class="row m-0">
+        <div class="col-12 page-spcaing" id="ProjectPaymentHeadView">
+            <div class="d-block bdr-btm-green pb-1 pr-3">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2">Manage Payment</h1>
+                <div class="text-right d-inline-block float-right">
+                    <input type="button" value="Add" data-bind="click:$root.AddInvDetail, enable: $root.visible" class="btn btn-custom btn-submit" />
+                </div>
+            </div>
+        </div>
+        <div class="col-12 page-spcaing">
+            @Html.Partial("~/Areas/General/Views/Shared/ProjectPMS_PartialView.cshtml")
+        </div>
+    </div>
+    <div id="ProjectPaymentView">
+        <form id="PaymentFormHeader" method="post" action="submit.action">
+            <input type="hidden" id="ParentIDPayment" value="" />
+            <input type="hidden" id="FolderName" value="Payment" />
+            <div class="row m-0">
+                <div class="col-12 page-spcaing" id="InvoiceHeader">
+                    <div class="row m-0 mt-2 mb-2 pb-2">
+                    </div>
+                    <div class="row">
+                    </div>
+                    <div class="row m-0">
+                        <div class="col-md-1">
+                            <label class="pb-1 mb-2 s-label d-block font-weight-bold bdr-btm-grey">Item No.</label>
+                        </div>
+                        <div class="col-md-1">
+                            <label class="pb-1 mb-2 s-label d-block font-weight-bold bdr-btm-grey">Invoice #</label>
+                        </div>
+                        <div class="col-md-1">
+                            <label class="pb-1 mb-2 s-label d-block font-weight-bold bdr-btm-grey">Invoice Date</label>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="pb-1 mb-2 s-label d-block font-weight-bold bdr-btm-grey">Invoice Amt.</label>
+                        </div>
+                        <div class="col-md-1">
+                            <label class="pb-1 mb-2 s-label d-block font-weight-bold bdr-btm-grey">CGST Amt.</label>
+                        </div>
+                        <div class="col-md-1">
+                            <label class="pb-1 mb-2 s-label d-block font-weight-bold bdr-btm-grey">SGST Amt.</label>
+                        </div>
+                        <div class="col-md-1">
+                            <label class="pb-1 mb-2 s-label d-block font-weight-bold bdr-btm-grey">IGST Amt.</label>
+                        </div>
+                        <div class="col-md-1">
+                            <label class="pb-1 mb-2 s-label d-block font-weight-bold bdr-btm-grey">Total Amt.</label>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="pb-1 mb-2 s-label d-block font-weight-bold bdr-btm-grey">Upload Invoice <small>(*Only Pdf)</small></label>
+                        </div>
+                        <div class="col-md-1" data-bind="style: { visibility: $root.visible() ? 'visible' : 'hidden' }">
+                            <label class="pb-1 mb-2 s-label d-block font-weight-bold bdr-btm-grey">Action</label>
+                        </div>
+                    </div>
+                    <div data-bind="foreach:$root.InvoiceDetailsHeaderList" class="row m-0" id="formDiv">
+                        <div class="col-md-1">
+                            <input class="form-control rounded-0 mb-1" disabled type="text" data-bind="value:$index()+1" />
+                            <input type="hidden" data-bind="value:inv_index($index())" />
+                        </div>
+                        <div class="col-md-1">
+                            <input maxlength="50" class="form-control rounded-0 mb-1 validate[required,custom[onlyLetterNumber],maxSize[50],funcCall[checkDuplicate[inv_InvoiceNo]]]" type="text" data-bind="value:inv_InvoiceNo, visible:isEditable,attr: { id: 'inv_InvoiceNo_' + inv_index() }" />
+                            <span data-bind="text:inv_InvoiceNo, visible:!isEditable()"></span>
+                        </div>
+                        <div class="col-md-1">
+                            <div class="date validate[required,custom[date],funcCall[checkInvoiceDates[$this.id]]]" data-bind="value: inv_InvoiceDate()!=null? moment(inv_InvoiceDate()).format('DD-MM-YYYY'):inv_InvoiceDate()">
+                                <div class="input-group date" data-provide="datepicker">
+                                    <input class="rounded-0 full-width" onchange="this.focus()" type="date" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: { value: inv_InvoiceDate, format: 'dd-MMM-yyyy' }" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <input maxlength="15" class="form-control rounded-0 mb-1 validate[required,custom[price],maxSize[15]]" type="text" data-bind="value:inv_InvoiceAmount, visible:isEditable" />
+                            <span data-bind="text:inv_InvoiceAmount, visible:!isEditable()"></span>
+                        </div>
+                        <div class="col-md-1">
+                            <input maxlength="15" class="form-control rounded-0 mb-1 validate[custom[price],maxSize[15]]" type="text" data-bind="value:inv_CGST, visible:isEditable" />
+                            <span data-bind="text:inv_CGST, visible:!isEditable()"></span>
+                        </div>
+                        <div class="col-md-1">
+                            <input maxlength="15" class="form-control rounded-0 mb-1 validate[custom[price],maxSize[15]]" type="text" data-bind="value:inv_SGST, visible:isEditable" />
+                            <span data-bind="text:inv_SGST, visible:!isEditable()"></span>
+                        </div>
+                        <div class="col-md-1">
+                            <input maxlength="15" class="form-control rounded-0 mb-1 validate[custom[price],maxSize[15]]" type="text" data-bind="value:inv_IGST, visible:isEditable" />
+                            <span data-bind="text:inv_IGST, visible:!isEditable()"></span>
+                        </div>
+                        <div class="col-md-1">
+                            <input class="form-control rounded-0 mb-1 validate[required,custom[price]]" type="text" data-bind="value:inv_TotalAmount(),disable:true, valueUpdate:'input', visible:isEditable" />
+                            <span data-bind="text:inv_TotalAmount, visible:!isEditable()"></span>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="k-content upload-cntrl">
+                                <span data-bind="visible:false,text:inv_InvoicePath"></span>
+                                <input type="file" accept=".pdf" id=""  name="" Class="upload" data-bind="event:{change: $root.fileSelect}, attr: { id: 'UploadFilePayment' + ( $index() + 1 ), name: 'UploadFilePayment' + ( $index() + 1 ) }" />     @*,attr: { id: 'UploadFilePayment' + ( $index() + 1 ) }*@
+                                @*data-bind="attr: { id: 'ParentIDPayment' + ( $index() + 1 ) }"*@
+                            </div>
+                        </div>
+                        <div class="col-md-1 action" data-bind="style: { visibility: $root.visible() ? 'visible' : 'hidden' }">
+                            <i data-icon="clear" class="clear" data-bind="click:$root.RemoveInvHeaderDetail"></i>
+                        </div>
+                    </div>
+                    <div class="row m-0 mt-2">
+                        <div class="col-md-3">
+                            <label>Grand Total</label>
+                            <input id="grandTotal" class="form-control rounded-0 mb-1" disabled type="text" data-bind="value:$root.invh_TotalAmount" />
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </form>
+        <form id="PaymentForm">
+            <div class="row mt-4 mx-0">
+                <div class="col-12 page-spcaing mb-3">
+                    <div class="k-content">
+                        <div id="invoiceDetailsGrid" class="custom-grid" data-bind="kendoGrid: {
+							 data: $root.InvoiceDetailsList,
+							  columns: [
+                                { field:'inv_InvoiceNo()', title: 'Invoice No.',type:'string', width:'88px'},
+                                { field:'inv_InvoiceDate()', title: 'Invoice Date',type:'string'},
+                                { field:'inv_TotalAmount()', title: 'Invoice Amt',type:'string'},
+                                { field:'inv_CGST()', title: 'CGST Amt.',type:'string'},
+                                { field:'inv_SGST()', title: 'SGST Amt.',type:'string'},
+                                { field:'inv_IGST()', title: 'IGST Amt.',type:'string'},
+                                { field:'inv_InvoiceNo()', title: 'Total Amt.',type:'string'},
+                                {field:'inv_FilePath()',title: 'Bill Uploaded'},
+                                {field:'inv_Process()',title: 'Process'},
+                                { field:'inv_InvoiceNo()', title: 'Amount Paid',type:'string'},
+                                { field:'inv_InvoiceNo()', title: 'Paid Date',type:'string'},
+								{title: 'Action'}
+								],
+								noRecords: {
+										template: 'No Records Found.'
+								},
+								rowTemplate: 'rowTmpl',
+								useKOTemplates: true ,
+								scrollable: true,
+								filterable: true,
+								sortable: true,
+								pageable: { pageSize: 5 } }">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 text-center page-spacing">
+                <div class="btn-wrap pb-3">
+                    <input type="button" value="Cancel" data-bind="click:$root.btnCancel" class="btn btn-custom btn-cancel" />
+                    <input type="submit" value="Save" class="btn btn-custom btn-submit" data-bind="click:$root.savePayment" />
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script id="rowTmpl" type="text/html">
+    <tr>
+        <td>
+            <span class="truncate" data-toggle="tooltip" data-placement="top" data-bind="text:inv_InvoiceNo,attr:{title:inv_InvoiceNo()}"></span>
+        </td>
+        <td>
+            <span data-bind="text:moment(inv_InvoiceDate()).format('DD-MMM-YYYY')"></span>
+        </td>
+        <td>
+            <span data-bind="text:inv_InvoiceAmount"></span>
+        </td>
+        <td>
+            <span data-bind="text:inv_CGST"></span>
+        </td>
+        <td>
+            <span data-bind="text:inv_SGST"></span>
+        </td>
+        <td>
+            <span data-bind="text:inv_IGST"></span>
+        </td>
+        <td>
+            <span data-bind="text:inv_TotalAmount"></span>
+        </td>
+        <td>
+            <span data-bind="visible:inv_InvoicePath()!=null">
+                <a data-icon="info" data-bind="attr: { href: '/UploadedFiles/Payment/' + $root.pro_ProjectId() + '/' + inv_InvoicePath() }" target="_blank"></a>
+            </span>
+        </td>
+        <td>
+            <div data-bind="value:inv_Process,visible :IsVisible,css:{'validate[required]':IsVisible}" class="">
+                <input class="full-width" data-bind="kendoDropDownList: { data: $root.InvoiceProcessList, dataTextField: 'Text', dataValueField: 'Value', value: inv_Process,optionLabel:'select process', enabled:true}" />
+            </div>
+            <span data-bind="text:inv_Process_Name(),visible:!IsVisible()"></span>
+        </td>
+        <td>
+            <div data-bind="visible:IsVisible()">
+                <div data-bind="if: inv_Process()==$root.invoice_process_paid()">
+                    @*In case of paid*@
+                    <input maxlength="15" class="form-control rounded-0 validate[required,custom[price],maxSize[15]]" data-bind="value:inv_AmountPaid" type="text" />
+                </div>
+                <div data-bind="if: inv_Process()!=$root.invoice_process_paid()">
+                    @*<span data-bind="text:inv_AmountPaid()"></span>*@
+                </div>
+            </div>
+            <span data-bind="text:inv_AmountPaid(),visible:!IsVisible()"></span>
+
+        </td>
+        <td>
+            <div data-bind="visible:IsVisible()">
+                <div data-bind="if: inv_Process()==$root.invoice_process_paid()">
+                    @*In case of paid*@
+                    <div class="date" data-bind="value:inv_AmountPaidDate()!=null? moment(inv_AmountPaidDate()).format('DD-MM-YYYY'):inv_AmountPaidDate(),css:{ 'validate[required,custom[date],funcCall[checkPaidDates[$this.id]]]' : (inv_Process()==$root.invoice_process_paid()) }">
+                        <div class="input-group date " data-provide="datepicker">
+                            <input class="rounded-0 full-width" type="date" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: { value: inv_AmountPaidDate, format: 'dd-MMM-yyyy' } " />
+                        </div>
+                    </div>
+                </div>
+                <div data-bind="if: inv_Process()!=$root.invoice_process_paid()">
+                    @*<span data-bind="text:moment(inv_AmountPaidDate()).format('DD-MMM-YYYY')"></span>*@
+                </div>
+            </div>
+            <span data-bind="visible:!IsVisible(),text:moment(inv_AmountPaidDate()).format('DD-MMM-YYYY')"></span>
+        </td>
+        <td class="action">
+            <div data-bind="if: inv_Process()!=$root.invoice_process_paid()">
+                <i data-icon="edit" class="edit" data-bind="visible:IsVisible()!=true,click:$root.EditInvoiceDetail"></i>
+                <i data-icon="clear" class="clear" data-bind="visible:IsVisible()!=true,click:$root.RemoveInvDetail"></i>
+            </div>
+            <i data-icon="cancel" class="cancel" data-bind="visible:IsVisible()==true,click:$root.CancelInvoiceDetail"></i>
+        </td>
+    </tr>
+</script>
+<script type="text/javascript">
+    /**/
+    var invoice_Process_UnPaid = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeID.invoice_Process_UnPaid';
+    /**/
+    /**/
+    var invoice_Process_Paid = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeID.invoice_Process_Paid';
+    /**/
+</script>
+
+<script>
+    $(document).ready(function () {
+        $("#InvoiceHeader").hide();
+        $("#PaymentForm").validationEngine('attach', { 'updatePromptsPosition': true });
+        $("#PaymentFormHeader").validationEngine('attach', { 'updatePromptsPosition': true });
+        SetMenuAsSelected("Payment");
+    });
+
+    var projectPaymentHeadKOVM = new ProjectPaymentHeadKOVM();
+    ko.cleanNode(document.getElementById("ProjectPaymentHeadView"));
+    ko.applyBindings(projectPaymentHeadKOVM, document.getElementById('ProjectPaymentHeadView'));
+
+    var paymentVM = new ProjectPaymentKOVM();
+    ko.cleanNode(document.getElementById("ProjectPaymentView"));
+    ko.applyBindings(paymentVM, document.getElementById('ProjectPaymentView'));
+
+    
+
+    //form Submit
+    $("#PaymentFormHeader").submit(function (evt) {
+        evt.preventDefault();
+        var parentId = $("#ParentIDPayment").val();
+        var folderName = $("#FolderName").val();
+        var formData = new FormData($(this)[0]);
+        formData.append("ParentId", parseInt(parentId));
+        formData.append("folderName", folderName.toString());
+        if (formData != null) {
+            $.ajax({
+                url: '@Url.Action("UploadDataFiles", "ManageGeneralData", new { Area = "General"})',
+                type: "POST",           
+                data: formData,
+                contentType: false,
+                enctype: 'multipart/form-data',
+                processData: false,
+                success: function (response) {
+                    if (response != null && response != '') {
+                    }
+                }
+        });
+        }
+        return false;
+});
+
+    var checkInvoiceDates = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];// Get ID
+            if (datename != '') {
+               // var startDate = ConvertToDate(jQuery("#Pro_start_Date").val());
+                var startDate = ConvertToDate(moment(projectPMSPartialKOVM.pro_StartDate()).format('DD-MM-YYYY'));
+                var invoiceDate = ConvertToDate(field.val());
+                // YYYY-MM-DD
+                if (Date.parse(startDate) > Date.parse(invoiceDate)) {
+                    return "invoice Date should be greater than or equal to Start Date."
+                }
+            }
+        }
+    };
+
+
+    var checkPaidDates = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];// Get ID
+            if (datename != '') {
+                // var startDate = ConvertToDate(jQuery("#Pro_start_Date").val());
+                var startDate = ConvertToDate(moment(projectPMSPartialKOVM.pro_StartDate()).format('DD-MM-YYYY'));
+                var invoiceDate = ConvertToDate(field.val());
+                // YYYY-MM-DD
+                if (Date.parse(startDate) > Date.parse(invoiceDate)) {
+                    return "Amount Paid Date should be greater than or equal to Start Date."
+                }
+            }
+        }
+    };
+
+
+    var checkDuplicate = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var invoiceNo = (field.val());
+            var invoiceIndex = name[2];
+            var result = '';
+            if (paymentVM.InvoiceDetailsHeaderList().length > 0) {
+
+                ko.utils.arrayForEach(paymentVM.InvoiceDetailsHeaderList(), function (invoice) {
+
+                    if (invoice.inv_InvoiceNo() == invoiceNo && invoice.data_Type() == 'created' && invoice.inv_index() != invoiceIndex) {
+                        result = "invoice no. already exists";
+                    }
+                });
+                if (result != '') {
+                    return result;
+                }
+            }
+        }
+    };
+
+</script>

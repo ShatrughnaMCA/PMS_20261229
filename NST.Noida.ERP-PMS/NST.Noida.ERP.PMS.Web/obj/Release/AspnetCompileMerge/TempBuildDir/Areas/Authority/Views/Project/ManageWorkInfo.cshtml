@@ -1,0 +1,128 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "ManageWorkInfo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Authority/Project/ManageDSR">Manage Estimation</a></li></ol>');
+</script>
+<style>
+    .btn-custom {
+        border-radius: 0;
+        padding: 3px 35px;
+        color: #fff;
+        font-size: .85rem;
+        margin-top: 5px;
+    }
+
+    .k-col-sm-font {
+        font-size: small !important;
+        /*font-size: 10px !important;*/
+    }
+
+    .gridcell-active {
+        background: #28a745 !important;
+        border-bottom: 1px solid black !important;
+        font-size: .85rem !important;
+        color: #fff !important;
+        text-transform: uppercase !important;
+        text-align: center !important;
+    }
+</style>
+
+<div class="content-area page-spcaing" id="work-info-container">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 pt-2 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2">Manage Work Info</h1>
+                <div class="text-right d-inline-block float-right float-end">
+                    <a href="~/Authority/Project/WorkInfo" target="_blank" class="btn btn-success btn-custom btn-submit btn-sm text-uppercase">Add Work Info</a>
+                </div>
+            </div>
+            <div class="col-md-4 pt-2 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth"  data-bind="value: _vvm.WorkInfoVM().FinancialYear"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label>Division</label>
+                <input id="DivisionId" class="form-control rounded-0 full-width" data-bind="value: _vvm.WorkInfoVM().DivisionId" />
+            </div>
+            <div class="col-md-3">
+                <label>Work Type</label>
+                <input id="ProjectTypeId" class="form-control rounded-0 full-width" data-bind="value: _vvm.WorkInfoVM().TypeRefId" />
+                @*<input id="WorkType" class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: _vvm.WorkTypeDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _vvm.WorkInfoVM().WorkType}" />*@
+            </div>
+            <div class="col-md-3">
+                <label>Status</label>
+                <input id="StatusId" class="form-control rounded-0 full-width" data-bind="value: _vvm.WorkInfoVM().StatusId" />
+                @*<input id="StatusId" class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: _vvm.StatusDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _vvm.WorkInfoVM().StatusId}" />*@
+            </div>
+            <div class="col-md-3 text-right">
+                <label class="full-width" style="visibility:hidden;">Button</label>
+                <input type="button" class="btn btn-success btn-custom btn-submit btn-sm text-uppercase mt-0" value="Search" data-bind="click: _vvm.SearchProjectWorkInfo" />
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 p-0 mt-3">
+        @(Html.Kendo().Grid<NST.Noida.ERP.PMS.Models.ProjectWorkInfoViewModel>()
+                .Name("ProjectWorkInfoKendoGrid")
+                .Columns(columns =>
+                {
+                    columns.Bound(c => c.Id).Width(55).Title("SN").Filterable(false).Sortable(false).Hidden(true);
+                    columns.Bound(c => c.FinancialYear).Width(120).Title("Year");
+                    columns.Bound(c => c.Division).Width(130).Title("Division").HtmlAttributes(new { @class = "k-col-sm-font" });
+                    columns.Bound(c => c.ProjectType).Width(150).Title("Work Type").HtmlAttributes(new { @class = "k-col-sm-font" });
+                    columns.Bound(c => c.ProjectWorkCode).Width(150).Title("Project Code").HtmlAttributes(new { @class = "k-col-sm-font" });
+                    columns.Bound(c => c.WorkName).Width(500).Title("Work Name").HtmlAttributes(new { @class = "k-col-sm-font" });
+                    columns.Bound(c => c.Location).Width(250).Title("Location").HtmlAttributes(new { @class = "k-col-sm-font" });
+                    columns.Bound(c => c.Status).Width(100).Title("Status").HtmlAttributes(new { @class = "#if(StatusId == 0){# gridcell-draft #}else if(StatusId == 1){# gridcell-active #}else if(StatusId == 2){# gridcell-waiting #}else if(StatusId == 5){# gridcell-closed #}#" });
+                    //columns.Bound(c => c.IsActive).Width(100).Title("Status").ClientTemplate("#if(IsActive==true){# ACTIVE #}else{# INACTIVE #}#").HtmlAttributes(new { @class = "#if(IsActive == false|| IsActive == null){# gridcell-draft #}else if(IsActive == true){# gridcell-active #}#" });
+                    columns.Bound(p => p.StatusId).Width(50).Title(" ").ClientTemplate("#if(StatusId == 3){ if(UserRefId==1613 ||UserRefId == 1241 || UserRefId == 1373){# <a class='edit' data-icon='edit' href='/Authority/Project/WorkInfo?id=#=Id#'></a> #}}else{# <a class='edit' data-icon='edit' href='/Authority/Project/WorkInfo?id=#=Id#'></a> #}#").Filterable(false).Sortable(false);
+                    //columns.Bound(c => c.Id).Width(80).Title("Task").ClientTemplate("#if(StatusId != 3){#<a href='/Authority/Project/OverView?id=#=Id#'>Task</a>#}#");
+                })
+                .Pageable(pageable => pageable.Refresh(true).ButtonCount(5).Input(true).PageSizes(new[] { 10, 20, 50, 100 }).Messages(messages => messages.Empty("No data found")))
+                .Sortable().Scrollable().Filterable()
+                .Resizable(resize => resize.Columns(true))
+                .DataSource(dataSource => dataSource
+                    .Ajax()
+                    .ServerOperation(true)
+                    .PageSize(10)
+                    .Model(model => model.Id(p => p.Id))
+                    .Read(read => read.Action("GetProjectWorkInfoListAsDataSource", "Project", new { area = "Authority" }).Data("FilterSearchParameter"))
+                )
+        )
+    </div>
+</div>
+
+<script src="~/Areas/Authority/Content/Script/ProjectWorkInfoKOVM.js"></script>
+<script>
+    SetMenuAsSelected("Project");
+    
+    var _vvm = new ProjectWorkInfoVVM();
+    ko.applyBindings(_vvm, document.getElementById('work-info-container'));
+
+    _vvm.InitializeManageWorkInfoPage();
+
+
+    function FilterSearchParameter() {
+        return {
+            FinancialYear: _vvm.WorkInfoVM().FinancialYear(),
+            DivisionId: _vvm.WorkInfoVM().DivisionId(),
+            TypeRefId: _vvm.WorkInfoVM().TypeRefId(),
+            StatusId: _vvm.WorkInfoVM().StatusId()
+        };
+    }
+</script>
+

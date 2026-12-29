@@ -1,0 +1,224 @@
+﻿@model NST.Noida.ERP.PMS.Models.BusinessModels.ProjectTaskVM
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "Task";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">'
+        + '<li class="breadcrumb-item"><a href="/">Home</a></li>'
+        + '<li class="breadcrumb-item active"><a href="/Authority/Project/Manage">Project</a></li>'
+        + '<li class="breadcrumb-item active"><a href="/Authority/Project/Milestone">Milestone</a></li>'
+        + '</ol>');
+</script>
+
+<style>
+    .k-datepicker, .k-picker-wrap, .k-dropdown, .k-dropdown-wrap {
+        border-radius: 0px !important;
+    }
+
+    .btn {
+        text-transform: uppercase !important;
+    }
+</style>
+<form id="task-container" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block pt-2 mb-2">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-0 pt-2 pb-2 px-0">Project Task</h2>
+            <div class="text-right d-inline-block float-right">
+
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="hidden">
+            <input id="tas_Id" name="tas_Id" type="hidden" data-bind="value: _vvm.TaskVM().tas_Id"/>
+            <input id="tas_AssignedTo" name="tas_AssignedTo" type="hidden" data-bind="value: _vvm.TaskVM().tas_AssignedTo"/>
+            <input id="tas_IsActive" name="tas_IsActive" type="hidden" data-bind="value: _vvm.TaskVM().tas_IsActive"/>
+        </div>
+        <div class="row">
+            <div class="col-12" data-bind="css: (_vvm.TaskVM().tas_pro_ProjectId()==undefined || _vvm.TaskVM().tas_pro_ProjectId()== '') ? 'di-none' : ''">
+                <label>Project Name</label>
+                <input id="tas_Project_Name" name="tas_Project_Name" readonly class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.TaskVM().tas_Project_Name" />
+            </div>
+            <div class="col-3" data-bind="css: _vvm.ActionType()=='EDIT' ? 'di-none' : ''">
+                <label class="full-width">Division</label>
+                <input id="DivisionId" name="DivisionId" class="form-control full-width rounded-0" data-bind="value: _vvm.TaskVM().DivisionId" />
+            </div>
+            <div class="col-3" data-bind="css: _vvm.ActionType()=='EDIT' ? '' : 'di-none'">
+                <label class="full-width">Division</label>
+                <input id="Division" name="Division" readonly class="form-control full-width rounded-0" data-bind="value: _vvm.TaskVM().Division" />
+            </div>
+            <div class="col-3" data-bind="css: _vvm.ActionType()=='EDIT' ? 'di-none' : ''">
+                <label>Project Contract Bond</label>
+                <input id="tas_pro_ProjectId" name="tas_pro_ProjectId" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.TaskVM().tas_pro_ProjectId" />
+            </div>
+            <div class="col-3" data-bind="css: _vvm.ActionType()=='EDIT' ? '' : 'di-none'">
+                <label>Project Contract Bond</label>
+                <input id="ContractBondNo" name="ContractBondNo" readonly class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.TaskVM().ContractBondNo" />
+            </div>
+            <div class="col-3">
+                <label>Project Start Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input id="tas_ProjectStartDate" name="tas_pro_StartDate" readonly class="rounded-0 full-width" data-bind="kendoDatePicker: {value: _vvm.TaskVM().tas_pro_StartDate,format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-3">
+                <label>Project End Date</label>
+                <input id="tas_ProjectEndDate" name="tas_pro_EndDate" readonly class="rounded-0 full-width" data-bind="kendoDatePicker: {value: _vvm.TaskVM().tas_pro_EndDate,format: 'dd-MMM-yyyy' }" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-3" data-bind="css: _vvm.ActionType()=='EDIT' ? 'di-none' : ''">
+                <label class="required">Milestone</label>
+                <div class="validate[required]" data-bind="value: _vvm.TaskVM().tas_mil_id">
+                    <input id="tas_mil_id" name="tas_mil_id" class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: _vvm.MilestoneDropDownList, dataTextField :'mil_Name', dataValueField  :'mil_Id', value: _vvm.TaskVM().tas_mil_id, optionLabel : ' -- Select --'}" />
+                </div>
+            </div>
+            <div class="col-3" data-bind="css: _vvm.ActionType()=='EDIT' ? '' : 'di-none'">
+                <label>Milestone</label>
+                <input id="tas_mil_name" name="tas_mil_name" readonly class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.TaskVM().tas_mil_name" />
+            </div>
+            <div class="col-3">
+                <label class="required">Task Name</label>
+                <input id="tas_Name" name="tas_Name" type="text" maxlength="100" class="form-control full-width rounded-0 mb-1  validate[maxSize[500]] " data-bind="value: _vvm.TaskVM().tas_Name" />
+            </div>
+
+            <div class="col-3">
+                <label class="required">Planned Start Date</label>
+                <div class="validate[required]" data-provide="datepicker" data-bind=" attr: { id: 'tas_PlannedStartDate'}">
+                    <input id="tas_PlannedStartDate" name="tas_PlannedStartDate" onchange="this.focus()" class="rounded-0 full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: _vvm.TaskVM().tas_PlannedStartDate,format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-3">
+                <label class="required">Planned End Date</label>
+                <div class="validate[required]" data-provide="datepicker" data-bind="attr: { id: 'tas_PlannedEndDate'}">
+                    <input id="tas_PlannedEndDate" name="tas_PlannedEndDate" onchange="this.focus()" class="rounded-0 full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: _vvm.TaskVM().tas_PlannedEndDate,format: 'dd-MMM-yyyy'}" />
+                </div>
+            </div>
+            <div class="col-3">
+                <label class="required">Task Assigned To</label>
+                <div class="validate[required]" data-bind="value: _vvm.TaskVM().tas_InspectedBy">
+                    <input id="tas_InspectedBy" name="tas_InspectedBy" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.TaskVM().tas_InspectedBy" />
+                </div>
+            </div>
+
+            <div class="col-3">
+                <label class="required">Actual Start Date</label>
+                <div class="validate[required]" data-provide="datepicker" data-bind=" attr: { id: 'tas_ActualStartDate'}">
+                    <input id="tas_ActualStartDate" name="tas_ActualStartDate" onchange="this.focus()" class="rounded-0 full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: _vvm.TaskVM().tas_ActualStartDate,format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-3">
+                <label class="required">Actual End Date</label>
+                <div class="validate[required]" data-provide="datepicker" data-bind="attr: { id: 'tas_ActualEndDate'}">
+                    <input id="tas_ActualEndDate" name="tas_ActualEndDate" onchange="this.focus()" class="rounded-0 full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: _vvm.TaskVM().tas_ActualEndDate,format: 'dd-MMM-yyyy'}" />
+                </div>
+            </div>
+            <div class="col-3">
+                <label class="required">Inspection Date</label>
+                <div class="" data-provide="datepicker" data-bind="attr: { id: 'tas_InspectionDate'}">
+                    <input id="tas_InspectionDate" name="tas_InspectionDate" onchange="this.focus()" class="rounded-0 full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: _vvm.TaskVM().tas_InspectionDate,format: 'dd-MMM-yyyy'}" />
+                </div>
+            </div>
+            <div class="col-3">
+                <label>Completion(%)</label>
+                <input id="tas_Completion" name="tas_Completion" type="number" max="100" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.TaskVM().tas_Completion" />
+            </div>
+            <div class="col-md-3">
+                <label>Task Status</label>
+                <div class="k-content">
+                    <label type="hidden" class="full-width" data-bind="value: _vvm.TaskVM().tas_Status" />
+                    <input id="tas_Status" name="tas_Status" class="form-control full-width rounded-0 mb-1 "
+                           data-bind="kendoDropDownList: { data: _vvm.TaskStatusDropDownList, dataTextField: 'Text', dataValueField: 'Id',value: _vvm.TaskVM().tas_Status,  optionLabel : '--select status--', filter: 'contains'}" />
+                </div>
+            </div>
+            <div class="col-6">
+                <label>Remarks</label>
+                <input id="tas_Remarks" name="tas_Remarks" maxlength="200" class="form-control full-width rounded-0 mb-1" data-bind="value: _vvm.TaskVM().tas_Remarks" />
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-3">
+                <label>Upload Image <small>(only jpg, jpeg &amp; png)</small></label>
+                <div class="k-content upload-cntrl">
+                    <input type="file" id="statusFile" name="statusFile" accept="image/*" class="upload" data-bind="">
+                </div>
+            </div>
+            <div class="col-3" data-bind="visible: _vvm.TaskVM().tas_FilePath()!=undefined">
+                <label>Uploaded Image</label>
+                <a target='_blank' class="pdf-icon" data-bind="attr: { href: '/UploadedFiles/'+  _vvm.TaskVM().tas_FilePath() },visible: _vvm.TaskVM().tas_FilePath()!=undefined"></a>
+            </div>
+            <div class="col-3 text-center">
+                <label class="full-width" style="visibility:hidden;">Add Task</label>
+                <input id="btn-save-task" type="button" value="Save Task" class="btn btn-custom btn-submit btn-success btn-sm" data-bind="" />
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="~/Areas/Authority/Content/Script/ProjectTasksKOVM.js"></script>
+<script src="~/Scripts/moment.js"></script>
+<script>
+    SetMenuAsSelected("Project");
+     var _task_Id = '@ViewBag.TaskId';
+    var _vvm = new ProjectTaskVVM();
+    ko.applyBindings(_vvm, document.getElementById('task-container'));
+    _vvm.InitializeTaskPage(_task_Id);
+
+
+
+    $('#btn-save-task').click(function () {
+        var _tas_StartDate = _vvm.TaskVM().tas_PlannedStartDate();
+        var _tas_EndDate = _vvm.TaskVM().tas_PlannedEndDate();
+        var _tas_ActualStartDate = _vvm.TaskVM().tas_ActualStartDate();
+        var _tas_ActualEndDate = _vvm.TaskVM().tas_ActualEndDate();
+        var _tas_InspectionDate = _vvm.TaskVM().tas_InspectionDate();
+        if (_tas_StartDate != undefined && _tas_StartDate != '' && _tas_StartDate != null && typeof (_tas_StartDate) == 'string') {
+            _vvm.TaskVM().tas_PlannedEndDate(new Date(parseInt(_tas_StartDate.replace('/Date(', ''))));
+        }
+        if (_tas_EndDate != undefined && _tas_EndDate != '' && _tas_EndDate != null && typeof (_tas_EndDate) == 'string') {
+            _vvm.TaskVM().tas_PlannedEndDate(new Date(parseInt(_tas_EndDate.replace('/Date(', ''))));
+        }
+        if (_tas_ActualStartDate != undefined && _tas_ActualStartDate != '' && _tas_ActualStartDate != null && typeof (_tas_ActualStartDate) == 'string') {
+            _vvm.TaskVM().tas_ActualStartDate(new Date(parseInt(_tas_ActualStartDate.replace('/Date(', ''))));
+        }
+        if (_tas_ActualEndDate != undefined && _tas_ActualEndDate != '' && _tas_ActualEndDate != null && typeof (_tas_ActualEndDate) == 'string') {
+            _vvm.TaskVM().tas_ActualEndDate(new Date(parseInt(_tas_ActualEndDate.replace('/Date(', ''))));
+        }
+        if (_tas_InspectionDate != undefined && _tas_InspectionDate != '' && _tas_InspectionDate != null && typeof (_tas_InspectionDate) == 'string') {
+            _vvm.TaskVM().tas_InspectionDate(new Date(parseInt(_tas_InspectionDate.replace('/Date(', ''))));
+        }
+
+        if (_vvm.ActionType() == "Edit") {
+            $('#tas_pro_ProjectId').val(_vvm.TaskVM().tas_pro_ProjectId());
+            $('#tas_mil_id').val(_vvm.TaskVM().tas_mil_id());
+        }
+
+        SaveProjectTaskStatus();
+    });
+
+
+    function SaveProjectTaskStatus() {
+        var formData = new FormData($("#task-container").get(0));
+        if (formData != null) {
+            $.ajax({
+                url: '/Authority/Project/SaveProjectMilestoneTaskStatus',
+                type: "POST",
+                data: formData,
+                contentType: false,
+                enctype: 'multipart/form-data',
+                processData: false,
+                success: function (response) {
+                    if (response != null && response != '') {
+                        alertify.alert('Project Info', 'Task updated successfully!', function () { window.location.reload(true); });
+                    }
+                }
+            });
+        }
+    }
+
+
+</script>

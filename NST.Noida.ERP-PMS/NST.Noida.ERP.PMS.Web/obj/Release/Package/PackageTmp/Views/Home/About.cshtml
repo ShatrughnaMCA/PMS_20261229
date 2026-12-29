@@ -1,0 +1,42 @@
+﻿@{
+    ViewBag.Title = "About";
+}
+
+<style>
+    address p{
+        margin-bottom:0px;
+        font-weight:bold;
+    }
+    p.sm-font {
+        font-size: 10px;
+        font-weight: bold;
+    }
+</style>
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">'
+        + '<li class="breadcrumb-item"><a href="/">Home</a></li>'
+        + '<li class="breadcrumb-item active"><a href="/Home/About">About</a></li>'
+    + '</ol>');
+</script>
+
+<div class="content-area page-spcaing">
+    <div class="col-md-12 p-0 bdr-btm-grey">
+        <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2 pb-1">Project Management System</h1>
+    </div>
+    <div class="col-md-12 p-0" style="min-height:250px;">
+        
+        <p class="mt-5">This area for additional information.</p>
+    </div>
+    <div class="col-md-12 p-0">
+        <address>
+            <p>NEW OKHLA INDUSTRIAL DEVELOPMENT AUTHORITY</p>
+            <p class="sm-font">MAIN ADMINISTRATIVE BUILDING, SECTOR-6,NOIDA</p>
+            <p class="sm-font">GAUTAMBUDHA NAGAR, UTTAR PRADESH, 201301</p>
+            <p class="sm-font">COMPUTER CELL, SOFTWARE DEVELOPMENT</p>
+            <p class="sm-font">IT ADMIN: SHOBHA KUSHWAHA</p>
+        </address>
+    </div>
+</div>
+
+

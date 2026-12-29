@@ -1,0 +1,60 @@
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\NST.Noida.ERP.PMS.Entities.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\NST.Noida.ERP.PMS.Entities.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\NST.Noida.ERP.PMS.Entities.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.SqlServer.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.SqlServer.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.csprojAssemblyReference.cache
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.csproj.CoreCompileInputs.cache
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.csproj.CopyComplete
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.pdb
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\NST.Noida.ERP.PMS.Entities.dll.config
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\NST.Noida.ERP.PMS.Entities.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\NST.Noida.ERP.PMS.Entities.pdb
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.SqlServer.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.SqlServer.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.csprojAssemblyReference.cache
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.csproj.CoreCompileInputs.cache
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.csproj.CopyComplete
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\NST.Noida.ERP.PMS.Entities.dll.config
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\NST.Noida.ERP.PMS.Entities.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\NST.Noida.ERP.PMS.Entities.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.SqlServer.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.SqlServer.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.csprojAssemblyReference.cache
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.csproj.CoreCompileInputs.cache
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.csproj.CopyComplete
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\NST.Noida.ERP.PMS.Entities.dll.config
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\NST.Noida.ERP.PMS.Entities.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\NST.Noida.ERP.PMS.Entities.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.SqlServer.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.SqlServer.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.csprojAssemblyReference.cache
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.csproj.CoreCompileInputs.cache
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.csproj.CopyComplete
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.csproj.CoreCompileInputs.cache
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\NST.Noida.ERP.PMS.Entities.dll.config
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\NST.Noida.ERP.PMS.Entities.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\NST.Noida.ERP.PMS.Entities.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.SqlServer.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Entities\bin\Debug\EntityFramework.SqlServer.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.csproj.CopyComplete
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.Entities\obj\Debug\NST.Noida.ERP.PMS.Entities.csprojAssemblyReference.cache

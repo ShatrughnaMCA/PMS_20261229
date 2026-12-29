@@ -1,0 +1,373 @@
+﻿@model NST.Noida.ERP.PMS.Models.WorkSupplyOrderViewModel
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+
+@{
+    ViewBag.Title = "Work Supply Order";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .btn {
+        border-radius: 0 !important;
+        box-shadow: 0 4px 8px 0 rgb(0 0 0 / 20%), 0 6px 20px 0 rgb(0 0 0 / 19%);
+    }
+
+    .k-dropdown-wrap, .k-datepicker, .k-picker-wrap, .form-control {
+        border-radius: 0 !important;
+    }
+
+
+    label {
+        font-weight: bold !important;
+    }
+    .btn-success {
+        padding: 3px 35px;
+    }
+    /*.input-group-text {
+        padding: 0.15rem 0.75rem;
+        font-size: 14px;
+        background-color: #006cac;
+        color: #fff;
+        border: 1px solid #006cac;
+    }*/
+</style>
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">'
+        + '<li class="breadcrumb-item"><a href="/">Home</a></li>'
+        + '<li class="breadcrumb-item active"><a href="/Authority/Project/ManageWorkSupplyOrder">Manage Work/Supply Order</a></li>'
+        + '<li class="breadcrumb-item active"><a href="/Authority/Project/WorkSupplyOrder">Work/Supply Order</a></li>'
+        + '</ol>');
+</script>
+<form id="order-container" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-0 pl-0 pr-0 pt-2 pb-2" data-bind="text: _vvm.HeaderLabelText()">Work/Supply Order</h1>
+            </div>
+            <div class="col-md-4 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Order Type</div>
+                        </div>
+                        <input id="OrderTypeId" name="OrderTypeId" class="form-control rounded-0 setWidth" data-bind="kendoDropDownList: { data: _vvm.BondTypeDropDownList, dataTextField   :'Text', dataValueField  :'Value', value: _vvm.OrderVM().OrderTypeId}" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0 jumbotron">
+        <div class="row">
+            <input type="hidden" id="OrderId" name="OrderId" data-bind="value: _vvm.OrderVM().OrderId" />
+            <input type="hidden" id="OrderType" name="OrderType" data-bind="value: _vvm.OrderVM().OrderType" />
+            <input type="hidden" id="DepartmentId" name="DepartmentId" data-bind="value: _vvm.OrderVM().DepartmentId" />
+            <input type="hidden" id="PartyName" name="PartyName" data-bind="value: _vvm.OrderVM().PartyName" />
+            <input type="hidden" id="FinancialYearCode" name="FinancialYearCode" data-bind="value: _vvm.OrderVM().FinancialYearCode" />
+            <input type="hidden" id="StatusId" name="StatusId" data-bind="value: _vvm.OrderVM().StatusId" />
+            <input type="hidden" id="OrderCode" name="OrderCode" data-bind="value: _vvm.OrderVM().OrderCode" />
+            <input type="hidden" id="ApprovedBudget" name="ApprovedBudget" data-bind="value: _vvm.OrderVM().ApprovedBudget" />
+            <input type="hidden" id="IsActive" name="IsActive" data-bind="value: _vvm.OrderVM().IsActive" />
+            <input type="hidden" id="ActionType" name="ActionType" value="SAVEORDER" />
+        </div>
+        <div class="row m-0">
+            <div class="col-3" data-bind="visible: _vvm.ActionType() !='EDIT'">
+                <label class="required">Division</label>
+                <div class="k-content validate[required]" data-bind="value: _vvm.OrderVM().DivisionId">
+                    <input id="DivisionId" name="DivisionId" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.OrderVM().DivisionId" />
+                </div>
+            </div>
+            <div class="col-3" data-bind="visible: _vvm.ActionType()=='EDIT'">
+                <label>Division</label>
+                <input readonly id="Division" name="Division" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.OrderVM().Division" />
+            </div>
+            <div class="col-3" data-bind="visible: _vvm.ActionType() !='EDIT'">
+                <label class="">WorkCode</label>
+                <div class="k-content" data-bind="value: _vvm.OrderVM().WorkCodeId">
+                    <input id="WorkCodeId" name="WorkCodeId" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.OrderVM().WorkCodeId" />
+                </div>
+            </div>
+            <div class="col-3" data-bind="visible: _vvm.ActionType()=='EDIT'">
+                <label>WorkCode</label>
+                <input readonly id="WorkCode" name="WorkCode" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.OrderVM().WorkCode" />
+            </div>
+            <div class="col-6">
+                <label>WorkCode Description</label>
+                <input id="WorkCodeDescription" name="WorkCodeDescription" readonly class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.OrderVM().WorkCodeDescription" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-3" data-bind="">
+                <label>Budget Amount</label>
+                <input readonly id="RevisedBudget" name="RevisedBudget" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.OrderVM().RevisedBudget" />
+            </div>
+            <div class="col-3" data-bind="">
+                <label>Balance Amount</label>
+                <input readonly id="BalanceAmount" name="BalanceAmount" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.OrderVM().BalanceAmount" />
+            </div>
+            <div class="col-3" data-bind="">
+                <label>Estimated Balance</label>
+                <input readonly id="EstimatedBalance" name="EstimatedBalance" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.OrderVM().EstimatedBalance" />
+            </div>
+            <div class="col-3" data-bind="">
+                <label class="required">Order Financial Year</label>
+                <div class="validate[required]"data-bind="value: _vvm.OrderVM().OrderFYCode">
+                    <input id="FinancialYearDropDownList" name="OrderFYCode" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.OrderVM().OrderFYCode" />
+                </div>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-3" data-bind="">
+                <label class="required">Sanction By</label>
+                <div class="k-content validate[required]" data-bind="value: _vvm.OrderVM().SanctionBy">
+                    <input id="SanctionOfficerDropDownList" name="SanctionBy" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.OrderVM().SanctionBy" />
+                </div>
+            </div>
+            <div class="col-3" data-bind="">
+                <label class="required">Sanction Officer Name</label>
+                <input id="SanctionOfficer" name="SanctionOfficer" maxlength="100" class="form-control rounded-0 setWidth full-width validate[required]" data-bind="value: _vvm.OrderVM().SanctionOfficer" />
+            </div>
+            <div class="col-3" data-bind="">
+                <label class="required">Sanction Date</label>
+                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.OrderVM().SanctionDate">
+                    <input id="SanctionDate" name="SanctionDate" onchange="this.focus()" onkeydown="event.preventDefault()" class="full-width rounded-0 setWidth"
+                           data-bind="kendoDatePicker:{ value: _vvm.OrderVM().SanctionDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-3" data-bind="">
+                <label class="required">Order No</label>
+                <input type="number" id="OrderNo" name="OrderNo" min="1" max="999999" maxlength="6" class="form-control rounded-0 setWidth full-width validate[required]" data-bind="value: _vvm.OrderVM().OrderNo" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-3">
+                <label>E-Tender/Job/Ref No</label>
+                <input id="JobNo" name="JobNo" type="text" maxlength="20" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.OrderVM().JobNo" />
+            </div>
+            <div class="col-md-3">
+                <label class="required" data-bind="">Work/Supply Order Name</label>
+                <input readonly id="SupplyOrderName" name="SupplyOrderName" type="text" maxlength="100" class="form-control validate[required]" data-bind="value: _vvm.OrderVM().SupplyOrderName" />
+            </div>
+            <div class="col-md-6">
+                <label class="required">Work/Supply Description</label>
+                <input id="Description" name="Description" maxlength="200" type="text" class="form-control validate[required]" data-bind="value: _vvm.OrderVM().Description" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3">
+                <label class="required">Order Date</label>
+                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _vvm.OrderVM().OrderDate">
+                    <input id="OrderDate" name="OrderDate" onchange="this.focus()" onkeydown="event.preventDefault()" class="full-width rounded-0 setWidth"
+                           data-bind="kendoDatePicker:{ value: _vvm.OrderVM().OrderDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>Start Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input id="StartDate" name="StartDate" onchange="this.focus()" onkeydown="event.preventDefault()" class="full-width rounded-0 setWidth"
+                           data-bind="kendoDatePicker:{ value: _vvm.OrderVM().StartDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>End Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input id="EndDate" name="EndDate" onchange="this.focus()" onkeydown="event.preventDefault()" class="full-width rounded-0 setWidth"
+                           data-bind="kendoDatePicker:{ value: _vvm.OrderVM().EndDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>Completion Date</label>
+                <div class="k-content" data-provide="datepicker">
+                    <input id="CompletionDate" name="CompletionDate" onchange="this.focus()" onkeydown="event.preventDefault()" class="full-width rounded-0 setWidth"
+                           data-bind="kendoDatePicker:{ value: _vvm.OrderVM().CompletionDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-3">
+                <label class="required">Party/Contractor</label>
+                <div class="k-content validate[required]" data-bind="value: _vvm.OrderVM().PartyId">
+                    <input id="PartyId" name="PartyId" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.OrderVM().PartyId" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label>Party Code</label>
+                <input readonly id="PartyCode" name="PartyCode" type="text" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.OrderVM().PartyCode" />
+            </div>
+            <div class="col-md-3">
+                <label>Estimated Amount</label>
+                <input id="EstimatedAmount" name="EstimatedAmount" type="number" class="form-control text-right" data-bind="value: _vvm.OrderVM().EstimatedAmount" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Order Amount</label>
+                <input id="OrderAmount" name="OrderAmount" type="number" class="form-control text-right validate[required]" data-bind="value: _vvm.OrderVM().OrderAmount" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3">
+                <label class="required">Taxable Amount</label>
+                <input id="TaxableAmount" name="TaxableAmount" type="number" class="form-control text-right validate[required]" data-bind="value: _vvm.OrderVM().TaxableAmount" />
+            </div>
+            <div class="col-md-3">
+                <label>GST Amount</label>
+                <input id="GSTAmount" name="GSTAmount" type="number" class="form-control text-right validate[required]" data-bind="value: _vvm.OrderVM().GSTAmount" />
+            </div>
+            <div class="col-md-3">
+                <label>Variation Amount</label>
+                <input id="VariationAmount" name="VariationAmount" type="number" class="form-control text-right validate[required]" data-bind="value: _vvm.OrderVM().VariationAmount" />
+            </div>
+            <div class="col-md-3">
+                <label>Allowance</label>
+                <input id="Allowance" name="Allowance" type="number" class="form-control text-right" data-bind="value: _vvm.OrderVM().Allowance" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-3" data-bind="css: parseInt(_vvm.OrderVM().OrderTypeId())==7 ? '' : 'di-none'">
+                <label>EPF Amount</label>
+                <input id="EPFAmount" name="EPFAmount" type="number" class="form-control text-right" data-bind="value: _vvm.OrderVM().EPFAmount" />
+            </div>
+            <div class="col-md-3" data-bind="css: parseInt(_vvm.OrderVM().OrderTypeId())==7 ? '' : 'di-none'">
+                <label>ESI Amount</label>
+                <input id="ESIAmount" name="ESIAmount" type="number" class="form-control text-right" data-bind="value: _vvm.OrderVM().ESIAmount" />
+            </div>
+            <div class="col-md-3" data-bind="css: parseInt(_vvm.OrderVM().OrderTypeId())==7 ? '' : 'di-none'">
+                <label class="full-width ">Employer Commission</label>
+                <div class="input-group" style="width:35%; float:left;">
+                    <input id="txt-commission-rate" name="CommisionRate" type="number" class="form-control text-right" data-bind="value: _vvm.OrderVM().CommisionRate, event:{blur: _vvm.EmployerCommissionBlurEvent}" />
+                    <div class="input-group-addon">
+                        <span class="input-group-text rounded-0">%</span>
+                    </div>
+                </div>
+                <div class="input-group" style="width:60%; float:right;">
+                    <div class="input-group-addon">
+                        <span class="input-group-text rounded-0">Rs.</span>
+                    </div>
+                    <input id="txt-employer-commission" name="EmployerCommission" type="number" class="form-control text-right" data-bind="value: _vvm.OrderVM().EmployerCommission, event:{blur: _vvm.EmployerCommissionBlurEvent}" />
+                </div>
+            </div>
+            <div class="col-md-3" data-bind="css: parseInt(_vvm.OrderVM().OrderTypeId())!=7 ? '' : 'di-none'">
+                <label>Compensation</label>
+                <input id="Compensation" name="Compensation" type="number" class="form-control text-right" data-bind="value: _vvm.OrderVM().Compensation" />
+            </div>
+            <div class="col-md-3" data-bind="css: parseInt(_vvm.OrderVM().OrderTypeId())!=7 ? '' : 'di-none'">
+                <label>EMD Amount</label>
+                <input id="EMDAmount" name="EMDAmount" type="number" class="form-control text-right" data-bind="value: _vvm.OrderVM().EMDAmount" />
+            </div>
+            <div class="col-md-3" data-bind="css: parseInt(_vvm.OrderVM().OrderTypeId())!=7 ? '' : 'di-none'">
+                <label>Debit Adjustment</label>
+                <input id="DebitAdjustment" name="DebitAdjustment" type="number" class="form-control text-right" data-bind="value: _vvm.OrderVM().DebitAdjustment" />
+            </div>
+            <div class="col-md-3" data-bind="css: parseInt(_vvm.OrderVM().OrderTypeId())!=7 ? '' : 'di-none'">
+                <label>Credit Adjustment</label>
+                <input id="CreditAdjustment" name="CreditAdjustment" type="number" class="form-control text-right" data-bind="value: _vvm.OrderVM().CreditAdjustment" />
+            </div>
+            <div class="col-md-9" data-bind="css: parseInt(_vvm.OrderVM().OrderTypeId())!=7 ? '' : 'di-none'">
+                <label>Adjustment Remarks</label>
+                <input id="GrossAmount" name="AdjustmentRemark" type="text" maxlength="300" class="form-control rounded-0" data-bind="value: _vvm.OrderVM().AdjustmentRemark" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Gross Amount</label>
+                <input readonly id="GrossAmount" name="GrossAmount" type="number" class="form-control text-right validate[required]" data-bind="value: _vvm.OrderVM().GrossAmount" />
+            </div>
+        </div>
+        <div class="row m-0">
+            <div class="col-md-4">
+                <label class="required">Tender/Order Document</label>
+                <div class="k-content upload-cntrl">
+                    <label type="hidden" class="full-width" data-bind="" />
+                    <input type="file" accept=".pdf" id="TenderDocument" name="TenderDocument" Class="form-control full-width rounded-0 upload" />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="required">BOQ Document</label>
+                <div class="k-content upload-cntrl">
+                    <label type="hidden" class=" full-width" data-bind="" />
+                    <input type="file" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" id="BOQDocument" name="BOQDocument" Class="form-control full-width rounded-0 upload" />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="required">Bill Document</label>
+                <div class="k-content upload-cntrl validate[required]" data-bind="value: _vvm.IsOrderDocumentUploaded">
+                    <input type="file" accept=".pdf" id="OrderDocument" name="OrderDocument" Class="form-control full-width rounded-0 upload" data-bind="event:{change: _vvm.OrderDocumentChangeEvent}" />
+                </div>
+            </div>
+        </div>
+
+        <div class="row m-0 mt-3">
+            <div class="col-md-3">
+                <label class="required">Approver I</label>
+                <input id="ApproverI" name="ApproverI" type="text" class="form-control rounded-0 setWidth full-width validate[required]" data-bind="value: _vvm.OrderVM().ApproverI" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Approver II</label>
+                <input id="ApproverII" name="ApproverII" type="text" class="form-control rounded-0 setWidth full-width validate[required]" data-bind="value: _vvm.OrderVM().ApproverII" />
+            </div>
+            <div class="col-md-3">
+                <label class="required">Approver III</label>
+                <input id="ApproverIII" name="ApproverIII" type="text" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.OrderVM().ApproverIII" />
+            </div>
+            <div class="col-md-3">
+                <label class="required full-width">Send For Approval</label>
+                <div class="k-content validate[required]" data-bind="value: _vvm.OrderVM().ApproverId">
+                    <input id="ApproverId" name="ApproverId" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.OrderVM().ApproverId" />
+                </div>
+            </div>
+        </div>
+
+        <div class="row m-0 mt-3" style="padding-bottom: 15px;">
+            <div class="col-md-9">
+                <label class="full-width">GIS Url</label>
+                <input id="GISurl" name="GISurl" type="text" class="form-control rounded-0 setWidth full-width" data-bind="value: _vvm.OrderVM().GISurl" />
+            </div>
+            <div class="col-md-3">
+                <label style="visibility:hidden; margin-bottom:0;">Submit Button</label>
+                <input id="btn-submit-order" type="button" class="btn btn-submit btn-custom btn-success full-width text-uppercase" value="Submit" data-bind="click: _vvm.SaveWorkSupplyOrder" style="margin-top:0;"/>
+                @*<input id="btn-submit-order" type="button" class="btn btn-submit btn-custom btn-success full-width text-uppercase" value="Submit" data-bind="click: _vvm.ValidateWorkSupplyOrderLimit" style="margin-top:0;" />*@
+            </div>
+        </div>
+        <div class="row m-0">
+
+        </div>
+    </div>
+</form>
+
+<script src="~/Areas/Authority/Content/Script/WorkSupplyOrderKOVM.js"></script>
+<script>
+    SetMenuAsSelected("WorkSupplyOrder");
+     var _OrderId = '@ViewBag.OrderId';
+
+    var _vvm = new ContractBondVVM();
+    ko.applyBindings(_vvm, document.getElementById('order-container'));
+    $("#order-container").validationEngine('attach');//to do
+    _vvm.InitializeWorkSupplyOrderPage(_OrderId);
+
+    //$('#btn-submit-order').click(function () {
+    //    if (_vvm.ActionType() == "EDIT") {
+    //        _vvm.OrderVM().StatusId(1);
+    //    }
+    //    //SaveWorkSupplyOrderDetail();
+    //});
+
+    //function SaveWorkSupplyOrderDetail() {
+    //    var formData = new FormData($("#order-container").get(0));
+
+    //    if (formData != null) {
+    //        $.ajax({
+    //            url: '/Authority/Project/SaveWorkSupplyOrder',
+    //            type: "POST",
+    //            data: formData,
+    //            contentType: false,
+    //            enctype: 'multipart/form-data',
+    //            processData: false,
+    //            success: function (response) {
+    //                if (response != null && response != '') {
+    //                    //alertify.success("Work/Supply Order saved successfully.");
+    //                    alertify.alert('Work/Supply Order Info', 'Data saved successfully!', function () { window.location.reload(true); });
+    //                }
+    //            }
+    //        });
+    //    }
+    //}
+</script>
+

@@ -1,0 +1,514 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+@{
+    ViewBag.Title = "Project OverView";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var APIUrl = ViewBag.ApiUrl;
+    var _ProjectId = ViewBag.ProjectId;
+}
+<script src="~/Scripts/moment.js"></script>
+<style>
+    .k-datepicker, .k-picker-wrap, .k-dropdown, .k-dropdown-wrap {
+        border-radius: 0px !important;
+    }
+
+    .btn {
+        text-transform: uppercase !important;
+    }
+    .btn-custom {
+        border-radius: 0;
+        padding: 4px 35px;
+        color: #fff;
+        font-size: .8rem;
+        margin-top: 0px !important;
+    }
+    .k-grid{
+        overflow:auto !important;
+    }
+    
+    .lbl-project-name {
+        font-size: 1.1rem;
+        font-weight: 600 !important;
+        vertical-align: middle;
+        margin-bottom: 0px;
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0" id="breadCrumb">
+        <ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item active"><a href="/Project/Project/ProjectOverView">Project Overview</a></li>
+        </ol>
+    </div>
+</div>
+
+<div id="divProjectOverView" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block pb-1 pr-3">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2 pb-2" data-bind="">Project Overview</h1>
+            <div class="text-right d-inline-block float-right">
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row m-0 mt-2 pb-2">
+            <div class="col-md-12 p-0">
+                <h2 class="sub-title pb-1 text-uppercase ">Project Work Name</h2>
+            </div>
+            <div class="col-md-12 p-0">
+                <label class="bdr-btm-grey l-label d-block pb-1 full-width text-uppercase" data-bind="text: $root.ProjectOverviewVM().pro_Name()"></label>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 p-0">
+        <div class="row m-0">
+            <ul class="nav nav-tabs full-width tabs">
+                <li><a class="active show" data-toggle="tab" href="#projectDetails">Project Details</a></li>
+                <li><a data-toggle="tab" href="#statusNupdates">Status Updates</a></li>
+            </ul>
+        </div>
+        <div class="row m-0 mt-2 tab-content tab-contnt-bdr-tp">
+            <div class="hidden">
+                <input type="hidden" id="ParentIDOverview" value="" />
+                <input type="hidden" id="FolderName" value="Overview" />
+                <input type="hidden" id="hdnProjectId" name="hdnProjectId" value="@Session["ProjectId"]" />
+            </div>
+            <div id="projectDetails" class="tab-pane fade in active show full-width">
+                <div class="row m-0">
+                    <div class="col-md-12 p-0 mt-2 bdr-btm-green">
+                        <h2 class="sub-title pb-1 text-uppercase">Project Details</h2>
+                    </div>
+                </div>
+                <div class="row my-0  ">
+                    <div class="col-md-3">
+                        <label class="s-label font-weight-bold">Project Start Date</label>
+                        <label class="bdr-btm-grey l-label d-block pb-1 full-width label-value" data-bind="text:moment( $root.ProjectOverviewVM().pro_StartDate()).format('DD-MMM-YYYY'), style: { paddingTop: $root.ProjectOverviewVM().pro_StartDate() == null ? '20px' : '' }"></label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="s-label font-weight-bold">Project End Date</label>
+                        <label class="bdr-btm-grey l-label d-block pb-1 full-width label-value" data-bind="text: moment( $root.ProjectOverviewVM().pro_EndDate()).format('DD-MMM-YYYY'), style: { paddingTop: $root.ProjectOverviewVM().pro_EndDate() == null ? '20px' : '' }"></label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="s-label font-weight-bold">Department</label>
+                        <label class="bdr-btm-grey l-label d-block pb-1 full-width label-value" data-bind="text: $root.ProjectOverviewVM().pro_CategoryName, style: { paddingTop: $root.ProjectOverviewVM().pro_CategoryName() == null ? '20px' : '' }"></label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="s-label font-weight-bold">Division</label>
+                        <label class="bdr-btm-grey l-label d-block pb-1 full-width label-value" data-bind="text: $root.ProjectOverviewVM().WorkCircle, style: { paddingTop: $root.ProjectOverviewVM().WorkCircle() == null ? '20px' : '' }"></label>
+                    </div>
+                </div>
+                <div class="row my-0">
+                    <div class="col-md-3">
+                        <label class="s-label font-weight-bold">Project Type</label>
+                        <label class="bdr-btm-grey l-label d-block pb-1 full-width label-value" data-bind="text: $root.ProjectOverviewVM().pro_TypeName, style: { paddingTop: $root.ProjectOverviewVM().pro_TypeName() == null ? '20px' : '' }"></label>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="s-label font-weight-bold" data-bind="css: $root.ProjectOverviewVM().pro_Is_Village() == true ? 'di-none' : ''">Sector</label>
+                        <label class="s-label font-weight-bold" data-bind="css: $root.ProjectOverviewVM().pro_Is_Village() == false ? 'di-none' : ''">Village</label>
+                        <label id="villageId" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.ProjectOverviewVM().pro_Village_SectorName, style: { paddingTop: $root.ProjectOverviewVM().pro_Village_SectorName() == undefined ? '20px' : '' }" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="s-label font-weight-bold">Estimated Cost</label>
+                        <label class="bdr-btm-grey l-label d-block pb-1 full-width text-left label-value" data-bind="text: $root.ProjectOverviewVM().pro_EstimatedCost, style: { paddingTop: $root.ProjectOverviewVM().pro_EstimatedCost() == null ? '20px' : '' }"></label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="s-label font-weight-bold">Contract Bond Amount</label>
+                        <label class="bdr-btm-grey l-label d-block pb-1 full-width text-left label-value" data-bind="text: $root.ProjectOverviewVM().TranPro_ContractorBondAmount, style: { paddingTop: $root.ProjectOverviewVM().TranPro_ContractorBondAmount() == null ? '20px' : '' }"></label>
+                    </div>
+                </div>
+                <div class="row my-0">
+                    <div class="col-md-6">
+                        <label class="s-label font-weight-bold">Contractor Bond No</label>
+                        <label class="bdr-btm-grey l-label d-block pb-1 full-width label-value" data-bind="text: $root.ProjectOverviewVM().TranPro_CBNumber, style: { paddingTop: $root.ProjectOverviewVM().TranPro_CBNumber() == null ? '20px' : '' }"></label>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="s-label font-weight-bold">Contractor Name</label>
+                        <label class="bdr-btm-grey l-label d-block pb-1 full-width label-value" data-bind="text: $root.ProjectOverviewVM().con_Name, style: { paddingTop: $root.ProjectOverviewVM().con_Name() == null ? '20px' : '' }"></label>
+                    </div>
+                </div>
+
+                <div class="row m-0">
+                    <div class="col-md-12 p-0 mt-3 bdr-btm-green">
+                        <h2 class="sub-title text-uppercase">Over All Progress</h2>
+                    </div>
+                </div>
+                <div class="row my-0 mb-5">
+                    <div class="col-md-3">
+                        <label class="s-label font-weight-bold">Project Status</label>
+                        <label class="bdr-btm-grey l-label d-block pb-1 full-width text-left label-value" data-bind="text: $root.ProjectOverviewVM().config_MasterDataValue() == null ? 'Ongoing' : $root.ProjectOverviewVM().config_MasterDataValue"></label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="s-label font-weight-bold">Inspected Date</label>
+                        <label class="bdr-btm-grey l-label d-block pb-1 full-width text-left label-value" data-bind="text: $root.ProjectOverviewVM().InspectedDate() == null ? '' : moment( $root.ProjectOverviewVM().InspectedDate()).format('DD-MMM-YYYY')"></label>
+                    </div>
+                    <div class="col-md-4" data-bind="visible:$root.ProjectOverviewVM().imageName()!=undefined">
+                        <label class="s-label d-block font-weight-bold">Uploaded Image</label>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <a target="_blank" class="fa fa-eye" data-bind="attr: { href: '/UploadedFiles/Overview/' + $root.ProjectOverviewVM().pro_ProjectId() + '/' +  $root.ProjectOverviewVM().imageName() }, css: $root.ProjectOverviewVM().imageName() == null ? 'di-none' : ''"></a>
+                            </div>
+                            <div class="col-md-10">
+                                <span class="bdr-btm-grey l-label d-block pb-1 full-width text-left" data-bind="text:$root.ProjectOverviewVM().imageName, style: { paddingTop: $root.ProjectOverviewVM().imageName() == null ? '20px' : '' }"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="statusNupdates" class="tab-pane fade full-width">
+                <div class="row m-0">
+                    <div class="col-md-12 p-0 mt-3 bdr-btm-green">
+                        <h2 class="sub-title text-uppercase">Milestone's Task</h2>
+                    </div>
+                </div>
+                <div class="row" id="task-container">
+                    <div class="col-3">
+                        <label class="required">Milestone</label>
+                        <div class="validate[required]" data-bind="value: $root.OverviewStatusVM().mil_Id">
+                            <input class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: $root.MilestoneDropDownList, dataTextField :'mil_Name', dataValueField  :'mil_Id', value: _vvm.TaskVM().tas_mil_id, optionLabel : ' -- Select --'}" />
+                        </div>
+                    </div>
+                    <div class="col-9">
+                        <label class="required">Task Name</label>
+                        <input type="text" maxlength="100" class="form-control full-width rounded-0 mb-1  validate[maxSize[500]] " data-bind="value: _vvm.TaskVM().tas_Name" />
+                    </div>
+                    <div class="col-3">
+                        <label class="required">Task Assigned To</label>
+                        <div class="validate[required]" data-bind="value: _vvm.TaskVM().tas_AssignedTo">
+                            <input class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: $root.InspectionTeamDropDownList, dataTextField :'Text', dataValueField  :'Id', value: _vvm.TaskVM().tas_AssignedTo, optionLabel : ' -- Select --'}" />
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <label class="required">Start Date</label>
+                        <div class="validate[required]" data-provide="datepicker" data-bind=" attr: { id: 'tas_start_date'}">
+                            <input onchange="this.focus()" class="rounded-0 full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: _vvm.TaskVM().tas_PlannedStartDate,format: 'dd-MMM-yyyy' }" />
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <label class="required">End Date</label>
+                        <div class="validate[required]" data-provide="datepicker" data-bind="attr: { id: 'tas_end_date'}">
+                            <input onchange="this.focus()" class="rounded-0 full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: _vvm.TaskVM().tas_PlannedEndDate,format: 'dd-MMM-yyyy'}" />
+                        </div>
+                    </div>
+                    
+                    <div class="col-3 text-right">
+                        <label class="full-width" style="visibility:hidden;">Add Task</label>
+                        <input type="button" value="Add Task" class="btn btn-custom btn-submit btn-success btn-sm" data-bind="click : _vvm.SaveMilestoneTask" />
+                    </div>
+                </div>
+
+                <div class="row m-0 mt-3">
+                    <div class="col-md-12 p-0 mt-2 bdr-btm-green">
+                        <h2 class="sub-title text-uppercase">Task's Status Update</h2>
+                    </div>
+                </div>
+                <div class="row m-0">
+                    <form id="TaskOverviewForm" class="col-12 p-0" method="post" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-3">
+                                <label class="required">Milestone</label>
+                                <div class="validate[required]" data-bind="value: $root.OverviewStatusVM().mil_Id">
+                                    <input id="mil_Id" class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: $root.MilestoneDropDownList, dataTextField :'mil_Name', dataValueField  :'mil_Id', value: $root.OverviewStatusVM().mil_Id, optionLabel : ' -- Select --'}, event:{ change: _vvm.ReadOverviewStatusKendoGridData}" />
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <label>Task</label>
+                                <div class="" data-bind="value: $root.OverviewStatusVM().tas_Id">
+                                    <input id="tas_Id" class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: $root.TaskDropDownList, dataTextField :'tas_Name', dataValueField  :'tas_Id', value: $root.OverviewStatusVM().tas_Id, optionLabel : ' -- Select --'},event:{change: _vvm.TaskDropDownListChangeEvent}" />
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <label class="required">Completion (%)</label>
+                                <div class="validate[required]" data-bind="value: $root.OverviewStatusVM().CompletionPercentage">
+                                    <input id="CompletionPercentage" class="form-control full-width rounded-0 mb-1" type="text" data-bind="kendoDropDownList: { data: $root.WorkPercentageDropDownList, dataTextField :'Text', dataValueField  :'Id', value: $root.OverviewStatusVM().CompletionPercentage, optionLabel : ' -- Select --',enabled:$root.ReadOnlyCompletionPercentage}" />
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <label class="required">Current Status</label>
+                                <div class="validate[required]" data-bind="value: $root.OverviewStatusVM().CurrentStatusId">
+                                    <input id="CurrentStatusId" class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: $root.StatusDropDownList, dataTextField :'Text', dataValueField  :'Id', value: $root.OverviewStatusVM().CurrentStatusId, optionLabel : ' -- Select --'}" />
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <label class="required">Actual Start Date</label>
+                                <div class="k-content"  data-provide="datepicker">
+                                    <input id="tas_ActualStartDate" onchange="this.focus()" class="rounded-0 full-width" type="date" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: $root.OverviewStatusVM().tas_ActualStartDate,format: 'dd-MMM-yyyy' }" />
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <label class="required">Actual End Date</label>
+                                <div class="k-content" data-provide="datepicker">
+                                    <input id="tas_ActualEndDate" onchange="this.focus()" class="rounded-0 full-width" type="date" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: $root.OverviewStatusVM().tas_ActualEndDate,format: 'dd-MMM-yyyy' }" />
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <label class="required">Inspected By</label>
+                                <div class="validate[required]" data-bind="value: $root.OverviewStatusVM().InspectedBy">
+                                    <input id="InspectedBy" class="form-control full-width rounded-0 mb-1" type="text" data-bind="kendoDropDownList: { data: $root.InspectionTeamDropDownList, dataTextField :'Text', dataValueField  :'Id', value: $root.OverviewStatusVM().InspectedBy, optionLabel : ' -- Select --'}" />
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <label class="required">Inspected Date</label>
+                                <div class="validate[required]" data-bind="value: $root.OverviewStatusVM().InspectedDate()!=null ? moment($root.OverviewStatusVM().InspectedDate()).format('DD-MM-YYYY') : $root.OverviewStatusVM().InspectedDate(), attr: { id: 'inspectedDate'}">
+                                    <input id="InspectedDate" onchange="this.focus()" class="rounded-0 full-width" type="date" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: $root.OverviewStatusVM().InspectedDate,format: 'dd-MMM-yyyy' }" />
+                                </div>
+                            </div>
+
+                            <div class="col-9">
+                                <label>Remarks</label>
+                                <input id="ProDescription" type="text" maxlength="500" class="form-control full-width rounded-0 mb-1  validate[custom[onlyLetterWithSpCharAndSlash],maxSize[500]] " data-bind="value: $root.OverviewStatusVM().ProDescription" />
+                            </div>
+                            @*<div class="col-3">
+                                <label>Upload Image <small>(only jpg, jpeg & png)</small></label>
+                                <div class="k-content upload-cntrl">
+                                    <input type="file" id="statusFile" name="statusFile" Class="upload" data-bind="event:{change: $root.OverviewFileSelect}" />
+                                </div>
+                            </div>*@
+                            <div class="col-3 text-right">
+                                <label class="full-width" style="visibility:hidden;">update Task</label>
+                                <input type="button" value="Submit" class="btn btn-custom btn-submit btn-success btn-sm" data-bind="click : $root.SaveTaskOverviewStatus" />
+                            </div>
+                        </div>
+                        <div class="row mx-0 mt-3">
+                            
+                        </div>
+                    </form>
+                </div>
+
+
+                <div class="row m-0">
+                    <div class="col-12 p-0 bdr-btm-green">
+                        <div class="page-title d-block mt-3">
+                            <h2 class="sub-title text-uppercase">Milestone's Task Status and Updates</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row m-0">
+                    <div class="col-md-12 p-0">
+                        <form id="OverViewGridForm">
+                            <div class="k-content">
+                                <span id="ErrorMsg" class="float-right col-sm-3"></span>
+                                <div id="ProjectOverviewKendoGridData" class="col-md-12 p-0" data-bind="kendoGrid: {
+                                     data: $root.OverviewStatusKendoGridData,
+                                     columns: [
+                                     { field:'CreatedDate()', title: 'Created Date' },
+                                     { field:'mil_Name()', title: 'Milestone' },
+                                     { field:'tas_Name()', title: 'Task Name' },
+                                     { field:'config_MasterDataValue()', title: 'Current Status' },
+                                     { field:'ProDescription()', title: 'Remarks' },
+                                     @*{ field:'InspectedBy()', title: 'Inspected By' },*@
+                                     { field:'InspectedDate()', title: 'Inspected Date' },
+                                     { field:'CompletionPercentage()', title: 'Completion (%)' },
+                                     @*{ field:'imageName()', type: 'date' , title: 'Uploaded Images' },*@
+                                     { title:'Actions'}
+                                     ],
+                                     noRecords: { template: 'No Records Found.' },
+                                     rowTemplate: 'overviewTmpl' ,
+                                     useKOTemplates: true ,
+                                     scrollable: false,
+                                     filterable: true,
+                                     sortable: true,
+                                     resizable: true,
+                                     pageable: { pageSize: 5 } }">
+                                </div>
+                            </div>
+                            <script id="overviewTmpl" type="text/html">
+                                <tr>
+                                    <td>
+                                        <span data-bind="text:moment(CreatedDate()).format('DD-MMM-YYYY')"></span>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text:mil_Name()"></span>
+                                    </td>
+                                    <td>
+                                        <span data-bind="text:tas_Name()"></span>
+                                    </td>
+                                    <td>
+                                        <div class="validate[required]" data-bind=" visible: IsVisible,value: CurrentStatusId">
+                                            <input class="form-control full-width" type="text" data-bind="kendoDropDownList: { data: $root.StatusDropDownList, dataTextField :'Text', dataValueField  :'Id', value: CurrentStatusId, optionLabel : ' -- Select --'}" />
+                                        </div>
+                                        <span data-bind="text:config_MasterDataValue(), visible: !IsVisible()"></span>
+                                    </td>
+                                    <td>
+                                        <input maxlength="500" type="text" class="form-control full-width rounded-0 mb-1  validate[custom[onlyLetterWithSpCharAndSlash],maxSize[500]] " data-bind="value: ProDescription, visible: IsVisible" />
+                                        <span data-bind="text:ProDescription(), visible: !IsVisible()"></span>
+                                    </td>
+                                    @*<td>
+                                        <div class="validate[required]" data-bind=" visible: IsVisible,value: InspectedBy">
+                                            <input class="form-control full-width" type="text" data-bind="kendoDropDownList: { data: $root.InspectionTeamDropDownList, dataTextField :'config_MasterDataValue', dataValueField  :'config_Id', value: InspectedBy, optionLabel : ' -- Select --'}" />
+                                        </div>
+                                        <span data-bind="text:InspectedByName(), visible: !IsVisible()"></span>
+                                    </td>*@
+                                    <td>
+                                        <div class="validate[required]" data-bind=" visible: IsVisible,value: InspectedDate()!=null? moment(InspectedDate()).format('DD-MMM-YYYY'):InspectedDate()">
+                                            <input class="form-control full-width" onkeydown="event.preventDefault()" type="datetime" data-bind="kendoDatePicker: {value: InspectedDate,format: 'dd-MMM-yyyy'}" />
+                                        </div>
+                                        <span data-bind="text:InspectedDate()!=null? moment(InspectedDate()).format('DD-MMM-YYYY'):InspectedDate(), visible: !IsVisible()"></span>
+                                    </td>
+                                    <td>
+                                        <div class="validate[required]" data-bind="visible: IsVisible,value: CompletionPercentage">
+                                            <input class="form-control full-width" type="text" data-bind="kendoDropDownList: { data: $root.WorkPercentageDropDownList, dataTextField :'Text', dataValueField  :'Id', value: CompletionPercentage, optionLabel : ' -- Select --'}" />
+                                        </div>
+                                        <span data-bind="text:CompletionPercentage(), visible: !IsVisible()"></span>
+                                    </td>
+                                    @*<td>
+                                        <div class="k-content upload-cntrl" data-bind="visible: IsVisible">
+                                            <span data-bind="visible:false,text:imageName"></span>
+                                            <input type="file" Class="upload" data-bind="event:{change: $root.fileSelectGrid}, attr: { id: 'UploadOverviewImage_' + Status_Id(), name: 'UploadOverviewImage_' + Status_Id()}" />
+                                        </div>
+                                        <span data-bind="visible: imageName() !=null">
+                                            <span data-bind="visible: !IsVisible()">
+                                                <a target="_blank" class="fa fa-eye" data-bind="attr: { href:  imageName() }"></a>
+                                            </span>
+                                        </span>
+                                    </td>*@
+                                    <td class="action">
+                                        <a class="edit" data-icon="edit" data-bind="click:$root.EditOverviewKendoGridRow, visible: !IsVisible()"></a>
+                                        <a class="cancel" data-icon="cancel" data-bind="click:$root.CancelOverviewKendoGridRowEdit, visible: IsVisible"></a>
+                                    </td>
+                                </tr>
+
+                            </script>
+                        </form>
+                    </div>
+
+                </div>
+
+                <div class="col-12 text-center page-spacing mt-3">
+                    <div class="btn-wrap pb-5">
+                        <input type="button" value="Cancel" data-bind="click:$root.btnCancel" class="btn btn-custom btn-cancel btn-success" />
+                        <input type="submit" value="Save" data-bind="click:$root.btnSubmit" class="btn btn-custom btn-submit btn-success" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+</div>
+
+<script src="~/Areas/Authority/Content/Script/OverViewKOVM.js"></script>
+
+<script>
+    var OverView_Status = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeName.OverView_Status';
+    var projectImage = '@NST.Noida.ERP.PMS.Common.Constants.ImageType.Project';
+    var contractorImage = '@NST.Noida.ERP.PMS.Common.Constants.ImageType.Contractor';
+    var tenderImage = '@NST.Noida.ERP.PMS.Common.Constants.ImageType.Tender';
+    var extAppDocImage = '@NST.Noida.ERP.PMS.Common.Constants.ImageType.ExtAppDoc';
+    var projOverView='@NST.Noida.ERP.PMS.Common.Constants.ImageType.ProjOverView';
+    var projectStatus_Active = @NST.Noida.ERP.PMS.Common.Constants.StatusType.active;
+
+     var s_overview_inspectedby = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeName.AssignedTo';
+    var s_overview_completionpercentage = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeName.MIL_Completion_Percentage';
+
+    SetMenuAsSelected("Project");
+
+    var _vvm = new ProjectOverViewVVM();
+    var _ProjectId = @Session["ProjectId"];
+    var hdnprojectid = $("#hdnProjectId").val();
+
+    ko.cleanNode(document.getElementById("divProjectOverView"));
+    ko.applyBindings(_vvm, document.getElementById("divProjectOverView"));
+
+    _vvm.LoadProjectDetail(_ProjectId);
+
+    $(document).ready(function () {
+        $("#TaskOverviewForm").validationEngine({});
+
+        if (_ProjectId != '' || _ProjectId != 0 || _ProjectId != undefined) {
+            _vvm.ProjectInfoVM().pro_ProjectId(_ProjectId);
+            _vvm.OverviewStatusVM().pro_ProjectId(_ProjectId);
+            _vvm.ProjectOverviewVM().pro_ProjectId(_ProjectId);
+            _vvm.TaskVM().tas_pro_ProjectId(_ProjectId);
+
+            _vvm.GetProjectDetailsOverview(_ProjectId);
+            _vvm.BindProjectOverviewStatus(_ProjectId);
+            _vvm.BindMilestoneDropDownList(_ProjectId);
+            //gototab();
+        }
+    });
+    
+    //form Submit
+    //$("#TaskOverviewForm").submit(function (evt) {
+    //    evt.preventDefault();
+    //    var parentId = $("#ParentIDOverview").val();
+    //    var folderName = $("#FolderName").val();
+    //    var formData = new FormData(this);
+    //    formData.append("ParentId", parseInt(parentId));
+    //    formData.append("folderName", folderName.toString());
+    //    if (formData != null)
+    //    {
+    //        $.ajax({
+    //            url: "/Authority/Project/SaveProjectOverviewStatus",
+    //            type: "POST",
+    //            data: formData,
+    //            contentType: false,
+    //            enctype: 'multipart/form-data',
+    //            processData: false,
+    //            success: function (response) {
+    //                if (response != null && response != '') {
+
+    //                }
+    //                $("#UploadOverviewImage").val('');
+    //            }
+    //        });
+    //    }
+    //    return false;
+    //});
+
+    $("#OverViewGridForm").submit(function (evt) {
+        evt.preventDefault();
+        var parentId = $("#ParentIDOverview").val();
+        var folderName = $("#FolderName").val();
+        var formData = new FormData($(this)[0]);
+        formData.append("folderName", folderName.toString());
+        formData.append("ParentId", parseInt(parentId));
+        if (formData != null) {
+            $.ajax({
+                url: '@Url.Action("UploadDataFiles", "ManageGeneralData", new { Area = "General"})',
+                type: "POST",
+                data: formData,
+                contentType: false,
+                enctype: 'multipart/form-data',
+                processData: false,
+                success: function (response) {
+                    if (response != null && response != '') {
+                    }
+                }
+        });
+        }
+        return false;
+    });
+
+    var FunPercentageCheck = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];// Get ID
+            if (datename != '') {
+                var PercentageCheck = parseInt(jQuery("#PercentageCompletion_" + datename).val());
+                var abc = parseInt(field.val());
+
+            }
+        }
+    };
+
+    function gototab() {
+        debugger;
+        var tabid = _vvm.tabid();
+        if (tabid == "1") {
+            $('.nav-tabs a[href="#statusNupdates"]').addClass('active show');
+            $('.nav-tabs a[href="#projectDetails"]').removeClass('active show');
+            $('.nav-tabs a[href="#statusNupdates"]').attr('data-toggle', "tab");
+            $('.nav-tabs a[href="#projectDetails"]').attr('data-toggle', "");
+            $('#statusNupdates').addClass('tab - pane fade active show');
+            $('#projectDetails').removeClass('active show');
+        }
+
+    }
+</script>

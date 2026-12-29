@@ -1,0 +1,737 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+
+@{
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var projectType = ViewBag.ProjectType;
+    var APIUrl = ViewBag.ApiUrl;
+    //var APIUrl = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["ApiUrl"]) ? ConfigurationManager.AppSettings["ApiUrl"] : string.Empty;
+    var menuID = MenuMaster.ProjectMilestone;
+    var IsEditUpdate = false; var loginUserId = 0; var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+<script src="~/Areas/Authority/Content/Script/ProjectMilestoneKOVM.js"></script>
+<script src="~/Areas/Authority/Content/Script/ProjectMilestoneTasksKOVM.js"></script>
+
+<style>
+    .milestonetasks {
+        padding: 10px;
+    }
+    /*.k-calendar-container.k-group {
+        position: absolute !important;
+        bottom: 10px !important;
+        z-index: 1000;
+        height:auto !important;
+    }
+    .k-calendar-container {
+        position: absolute !important;
+        bottom: 10px !important;
+        z-index: 1000;
+        height: auto !important;
+    }*/
+    table[role="grid"] .k-widget.k-dropdown.k-header.rounded-0.full-width, table[role="grid"] tbody[role="rowgroup"] tr td:first-child, table[role="grid"] thead.k-grid-header tr th:first-child, th.k-header.k-with-icon.k-filterable:first-child {
+        min-width: 10px !important;
+    }
+
+
+    .ajs-ok {
+        background-color: #7dc34a !important;
+        color: white !important;
+    }
+
+    .ajs-cancel {
+        background-color: #9b9b9b !important;
+        color: white !important;
+    }
+
+    .RelativePos {
+        position: relative;
+        bottom: 5px;
+    }
+
+    .handCursor {
+        cursor: pointer;
+    }
+</style>
+<div class="row m-0">
+    <div id="" class="col-12">
+        <div class="d-block bdr-btm-green pb-1 pr-3">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">MANAGE MILESTONE</h2>
+        </div>
+    </div>
+</div>
+<div id="PartialView" class="col-12 px-0 mb-4">
+    @Html.Partial("~/Areas/General/Views/Shared/ProjectPMS_PartialView.cshtml")
+</div>
+<div class="row m-0">
+    <div id="MilestoneHeader" class="col-12">
+        <div class="d-block pb-1 pr-3">
+            <div class="text-right d-inline-block float-right">
+                <span href="#" data-icon="" data-toggle="tooltip" title="Add Milestone" class="" data-bind="click : $root.addNewMilestone"><i class="fa fa-plus-circle text-custom"></i>&nbsp;Add Milestone</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="ProjectMilestoneView">
+    <form id="milestoneForm">
+        <input type="hidden" id="ParentID_Milestone" data-bind="value:projectId" />
+        <input type="hidden" id="MileTaskFolderName" value="MilestoneTasks" />
+        <div class="row mx-0">
+            <div class="col-12 mb-3">
+
+                <div class="k-content">
+                    <span id="ErrorMsg" class="float-right col-sm-3"></span>
+                    <div class="custom-grid" id="grid" data-bind="kendoGrid: {
+                         data : $root.projectMilestones,
+                         columns :[
+                         { title: ' ', width: '2%'},
+                        { field: 'mil_Name()', title: 'Milestone Name', width: '18%'},
+                        { field: 'mil_StartDate()', title: 'Date of Start', width: '18%'},
+                        { field: 'mil_EndDate()', title: 'Date of Completion', width: '16%'},
+                        { field :'mil_ActualWorkPercentage()',title: '% of Total Work', width: '16%'},
+                        { field :'WorkPercentageAfterVariation()',title: '% of Total Work after Variation', width: '16%'},
+                        { title: 'Action', width: '16%'}
+                        ],
+                        noRecords: {
+                        template: 'No Records Found.'
+                        },
+                        rowTemplate: 'rowTmpl',
+                        useKOTemplates: true ,
+                        scrollable: false,
+                        filterable: true,
+                        sortable: true,
+                        pageable: { pageSize: 5 } }">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 text-center page-spacing">
+            <div class="btn-wrap pb-3">
+                <input data-bind="click:$root.btnCancel" type="submit" value="Cancel" class="btn btn-custom btn-cancel" />
+                @*<input data-bind="click : $root.sendData" type="submit" value="Submit" class="btn btn-custom btn-submit" />*@
+                @*<input type="button" id="btnSendForApprovalMileStone" data-toggle="modal" data-target="#SelectMileStoneApproverPopUp" value="Submit" class="btn btn-custom btn-submit" />*@
+                <input type="button" id="btnSaveAsDraftMileStone" value="Save as Draft" class="btn btn-custom btn-submit" data-bind="click : $root.SaveAsDraft" />
+                <input type="button" id="btnSendForApprovalMileStone" data-toggle="modal" data-target="#SelectMileStoneApproverPopUp" value="Submit" class="btn btn-custom btn-submit" />
+                <input type="button" id="btnApprovedMileStone" value="Approve" class="btn btn-custom btn-submit" data-bind="click : $root.ApproveMileStone" />
+                <input type="button" id="btnRejectMileStone" value="Reject" class="btn btn-custom btn-submit" data-bind="click : $root.RejectedMileStone" />
+            </div>
+        </div>
+    </form>
+
+    <div class="row">
+        <div class="col-sm-8 col-sm-offset-4">
+            <div class="modal fade" id="TentativeVariationPopUp" role="dialog">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="modal-dialog modal-md">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h4 class="modal-title">Tentative Variation</h4>
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                </div>
+                                <form id="TentativeVariation">
+                                    <input type="hidden" id="ParentIDTentative" value="" />
+                                    <input type="hidden" id="TentativeFolderName" value="TentativeVariation" />
+                                    <div class="modal-body" style="overflow: auto;">
+                                        <div class="forms">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+
+                                                    <div class="col-6">
+                                                        <label class="s-label d-block font-weight-bold">File Upload <small>(*Only excel)</small></label>
+                                                        <div class="k-content upload-cntrl">
+                                                            <span data-bind="visible:false,text:$root.TentativeVariationVM().TentativeExcelFileName"></span>
+                                                            <input type="file" accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" id="" name="" Class="upload" data-bind="event:{change: $root.fileSelect}, attr: { id: 'UploadFileTentative', name: 'UploadFileTentative'}" />
+                                                        </div>
+                                                        <span data-bind="visible:$root.TentativeVariationVM().TentativeExcelFileName()!=null">
+                                                            <a data-bind="attr: { href: '/UploadedFiles/TentativeVariation/' + $root.TentativeVariationVM().MilestoneId() + '/' + $root.TentativeVariationVM().TentativeExcelFileName() }, text: $root.TentativeVariationVM().TentativeExcelFileName()" target="_blank"></a>
+                                                        </span>
+                                                    </div>
+                                                    <div class="col-6">
+                                                        <label>CB/Tendered Amount(in Rs.)</label>
+                                                        <input maxlength="15" type="text" readonly class="form-control rounded-0 mb-1 validate[custom[price], maxSize[15]]" data-bind="value:milestoneVM.TentativeVariationVM().NewCB_TenderAmount" />
+                                                    </div>
+                                                    <div class="col-6">
+                                                        <label>New CB Amount(in Rs.)</label>
+                                                        <input maxlength="15" type="text" class="form-control rounded-0 mb-1" data-bind="value:milestoneVM.TentativeVariationVM().NewCBAmount, css: (parseFloat(milestoneVM.TentativeVariationVM().NewCBAmount()) > parseFloat(milestoneVM.EstimatedTenderAmount())) ? 'validate[required, custom[price], custom[LessThanMil]]' : 'validate[required, custom[price]]'" />
+                                                    </div>
+                                                    <div class="col-6">
+                                                        <label data-bind="css: milestoneVM.TentativeVariationVM().IsAboveTenderAmt() == true ? '' : 'di-none'">Above CB Amount(in %)</label>
+                                                        <label data-bind="css: milestoneVM.TentativeVariationVM().IsAboveTenderAmt() == false ? '' : 'di-none'">Below CB Amount(in %)</label>
+                                                        <input maxlength="15" type="text" readonly class="form-control rounded-0 mb-1 validate[custom[price], maxSize[15]]" data-bind="value:milestoneVM.TentativeVariationVM().AboveBelowCBAmt" />
+                                                    </div>
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row mx-0 mt-3">
+                                            <div class="col-12 text-center page-spacing">
+                                                <div class="btn-wrap pb-3">
+                                                    <input type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" />
+                                                    <input type="button" id="btnTentativeMilestoneSave" value="Save" class="btn btn-custom btn-submit" data-bind="click : milestoneVM.SaveTentativeVariation" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-8 col-sm-offset-4">
+            <div class="modal fade" id="SelectMileStoneApproverPopUp" role="dialog">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="modal-dialog modal-md">
+                            <form class="ApproverListApprove">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h4 class="modal-title">Select Approver</h4>
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    </div>
+                                    <div class="modal-body" style="overflow: auto;">
+                                        <div class="forms">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <label class="required">Approver List</label>
+                                                    <div class="full-width validate[required]" data-bind="value: $root.pimsUserId">
+                                                        <input class="form-control full-width rounded-0 mb-1" type="text" data-bind="kendoDropDownList: { data: $root.pimsUsers, dataTextField :'text', dataValueField  :'id', value: $root.pimsUserId, optionLabel : ' -- Select --'}" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row mx-0 mt-3">
+                                            <div class="col-12 text-center page-spacing">
+                                                <div class="btn-wrap pb-3">
+                                                    <input type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" />
+                                                    <input type="button" id="btnProjectMilestoneSave" value="Save" class="btn btn-custom btn-submit" data-bind="click : milestoneVM.sendData" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ApprovedPopUpMileStone" role="dialog">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <label>Remark</label>
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+                        <div class="modal-body" style="overflow: auto;">
+                            <div class="forms">
+                                <div class="row">
+                                    <div class="col-sm-12">
+
+
+                                        <textarea class="form-control closure-txtarea rounded-0 mb-2 validate[required,maxSize[500]" data-bind="value: milestoneVM.Remark"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mx-0 mt-3">
+                                <div class="col-12 text-center page-spacing">
+                                    <div class="btn-wrap pb-3">
+                                        <input type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" />
+                                        <input type="button" value="Save" class="btn btn-custom btn-submit" data-bind="click:$root.saveMileStoneRemark" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mx-0 mt-3">
+                                <div class="col-12 text-center page-spacing">
+                                    <a href="" data-toggle="modal" data-target="#AllRemarksPopUpMileStone">View Previous Remarks</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="AllRemarksPopUpMileStone" role="dialog">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1>Previous Remark</h1>
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+                        <div class="modal-body" style="overflow: auto;">
+
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    @*@{ Html.RenderPartial("_AllProjectRemarks");}*@
+
+                                    <div class="col-md-12 my-3">
+                                        @(Html.Kendo().Grid<ApprovedRejectCommentVM>()
+                                                            .Name("gridRemarksDataMileStone")
+                                                            .Columns(columns =>
+                                                            {
+                                                                columns.Bound(c => c.Remark).Width(120).Title("Remark").Filterable(true);
+                                                                columns.Bound(c => c.ApproveDate).Width(110).Title("Date").ClientTemplate("#= kendo.toString(ApproveDate==null?'':ApproveDate, \"dd-MMM-yyyy\") #");
+                                                            })
+                                                            .Pageable(pageable =>
+                                                            {
+                                                                pageable.Refresh(true);
+                                                                pageable.PageSizes(new[] { 10, 20, 50, 100 });
+                                                                pageable.Messages(messages => messages.Empty("No data found"));
+                                                            })
+                                                            .Sortable()
+                                                            .Scrollable()
+                                                            .Filterable(f => f.Operators(o => o.ForString(fs =>
+                                                            {
+                                                                fs.Clear().Contains("Contains");
+                                                                fs.DoesNotContain("Does not contain");
+                                                                fs.IsEqualTo("Is Equal to");
+                                                                fs.IsNotEqualTo("Not equal to");
+                                                                fs.StartsWith("Starts with");
+                                                                fs.EndsWith("Ends with");
+                                                            })))
+                                                            .Resizable(resize => resize.Columns(true))
+                                                            .HtmlAttributes(new { style = "height:405px;" })
+                                                            .DataSource(dataSource => dataSource
+                                                            .WebApi()
+                                                            .ServerOperation(true)
+                                                            .PageSize(10)
+                                                            .ServerOperation(false)
+                                                            .Model(model =>
+                                                            {
+                                                                model.Id(p => p.ApproveLog_Id);
+                                                            })
+                                                            .Read(read => read.Url(APIUrl + "/Project/ApproveRejectComments").Data("ProjectIdWiseRemark")
+
+                                                                //.Data("AdditionalValue")
+                                                                .Type(HttpVerbs.Get)
+                                                                                                                                         ))
+                                        )
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script id="rowTmpl" type="text/html">
+    <tr>
+        <td>
+
+            <span data-bind="visible:ProjectTasks().length > 0">
+                <i class="fa" data-bind="click:$root.TaskCollapsed,css:{'fa-plus-square':IsTaskCollapsable()==true,'fa-minus-square':IsTaskCollapsable()==false}"></i>
+            </span>
+
+            <i data-bind="visible:ProjectTasks().length == 0" class="fa fa-circle "></i>
+        </td>
+        <td>
+            <div>
+                <input class="rounded-0 full-width" type="text"
+                       data-bind="value:mil_Name, visible: mil_IsDone, css:{ 'validate[required,custom[onlyLetterNumberSp], maxSize[100],funcCall[checkduplicate[$this.id]]]': mil_IsDone()==true }" />
+
+                <span data-bind="text:mil_Name, visible : !mil_IsDone()"></span>
+            </div>
+        </td>
+        <td>
+            <div data-bind="value: mil_StartDate()!=null? moment(mil_StartDate()).format('DD-MM-YYYY'):mil_StartDate(), attr: { id: 'StartDate_' + mil_index() }, visible:mil_IsDone, css : {'validate[required,custom[date],funcCall[checkDatesMile[$this.id]]]' : mil_IsDone()==true}">
+                <input onchange="this.focus()" class="rounded-0  dateFocus" type="text"
+                       onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: mil_StartDate, format: 'dd-MMM-yyyy'}" />
+            </div>
+            <span data-bind="if:mil_StartDate()!=null">
+                <label data-bind="visible:mil_IsDone()!=true,text:moment(mil_StartDate()).format('DD-MMM-YYYY')"></label>
+            </span>
+        </td>
+        <td>
+            <div data-bind="value:mil_EndDate()!=null? moment(mil_EndDate()).format('DD-MM-YYYY'):mil_EndDate(), attr: { id: 'EndDate_' + mil_index() }, visible:mil_IsDone, css : {'validate[required,custom[date],funcCall[checkEndDateMile[$this.id]]]' : mil_IsDone()==true}">
+                <input onchange="this.focus()" class="rounded-0 dateFocus" type="text"
+                       onkeydown="event.preventDefault()" data-bind="kendoDatePicker: { value: mil_EndDate, format: 'dd-MMM-yyyy' } " />
+            </div>
+            <span data-bind="if:mil_EndDate()!=null">
+                <label data-bind="visible:mil_IsDone()!=true,text:moment(mil_EndDate()).format('DD-MMM-YYYY')"></label>
+            </span>
+        </td>
+        <td>
+            <div data-bind="visible: mil_IsDone, value: mil_ActualWorkPercentage, attr: { id: 'mileStone_' + mil_index() }, css : {'validate[required, funcCall[callfunction[$this.id]]]' : mil_IsDone()==true}">
+                <input id="actualValid" class="form-control rounded-0 full-width" type="text" data-bind="kendoDropDownList: { data: $root.mil_workPercentageDropDown, dataTextField: 'Text', dataValueField: 'Text', value: mil_ActualWorkPercentage, optionLabel : 'Choose...', enabled: mil_IsDone}" />    @*, event:{ change: $root.CatchChangeInTotal}*@
+            </div>
+            <span data-bind="text: mil_ActualWorkPercentage, visible: !mil_IsDone()"></span>
+        </td>
+        <td>
+            <span data-bind="text: WorkPercentageAfterVariation"></span>
+        </td>
+        <td class="action">
+
+            <span data-icon="edit" class="edit handCursor" data-bind="click:$root.editMilestone,visible : !mil_IsDone()"></span>
+            <i data-icon="clear" class="clear handCursor" data-bind="click:$root.deleteMilestone, visible : !mil_IsDone() && mil_Id"></i>
+            <i data-icon="cancel" class="handCursor" data-bind="click:$root.cancelMilestone, visible: mil_IsDone() && mil_Id"></i>
+            @*<i data-icon="clear" class="clear" data-bind="click:$root.deleteMilestone, visible: !mil_Id()"></i>*@
+            <i data-icon="clear" class="clear handCursor" data-bind="click:$root.deleteMilestone, visible: !mil_Id()"></i>
+            <i style="position:relative;bottom:6px;vertical-align: initial !important;"
+               data-toggle="tooltip" title="Add tasks" class="fa fa-plus-circle text-custom handCursor"
+               data-bind="click:projectMilestoneTasksKOVM.addMilestoneTask">Add Task</i>
+            <span data-bind="if: WorkPercentageAfterVariation() != 100">
+                <span class="fa fa-plus-circle text-custom RelativePos handCursor" title="Tentative Variation"
+                      data-bind="click:$root.OpenPopuUpTentativeVariation, visible: mil_Id() != undefined && !mil_IsDone()">Add Variation</span>
+            </span>
+        </td>
+
+    </tr>
+    <tr data-bind="visible:ProjectTasks().length > 0 && IsTaskCollapsable()==false">
+        <td colspan="6">
+            <table role="grid" class="milestonetasks">
+                <thead class="k-grid-header" role="rowgroup">
+                    <tr role="row">
+                        <th class="k-header k-with-icon k-filterable">Task</th>
+                        <th class="k-header k-with-icon k-filterable">Planned Start Date</th>
+                        <th class="k-header k-with-icon k-filterable">Planned End Date</th>
+                        <th class="k-header k-with-icon k-filterable">Assigned To</th>
+                        <th class="k-header k-with-icon k-filterable">Task Status</th>
+                        <th class="k-header k-with-icon k-filterable">Uploaded Image <small>(only pdf)</small></th>
+                        <th class="k-header k-with-icon k-filterable">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody role="rowgroup" data-bind="foreach: ProjectTasks">
+                    <tr data-bind="visible:data_Type()!='deleted'">
+                        <td>
+                            <input class="rounded-0 full-width" type="text" data-bind="value:tas_Name, visible: IsVisible, attr: { id: 'taskName_' + tas_index() },css:{ 'validate[required, maxSize[50],funcCall[checkduplicate_task[taskName]]]': IsVisible() } ">
+                            <span data-bind="text:tas_Name(), visible : !IsVisible()"></span>
+                        </td>
+                        <td>
+                            <div class="" data-bind="value: tas_PlannedStartDate()!=null? moment(tas_PlannedStartDate()).format('DD-MM-YYYY'):tas_PlannedStartDate(), attr: { id: 'plannedStartDate_' + tas_index() + '_' + tas_mil_id() }, visible:IsVisible,css:{'validate[required,custom[date],funcCall[checkTaskDateRange_Start[plannedEndDate]],funcCall[checkDateRangeWithMile_start[plannedEndDate]]]':IsVisible()==true}">
+                                @*<div class="validate[required,custom[date],funcCall[checkDateRange[plannedEndDate]]]" data-bind="value: tas_PlannedStartDate()!=null? moment(tas_PlannedStartDate()).format('DD-MM-YYYY'):tas_PlannedStartDate(), attr: { id: 'plannedStartDate_' + tas_index() }, visible:IsVisible">*@
+                                <input onchange="this.focus()" class="rounded-0 full-width" type="date" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: tas_PlannedStartDate,format: 'dd-MMM-yyyy' }" />
+                            </div>
+                            <span data-bind="if:tas_PlannedStartDate()!=null">
+                                <label data-bind="visible:IsVisible()!=true,text:moment(tas_PlannedStartDate()).format('DD-MMM-YYYY')"></label>
+                            </span>
+                        </td>
+                        <td>
+
+                            @*<div class="validate[required,custom[date],funcCall[checkTaskDateRangeOnly_End[plannedStartDate]]]" data-bind="value:tas_PlannedEndDate()!=null? moment(tas_PlannedEndDate()).format('DD-MM-YYYY'):tas_PlannedEndDate(), attr: { id: 'plannedEndDate_' + tas_index()  }, visible:IsVisible">*@
+                            @*<div class="validate[required,custom[date]]" data-bind="value:tas_PlannedEndDate()!=null? moment(tas_PlannedEndDate()).format('DD-MM-YYYY'):tas_PlannedEndDate(), attr: { id: 'plannedEndDate_' + tas_index()  }, visible:IsVisible,, css : {'validate[required,custom[date],funcCall[checkEndDateMile[$this.id]]]' : IsVisible()==true">*@
+                            <div class="" data-bind="value:tas_PlannedEndDate()!=null? moment(tas_PlannedEndDate()).format('DD-MM-YYYY'):tas_PlannedEndDate(),css:{'validate[required,custom[date],funcCall[checkTaskDateRange_End[plannedStartDate]],funcCall[checkDateRangeWithMile_end[plannedStartDate]]]':IsVisible()==true}, attr: { id: 'plannedEndDate_' + tas_index() + '_' + tas_mil_id() }, visible:IsVisible">
+
+                                <input onchange="this.focus()" class="rounded-0 full-width" type="date" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: tas_PlannedEndDate,format: 'dd-MMM-yyyy'}" />
+                            </div>
+                            <span data-bind="if:tas_PlannedEndDate()!=null">
+                                <label data-bind="visible:IsVisible()!=true,text:moment(tas_PlannedEndDate()).format('DD-MMM-YYYY')"></label>
+                            </span>
+                        </td>
+                        @*<td>
+            <div class="validate[required]" data-bind="visible: IsVisible, value: tas_AssignedTo">
+                <input class="form-control rounded-0 full-width" type="text" data-bind="kendoDropDownList: { data: milestoneVM.ProjectTaskAssignedTo(), dataTextField: 'Text', dataValueField: 'Value', value: tas_AssignedTo, optionLabel:'select assigned to', enabled:IsVisible}, visible: !IsVisible()" />
+            </div>
+            <span data-bind="text: tas_assignedTo_name(), visible: !IsVisible()"></span>
+        </td>*@
+                       
+                        <td>
+                            <input class="rounded-0 full-width" type="text" data-bind="value:tas_AssignedTo, visible: IsVisible(),,css:{ 'validate[required, maxSize[50]]': IsVisible() } ">
+                            <span data-bind="text:tas_assignedTo_name(), visible : !IsVisible()"></span>  @**@
+                        </td>
+                        <td>
+                            <div class="validate[required]" data-bind="visible: IsVisible, value: tas_Status">
+                                <input class="full-width" type="text" data-bind="kendoDropDownList: { data: milestoneVM.taskStatus(), dataTextField: 'Text', dataValueField: 'Value', value: tas_Status, optionLabel:'select status', enabled:IsVisible}, visible: !IsVisible()" />
+                            </div>
+                            <span data-bind="text: tas_status_name(), visible: !IsVisible()"></span>
+                        </td>
+                        <td>
+                            <div class="k-content upload-cntrl" data-bind="visible: IsVisible">
+                                <span data-bind="visible:false,text:tas_Image"></span>
+                                <input type="file" accept=".pdf" id="" name="" Class="upload" data-bind="event:{change: $root.fileSelectGrid}, attr: { id: 'UploadTaskImage'+ tas_index() + '_' + tas_mil_id(), name: 'UploadTaskImage'+ tas_index() + '_' + tas_mil_id()}" />
+                            </div>
+                            <center>
+                                <span data-bind="visible: !IsVisible() &&  tas_Image()!=null">
+                                    <a data-bind="attr: { href: '/UploadedFiles/MilestoneTasks/' + tas_pro_ProjectId() + '/' + tas_Image() }" target="_blank">
+                                        <i class="popup-btn pdf-icon"></i>
+                                    </a>
+                                </span>
+                                <span data-bind="visible: !IsVisible() &&  tas_Image()==null">
+                                    --
+                                </span>
+                            </center>
+                        </td>
+                        <td class="action">
+                            <i class="edit" data-icon="edit" data-bind="visible:IsVisible()!=true,click:projectMilestoneTasksKOVM.savetask,style: { pointerEvents: tas_Status()!=3 ? 'auto' : 'none'},css: { edit: tas_Status()!=3}"></i>
+                            <i class="clear" data-icon="clear" data-bind="visible:IsVisible()!=true,click:projectMilestoneTasksKOVM.removeMilestoneTask,style: { pointerEvents: tas_Status()!=3 ? 'auto' : 'none'},css: { clear: tas_Status()!=3}"></i>
+                            <span data-bind="visible:data_Type()!='created'">
+                                <i class="" data-icon="cancel" data-bind="visible:IsVisible()==true,click:projectMilestoneTasksKOVM.removeMilestoneTask"></i>
+                            </span>
+                            <i class="clear" data-icon="clear" data-bind="visible:(data_Type()=='created' && IsVisible()==true),click:projectMilestoneTasksKOVM.removeMilestoneTask"></i>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </td>
+
+    </tr>
+
+</script>
+<script>
+      var assignedTo_MasterType = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeName.AssignedTo';
+</script>
+
+<script>
+
+    var projectMilestoneTasksKOVM = new ProjectMilestoneTasksKOVM();
+
+    $(document).ready(function () {
+        $("#gridRemarksDataMileStone").data("kendoGrid").wrapper.find(".k-grid-header-wrap").off("scroll.kendoGrid");
+        $("#milestoneForm").validationEngine('attach');
+        $("#TentativeVariation").validationEngine('attach');
+
+        $(".ApproverListApprove").validationEngine({});
+
+        projectId = $("#hdnProjectId").val();
+        milestoneVM.projectId($("#hdnProjectId").val());
+        if (projectId != undefined && projectId != 0) {
+            milestoneVM.load_ProjectMilestoneData(projectId);
+        }
+        else {
+            milestoneVM.projectMilestones([]);
+        }
+        MoveToFirstPage('grid');
+
+        // 22 jan 2019
+        var _UserID = LoggedIn_userId != null && LoggedIn_userId != '' ? parseInt(LoggedIn_userId) : 0;
+        if (_UserID > 0) {
+            milestoneVM.getPimsUsersData(_UserID, _appid);
+        }// 22 jan 2019
+    });
+
+     $(function () {
+         $("#btnSendForApprovalMileStone").click(function () {
+            var mycodition = true; var roleType = '@RoleType';
+            var vglobalCreateBy = $("#hdnCreatedBy").val();
+            var vgloablLoginUserId = gloablLoginUserId;
+            if (roleType == 'A') {
+                if (vglobalCreateBy == vgloablLoginUserId)
+                {
+                    $("#SelectMileStoneApproverPopUp").modal('hide');
+                    milestoneVM.ApprovedBy(vgloablLoginUserId);
+                    milestoneVM.SubmitByAdmin();
+                    return false;
+                }
+                else
+                {
+                    $("#SelectMileStoneApproverPopUp").modal('show');
+                    return false;
+                }
+            }
+            else {
+                $("#SelectMileStoneApproverPopUp").modal('show');
+                return false;
+            }
+        });
+    });
+
+    var milestoneHeadVM = new MilestoneHeaderVM();
+
+    ko.cleanNode(document.getElementById('MilestoneHeader'));
+    ko.applyBindings(milestoneHeadVM, document.getElementById('MilestoneHeader'));
+
+    var milestoneVM = new MilestoneViewModel();
+    ko.cleanNode(document.getElementById('ProjectMilestoneView'));
+    ko.applyBindings(milestoneVM, document.getElementById('ProjectMilestoneView'));
+
+    var checkEndDateMile = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];// Get ID
+            if (datename != '') {
+                var MileStartDate = ConvertToDate(jQuery("#StartDate_" + datename).val());
+                var MileEndDate = ConvertToDate(field.val());
+
+                var pro_Start_Date = projectPMSPartialKOVM.pro_StartDate();
+                var pro_End_Date = projectPMSPartialKOVM.pro_EndDate();
+
+                var _MileEndDate = moment(MileEndDate, "YYYY-MM-DD").utcOffset(0, true).format();
+                var _MileStartDate = moment(MileStartDate, "YYYY-MM-DD").utcOffset(0, true).format();
+
+                var _pro_Start_Date = moment(pro_Start_Date, "YYYY-MM-DD").utcOffset(0, true).format();
+                var _pro_End_Date = moment(pro_End_Date, "YYYY-MM-DD").utcOffset(0, true).format();
+
+                if (Date.parse(_MileStartDate) > Date.parse(_MileEndDate)) {
+                    return "End Date should be greater than Start Date.";
+                }
+                else if (Date.parse(_MileEndDate) > Date.parse(_pro_End_Date)) {
+                    return "End Date should be less than or equal to the Project End Date."
+                }
+            }
+        }
+    };
+
+    var checkDatesMile = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];// Get ID
+            if (datename != '')
+            {
+                var MileEndDate = ConvertToDate(jQuery("#EndDate_" + datename).val());
+                var MilStartDate = ConvertToDate(field.val());
+                var pro_Start_Date = projectPMSPartialKOVM.pro_StartDate();
+                var pro_End_Date = projectPMSPartialKOVM.pro_EndDate();
+
+                var _MileEndDate = moment(MileEndDate, "YYYY-MM-DD").utcOffset(0, true).format();
+                var _MilStartDate = moment(MilStartDate, "YYYY-MM-DD").utcOffset(0, true).format();
+
+                var _pro_Start_Date = moment(pro_Start_Date, "YYYY-MM-DD").utcOffset(0, true).format();
+                var _pro_End_Date = moment(pro_End_Date, "YYYY-MM-DD").utcOffset(0, true).format();
+
+                if (Date.parse(_MilStartDate) > Date.parse(_MileEndDate)) {
+                    return "Start Date should be less than or equal to End Date.";
+                }
+                else if (Date.parse(_MilStartDate) < Date.parse(_pro_Start_Date)) {
+                    return "Start Date should be in the bounds of Project start and End Date."
+                }
+            }
+        }
+    };
+
+
+    var callfunction = function (field, rules, i, options) {
+        var id = (field.context.id).split('_');
+        var itemVal = field.val();
+        var countMil = 0;
+        var message = null;
+
+        if (id != '' && id.length > 0) {
+            var rowIndex = id[1];// Get ID
+            if (rowIndex != '') {
+                $.each(milestoneVM.projectMilestones(), function (index, val) {
+                    if (parseInt(val.mil_ActualWorkPercentage()) == parseInt(itemVal) && val.mil_index() != parseInt(rowIndex)) {
+                        countMil = 1;
+                        return false;
+                    }
+                    else if (parseInt(val.mil_ActualWorkPercentage()) > parseInt(itemVal) && val.mil_index() < parseInt(rowIndex)) {
+                        countMil = 1;
+                        return false;
+                    }
+                });
+                if (countMil == 1)
+                    return "Work percentage should be in increasing order of milestone added.";
+            }
+        }
+    };
+    var checkduplicate = function (field, rules, i, options) {
+        var count = 0;
+        $.each(milestoneVM.projectMilestones(), function (index, val) {
+            if (field.val() == val.mil_Name()) {
+                count = count + 1;
+            }
+        })
+        if (count > 1) {
+            return "MileStone already exists";
+        }
+    }
+    var checkduplicate_task = function (field, rules, i, options) {
+        var count = 0;
+        $.each(milestoneVM.projectMilestones(), function (index, val) {
+            $.each(val.ProjectTasks(), function (index_t, val_t) {
+                if (field.val() == val_t.tas_Name()) {
+                    count = count + 1;
+                }
+            });
+        });
+        if (count > 1) {
+            return "Task already exists";
+        }
+    };
+    //Format date
+    function ConvertToDate(OldDate) {
+        // DD- MM --YYYY
+        var pattern = new RegExp(/^(0?[1-9]|[12][0-9]|3[01])[\/\-\.](0?[1-9]|1[012])[\/\-\.](\d{4})$/);
+        var match = pattern.exec(OldDate);
+        if (match == null)
+            return false;
+
+        var year = match[3];
+        var month = match[2] * 1;
+        var day = match[1] * 1;
+        var date = new Date(year, month - 1, day); // because months starts from 0.
+        return date;
+    }
+
+    $('#TentativeVariation').on('submit', function (evt) {
+        evt.preventDefault();
+        var parentId = $("#ParentIDTentative").val();
+        var folderName = $("#TentativeFolderName").val();
+        var formData = new FormData($(this)[0]);
+        formData.append("parentId", parseInt(parentId));
+        formData.append("folderName", folderName.toString());
+        if (formData != null) {
+            $.ajax({
+                url: '@Url.Action("UploadDataFiles", "ManageGeneralData", new { Area = "General" })',
+                type: 'POST',
+                data: formData,
+                async: false,
+                cache: false,
+                contentType: false,
+                enctype: 'multipart/form-data',
+                processData: false,
+                success: function (response) {
+                    if (response != null && response != '') {
+                    }
+                    evt.preventDefault();
+                }
+            });
+            }
+    });
+
+      //form Submit
+    $("#milestoneForm").submit(function (evt) {
+        evt.preventDefault();
+        var parentId = $("#ParentID_Milestone").val();
+        var folderName = $("#MileTaskFolderName").val();
+        var formData = new FormData($(this)[0]);
+        formData.append("ParentId", parseInt(parentId));
+        formData.append("folderName", folderName.toString());
+        if (formData != null) {
+            $.ajax({
+                url: '@Url.Action("UploadDataFiles", "ManageGeneralData", new { Area = "General"})',
+                type: "POST",
+                data: formData,
+                contentType: false,
+                enctype: 'multipart/form-data',
+                processData: false,
+                success: function (response) {
+                    if (response != null && response != '') {
+                    }
+                }
+        });
+        }
+        return false;
+});
+</script>

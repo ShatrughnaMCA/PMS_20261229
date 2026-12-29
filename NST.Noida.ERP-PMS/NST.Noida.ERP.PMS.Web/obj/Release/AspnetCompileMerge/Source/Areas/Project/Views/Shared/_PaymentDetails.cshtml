@@ -1,0 +1,753 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+@Scripts.Render("~/bundles/ProjectPayment")
+
+@using NST.Noida.ERP.PMS.Common.Constants;
+@{
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var projectType = ViewBag.ProjectType;
+    var APIUrl = ViewBag.ApiUrl;
+    //var APIUrl = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["ApiUrl"]) ? ConfigurationManager.AppSettings["ApiUrl"] : string.Empty;
+}
+@{
+
+    var menuID = MenuMaster.PaymentDetails;
+    var IsEditUpdate = false; var loginUserId = 0; var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+
+<div class="row m-0">
+    <div class="col-12" id="ProjectPaymentHeadView">
+        @*<div class="col-12">
+
+            </div>*@
+        <div class="d-block bdr-btm-green pb-1 pr-3">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Manage Payment</h2>
+            <div class="text-right d-inline-block float-right">
+                @*<input type="button" value="Add" data-bind="click:$root.AddInvDetail, enable: $root.visible" class="btn btn-custom btn-submit" />*@
+                <input type="button" value="Add Payment" data-bind="click:$root.AddInvDetail" class="btn btn-custom btn-submit" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12" id="PaymentPartialView">
+
+        @Html.Partial("~/Areas/General/Views/Shared/_PaymentDetailsPartialView.cshtml")
+
+    </div>
+</div>
+<div id="ProjectPaymentView">
+    <form id="PaymentFormHeader" method="post" action="submit.action">
+        <input type="hidden" id="ParentIDPayment" value="" />
+        <input type="hidden" id="FolderName" value="Payment" />
+        <div class="row m-0">
+            <div class="col-12 " id="InvoiceHeader">
+                <div class="row m-0 mt-2 mb-2 pb-2">
+                </div>
+                <div class="row">
+                </div>
+                <div data-bind="foreach:$root.InvoiceDetailsHeaderList" class="row m-0" id="formDiv">
+                    <div class="row">
+                        <div class="col-4 mb-1">
+                            <label class="s-label d-block font-weight-bold">Item No.</label>
+                            <input class="form-control rounded-0 mb-1" disabled type="text" data-bind="value:$index()+1" />
+                            <input type="hidden" data-bind="value:inv_index($index())" />
+                            <input type="hidden" data-bind="value:inv_index($index())" />
+                        </div>
+                        <div class="col-4 mb-1">
+                            <label class="s-label d-block font-weight-bold required">Invoice #</label>
+                            <input maxlength="50" class="form-control rounded-0 mb-1 validate[required,maxSize[50],funcCall[checkDuplicate[inv_InvoiceNo]]]" type="text" data-bind="value:inv_InvoiceNo, visible:isEditable,attr: { id: 'inv_InvoiceNo_' + inv_index() }" />
+                            <span data-bind="text:inv_InvoiceNo, visible:!isEditable()"></span>  @*custom[onlyLetterNumber]*@
+                        </div>
+                        <div class="col-4 mb-1">
+                            <label class="s-label d-block font-weight-bold required">Invoice Date</label>
+                            <div class="validate[required,custom[date],funcCall[checkInvoiceDates[$this.id]]]" data-bind="value: inv_InvoiceDate()!=null? moment(inv_InvoiceDate()).format('DD-MM-YYYY'):inv_InvoiceDate()">
+                                <div class="input-group" data-provide="datepicker">
+                                    <input class="rounded-0 full-width" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: { value: inv_InvoiceDate, format: 'dd-MMM-yyyy' }" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4 mb-1">
+                            <label class="s-label d-block font-weight-bold required">Invoice Amt.</label>
+                            <input maxlength="15" class="form-control rounded-0 mb-1 validate[required,custom[price],min[1],maxSize[15]]" type="text" data-bind="value:inv_InvoiceAmount, visible:isEditable" />
+                            <span data-bind="text:inv_InvoiceAmount, visible:!isEditable()"></span>
+                        </div>
+                        <div class="col-4 mb-1" style="padding-top: 17px;">
+                            <div class="rdio-inr-cont">
+                                <label class="chk-inr-cont">
+                                    <label style="vertical-align: middle;">
+                                        <input type="radio" value="1" data-bind="checked :IsGSTorIGST, attr: { id: 'rdoGST_' + ( $index() + 1 ), name: 'sourceType1_' + ( $index() + 1 ) }, event:{change: $root.SetGSTorIGST}">
+                                        GST Input
+                                        <span class="circmark"></span>
+                                    </label>
+                                </label>
+                            </div>
+                            <div class="rdio-inr-cont">
+                                <label class="chk-inr-cont">
+                                    <label style="vertical-align: middle;">
+                                        <input type="radio" value="2" data-bind="checked :IsGSTorIGST, attr: { id: 'rdoIGST_' + ( $index() + 1 ), name: 'sourceType1_' + ( $index() + 1 ) }, event:{change: $root.SetGSTorIGST}">
+                                        IGST Input
+                                        <span class="circmark"></span>
+                                    </label>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-4 mb-1" data-bind="css: IsGSTorIGST() == '1' ? '' : 'di-none' ">
+                            <label class="s-label d-block font-weight-bold">CGST Input Amt.</label>
+                            <input maxlength="15" class="form-control rounded-0 mb-1 validate[custom[price],maxSize[15]]"
+                                   type="text" data-bind="value:inv_CGST, visible:isEditable" />
+                            <span data-bind="text:inv_CGST, visible:!isEditable()"></span>
+                        </div>
+                        <div class="col-4 mb-1" data-bind="css: IsGSTorIGST() == '1' ? '' : 'di-none' ">
+                            <label class="s-label d-block font-weight-bold">SGST Input Amt.</label>
+                            <input maxlength="15" class="form-control rounded-0 mb-1 validate[custom[price],maxSize[15]]"
+                                   type="text" data-bind="value:inv_SGST, visible:isEditable" />
+                            <span data-bind="text:inv_SGST, visible:!isEditable()"></span>
+                        </div>
+                        <div class="col-4 mb-1" data-bind="css: IsGSTorIGST() == '2' ? '' : 'di-none' ">
+                            <label class="s-label d-block font-weight-bold">IGST Input Amt.</label>
+                            <input maxlength="15" class="form-control rounded-0 mb-1 validate[custom[price],maxSize[15]]"
+                                   type="text" data-bind="value:inv_IGST, visible:isEditable" />
+                            <span data-bind="text:inv_IGST, visible:!isEditable()"></span>
+                        </div>
+
+
+                        <div class="col-4 mb-1" style="padding-top: 17px;">
+                            <div class="rdio-inr-cont">
+                                <label class="chk-inr-cont">
+                                    <label style="vertical-align: middle;">
+                                        <input type="radio" value="1" data-bind="checked :IsGSTorIGST_out, attr: { id: 'rdoGST_out_' + ( $index() + 1 ), name: 'sourceType1_out_' + ( $index() + 1 ) }, event:{change: $root.SetGSTorIGST_out}">
+                                        GST Output
+                                        <span class="circmark"></span>
+                                    </label>
+                                </label>
+                            </div>
+                            <div class="rdio-inr-cont">
+                                <label class="chk-inr-cont">
+                                    <label style="vertical-align: middle;">
+                                        <input type="radio" value="2" data-bind="checked :IsGSTorIGST_out, attr: { id: 'rdoIGST_out_' + ( $index() + 1 ), name: 'sourceType1_out_' + ( $index() + 1 ) }, event:{change: $root.SetGSTorIGST_out}">
+                                        IGST Output
+                                        <span class="circmark"></span>
+                                    </label>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-4 mb-1" data-bind="css: IsGSTorIGST_out() == '1' ? '' : 'di-none' ">
+                            <label class="s-label d-block font-weight-bold">CGST Output Amt.</label>
+                            <input maxlength="15" class="form-control rounded-0 mb-1 validate[custom[price],maxSize[15]]"
+                                   type="text" data-bind="value:inv_CGST_out, visible:isEditable" />
+                            <span data-bind="text:inv_CGST_out, visible:!isEditable()"></span>
+                        </div>
+                        <div class="col-4 mb-1" data-bind="css: IsGSTorIGST_out() == '1' ? '' : 'di-none' ">
+                            <label class="s-label d-block font-weight-bold">SGST Output Amt.</label>
+                            <input maxlength="15" class="form-control rounded-0 mb-1 validate[custom[price],maxSize[15]]"
+                                   type="text" data-bind="value:inv_SGST_out, visible:isEditable" />
+                            <span data-bind="text:inv_SGST_out, visible:!isEditable()"></span>
+                        </div>
+                        <div class="col-4 mb-1" data-bind="css: IsGSTorIGST_out() == '2' ? '' : 'di-none' ">
+                            <label class="s-label d-block font-weight-bold">IGST Output Amt.</label>
+                            <input maxlength="15" class="form-control rounded-0 mb-1 validate[custom[price],maxSize[15]]"
+                                   type="text" data-bind="value:inv_IGST_out, visible:isEditable" />
+                            <span data-bind="text:inv_IGST_out, visible:!isEditable()"></span>
+                        </div>
+
+
+                        <div class="col-4 mb-1">
+                            <label class="s-label d-block font-weight-bold">Total Amt.</label>
+                            <input class="form-control rounded-0 mb-1 validate[required,custom[price]]" type="text"
+                                   data-bind="value:inv_TotalAmount(),disable:true, valueUpdate:'input', visible:isEditable" />
+                            <span data-bind="text:inv_TotalAmount, visible:!isEditable()"></span>
+                        </div>
+                        @*<div class="col-4 mb-1">
+            <label>Grand Total</label>
+            <input id="grandTotal" class="form-control rounded-0 mb-1" disabled type="text" data-bind="value:$root.invh_TotalAmount" />
+        </div>*@
+                        <div class="col-4 mb-1">
+                            <label class="s-label d-block font-weight-bold">Upload Invoice <small>(*Only Pdf)</small></label>
+                            <div class="k-content upload-cntrl">
+                                <span data-bind="visible:false,text:inv_InvoicePath"></span>
+                                <input type="file" accept=".pdf" id="" name="" Class="upload" data-bind="event:{change: $root.fileSelect}, attr: { id: 'UploadFilePayment' + ( $index() + 1 ), name: 'UploadFilePayment' + ( $index() + 1 ) }" />     @*,attr: { id: 'UploadFilePayment' + ( $index() + 1 ) }*@
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="d-block bdr-btm-green pb-1 pr-3">
+
+                    </div>
+                    <div class="row">
+
+                        <div class="col-4 mb-1">
+                            <label class="s-label d-block font-weight-bold">Amt. after GST</label>
+                            <input class="form-control rounded-0 mb-1 validate[required,custom[price]]" readonly disabled type="text"
+                                   data-bind="value:GrossAmount, valueUpdate:'input', visible:isEditable" />
+                            <span data-bind="text:GrossAmount, visible:!isEditable()"></span>
+                        </div>
+
+
+                        <div class="col-4 mb-1">
+                            <label class="s-label d-block font-weight-bold">Income Tax</label>
+                            <input class="form-control rounded-0 mb-1 validate[required,custom[price]]" type="text"
+                                   data-bind="value:IncomeTax, valueUpdate:'input', visible:isEditable" />
+                            <span data-bind="text:IncomeTax, visible:!isEditable()"></span>
+                        </div>
+
+                        <div class="col-4 mb-1">
+                            <label class="s-label d-block font-weight-bold">Labour Cess</label>
+                            <input class="form-control rounded-0 mb-1 validate[required,custom[price]]" type="text"
+                                   data-bind="value:LabourCess, valueUpdate:'input', visible:isEditable" />
+                            <span data-bind="text:LabourCess, visible:!isEditable()"></span>
+                        </div>
+                        <div class="col-4 mb-1">
+                            <label class="s-label d-block font-weight-bold">Security</label>
+                            <input class="form-control rounded-0 mb-1 validate[required,custom[price]]" type="text"
+                                   data-bind="value:Security, valueUpdate:'input', visible:isEditable" />
+                            <span data-bind="text:Security, visible:!isEditable()"></span>
+                        </div>
+                        <div class="col-4 mb-1">
+                            <label class="s-label d-block font-weight-bold">
+                                Miscellaneous
+                                Deposit
+                            </label>
+                            <input class="form-control rounded-0 mb-1 validate[required,custom[price]]" type="text"
+                                   data-bind="value:MiscellaneousDeposit, valueUpdate:'input', visible:isEditable" />
+                            <span data-bind="text:MiscellaneousDeposit, visible:!isEditable()"></span>
+                        </div>
+                        <div class="col-4 mb-1">
+                            <label class="s-label d-block font-weight-bold">
+                                Other Deduction/Recovery Amount
+                            </label>
+                            <input class="form-control rounded-0 mb-1 validate[required,custom[price]]" type="text"
+                                   data-bind="value:OtherDeductionOrRecoveryAmount, valueUpdate:'input', visible:isEditable" />
+                            <span data-bind="text:OtherDeductionOrRecoveryAmount, visible:!isEditable()"></span>
+                        </div>
+                        <div class="col-4 mb-1">
+                            <label class="s-label d-block font-weight-bold">
+                                Net Amount
+                            </label>
+                            <input class="form-control rounded-0 mb-1 validate[required,custom[price]]" type="text"
+                                   data-bind="value:NetAmount,disable:true, valueUpdate:'input', visible:isEditable" />
+                            <span data-bind="text:NetAmount, visible:!isEditable()"></span>
+                        </div>
+
+
+                        <div class="col-4 mb-1">
+                            <div class="" data-bind="style: { visibility: $root.visible() ? 'visible' : 'hidden' }">
+                                <label class="s-label d-block font-weight-bold">Action</label>
+                            </div>
+                            <div class="action" data-bind="style: { visibility: $root.visible() ? 'visible' : 'hidden' }">
+
+                                <i data-icon="clear" class="clear" data-bind="click:$root.RemoveInvHeaderDetail"></i>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+    </form>
+
+    <div class="row">
+        <div class="col-sm-8 col-sm-offset-4">
+            <div class="modal fade" id="SelectApproverPopUp" role="dialog">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="modal-dialog modal-md">
+                            <form class="ApproverListApprove">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h4 class="modal-title">Select Approver</h4>
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    </div>
+                                    <div class="modal-body" style="overflow: auto;">
+                                        <div class="forms">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <label class="required">Approver List</label>
+                                                    <div class="full-width validate[required]" data-bind="value: $root.pimsUserId">
+                                                        <input class="form-control full-width rounded-0 mb-1" type="text" data-bind="kendoDropDownList: { data: $root.pimsUsers, dataTextField :'text', dataValueField  :'id', value: $root.pimsUserId, optionLabel : ' -- Select --'}" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row mx-0 mt-3">
+                                            <div class="col-12 text-center page-spacing">
+                                                <div class="btn-wrap pb-3">
+                                                    <input type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" />
+                                                    <input type="button" value="Send" class="btn btn-custom btn-submit" data-bind="click:$root.SubmitPayment" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-8 col-sm-offset-4">
+            <div class="modal fade" id="ApprovedPopUpPayment" role="dialog">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="modal-dialog modal-md">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <label>Remark</label>
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                </div>
+                                <div class="modal-body" style="overflow: auto;">
+                                    <div class="forms">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <textarea class="form-control closure-txtarea rounded-0 mb-2 validate[maxSize[500]" data-bind="$root.Remarks"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mx-0 mt-3">
+                                        <div class="col-12 text-center page-spacing">
+                                            <div class="btn-wrap pb-3">
+                                                <input type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" />
+                                                <input type="button" value="Save" class="btn btn-custom btn-submit" data-bind="click:$root.savePaymentRemark" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mx-0 mt-3">
+                                        <div class="col-12 text-center page-spacing">
+                                            <a href="" data-toggle="modal" data-target="#AllRemarksPopUpPayment">View Previous Remarks</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="AllRemarksPopUpPayment" role="dialog">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1>Previous Remark</h1>
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+                        <div class="modal-body" style="overflow: auto;">
+
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="col-md-12 my-3">
+                                        @(Html.Kendo().Grid<ApprovedRejectCommentVM>()
+                                                                                                                             .Name("gridRemarksDataPayment")
+                                                                                                                             .Columns(columns =>
+                                                                                                                             {
+                                                                                                                                 columns.Bound(c => c.Remark).Width(120).Title("Remark").Filterable(true);
+                                                                                                                                 columns.Bound(c => c.ApproveDate).Width(110).Title("Date").ClientTemplate("#= kendo.toString(ApproveDate==null?'':ApproveDate, \"dd-MMM-yyyy\") #");
+                                                                                                                             })
+                                                                                                                             .Pageable(pageable =>
+                                                                                                                             {
+                                                                                                                                 pageable.Refresh(true);
+                                                                                                                                 pageable.PageSizes(new[] { 10, 20, 50, 100 });
+                                                                                                                                 pageable.Messages(messages => messages.Empty("No data found"));
+                                                                                                                             })
+                                                                                                                             .Sortable()
+                                                                                                                             .Scrollable()
+                                                                                                                             .Filterable(f => f.Operators(o => o.ForString(fs =>
+                                                                                                                             {
+                                                                                                                                 fs.Clear().Contains("Contains");
+                                                                                                                                 fs.DoesNotContain("Does not contain");
+                                                                                                                                 fs.IsEqualTo("Is Equal to");
+                                                                                                                                 fs.IsNotEqualTo("Not equal to");
+                                                                                                                                 fs.StartsWith("Starts with");
+                                                                                                                                 fs.EndsWith("Ends with");
+                                                                                                                             })))
+                                                                                                                             .Resizable(resize => resize.Columns(true))
+                                                                                                                             .HtmlAttributes(new { style = "height:405px;" })
+                                                                                                                             .DataSource(dataSource => dataSource
+                                                                                                                             .WebApi()
+                                                                                                                             .ServerOperation(true)
+                                                                                                                             .PageSize(10)
+                                                                                                                             .ServerOperation(false)
+                                                                                                                             .Model(model =>
+                                                                                                                             {
+                                                                                                                                 model.Id(p => p.ApproveLog_Id);
+                                                                                                                             })
+                                                                                                                             .Read(read => read.Url(APIUrl + "/Project/ApproveRejectComments").Data("ProjectIdWiseRemark")
+
+                                                                                                                                 //.Data("AdditionalValue")
+                                                                                                                                 .Type(HttpVerbs.Get)
+                                                                                                                                 ))
+                                        )
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form id="PaymentForm">
+        <div class="row mt-4 mx-0">
+            <div class="col-12 mb-3">
+                <div class="k-content">
+                    <div style="width:100%; overflow-y:scroll" id="invoiceDetailsGrid" class="custom-grid"
+                         data-bind="kendoGrid: {
+							 data: $root.InvoiceDetailsList,
+							  columns: [
+                                { field:'inv_InvoiceNo()', title: 'Invoice No.',type:'string', width:'88px'},
+                                { field:'inv_InvoiceDate()', title: 'Invoice Date',type:'string', width:'120px'},
+                                { field:'inv_TotalAmount()', title: 'Invoice Amt',type:'string', width:'120px'},
+                                { field:'inv_CGST()', title: 'CGST Input Amt.',type:'string', width:'120px'},
+                                { field:'inv_SGST()', title: 'SGST Input Amt.',type:'string', width:'120px'},
+                                { field:'inv_IGST()', title: 'IGST Input Amt.',type:'string', width:'120px'},
+                                { field:'inv_CGST_out()', title: 'CGST Output Amt.',type:'string', width:'120px'},
+                                { field:'inv_SGST_out()', title: 'SGST Output Amt.',type:'string', width:'120px'},
+                                { field:'inv_IGST_out()', title: 'IGST Output Amt.',type:'string', width:'120px'},
+                                { field:'inv_InvoiceNo()', title: 'Total Amt.',type:'string', width:'120px'},
+                                {field:'inv_FilePath()',title: 'Bill Uploaded', width:'140px'},
+                                {field:'inv_Process()',title: 'Process', width:'120px'},
+                                { field:'inv_InvoiceNo()', title: 'Amount Paid',type:'string', width:'88px'},
+                                { field:'inv_InvoiceNo()', title: 'Paid Date',type:'string', width:'88px'},
+
+
+                                { field:'GrossAmount()', title: 'Gross Amount',type:'string', width:'120px'},
+                                { field:'IncomeTax()', title: 'Income Tax',type:'string', width:'120px'},
+                                { field:'LabourCess()', title: 'Labour Cess',type:'string', width:'120px'},
+                                @*{field:'CGST()',title: 'CGST', width:'140px'},
+                                {field:'SGST()',title: 'SGST', width:'120px'},
+                                { field:'IGST()', title: 'IGST',type:'string', width:'88px'},*@
+                                { field:'Security()', title: 'Security',type:'string', width:'100px'},
+                                 {field:'MiscellaneousDeposit()',title: 'Miscellaneous Deposit', width:'140px'},
+                                {field:'OtherDeductionOrRecoveryAmount()',title: 'Other Deduction/Recovery Amount', width:'150px'},
+                                { field:'NetAmount()', title: 'Net Amount',type:'string', width:'100px'}
+
+
+
+
+
+								@*{title: 'Action', width:'88px'}*@
+								],
+								noRecords: {
+										template: 'No Records Found.'
+								},
+								rowTemplate: 'rowPaymentDetails',
+								useKOTemplates: true ,
+								scrollable: true,
+								filterable: true,
+								sortable: true,
+								pageable: { pageSize: 5 } }">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 text-center page-spacing">
+            <div class="btn-wrap pb-3">
+                <input type="button" value="Cancel" data-bind="click:$root.btnCancel" class="btn btn-custom btn-cancel" />
+                <input type="button" id="btnSavePayment" value="Save as Draft" class="btn btn-custom btn-submit" data-bind="click : $root.SaveAsDraft" />
+                <input type="button" id="btnSendForApproval" data-toggle="modal" data-target="#SelectApproverPopUp" value="Submit" class="btn btn-custom btn-submit" />
+                <input type="button" id="btnApprovedPayment" data-toggle="modal" data-target="#ApprovedPopUpPayment" value="Approve" class="btn btn-custom btn-submit" data-bind="click : paymentVM.btnPaymentApprove" />
+                <input type="button" id="btnRejectPayment" data-toggle="modal" data-target="#ApprovedPopUpPayment" value="Reject" class="btn btn-custom btn-submit" data-bind="click : paymentVM.btnPaymentReject" />
+            </div>
+        </div>
+    </form>
+</div>
+
+<script id="rowPaymentDetails" type="text/html">
+    <tr>
+        <td>
+            <span class="truncate" data-toggle="tooltip" data-placement="top" data-bind="text:inv_InvoiceNo,attr:{title:inv_InvoiceNo()}"></span>
+        </td>
+        <td>
+            <span data-bind="text:moment(inv_InvoiceDate()).format('DD-MMM-YYYY')"></span>
+        </td>
+        <td>
+            <span data-bind="text:inv_InvoiceAmount"></span>
+        </td>
+        <td>
+            <span data-bind="text:inv_CGST"></span>
+        </td>
+        <td>
+            <span data-bind="text:inv_SGST"></span>
+        </td>
+        <td>
+            <span data-bind="text:inv_IGST"></span>
+        </td>
+        <td>
+            <span data-bind="text:inv_CGST_out"></span>
+        </td>
+        <td>
+            <span data-bind="text:inv_SGST_out"></span>
+        </td>
+        <td>
+            <span data-bind="text:inv_IGST_out"></span>
+        </td>
+        <td>
+            <span data-bind="text:inv_TotalAmount"></span>
+        </td>
+        <td>
+            <span data-bind="visible:inv_InvoicePath()!=null">
+                <a class="pdf-icon" data-bind="attr: { href: '/UploadedFiles/Payment/' + $root.pro_ProjectId() + '/' + inv_InvoicePath() }" target="_blank"></a>
+            </span>
+        </td>
+        <td>
+            <div data-bind="value:inv_Process,visible :IsVisible,css:{'validate[required]':IsVisible}" class="">
+                <input class="full-width" data-bind="kendoDropDownList: { data: $root.InvoiceProcessList, dataTextField: 'Text', dataValueField: 'Value', value: inv_Process,optionLabel:'select process', enabled:true}" />
+            </div>
+            <span data-bind="text:inv_Process_Name(),visible:!IsVisible()"></span>
+        </td>
+        <td>
+            <div data-bind="visible:IsVisible()">
+                <div data-bind="if: inv_Process()==$root.invoice_process_paid()">
+                    @*In case of paid*@
+                    <input maxlength="15" class="form-control rounded-0 validate[required,custom[price],maxSize[15]]" data-bind="value:inv_AmountPaid" type="text" />
+                </div>
+                <div data-bind="if: inv_Process()!=$root.invoice_process_paid()">
+                </div>
+            </div>
+            <span data-bind="text:inv_AmountPaid(),visible:!IsVisible()"></span>
+
+        </td>
+        <td>
+            <div data-bind="visible:IsVisible()">
+                <div data-bind="if: inv_Process()==$root.invoice_process_paid()">
+                    @*In case of paid*@
+                    <div class="date" data-bind="value:inv_AmountPaidDate()!=null? moment(inv_AmountPaidDate()).format('DD-MM-YYYY'):inv_AmountPaidDate(),css:{ 'validate[required,custom[date],funcCall[checkPaidDates[$this.id]]]' : (inv_Process()==$root.invoice_process_paid()) }">
+                        <div class="input-group date " data-provide="datepicker">
+                            <input class="rounded-0 full-width" type="date" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: { value: inv_AmountPaidDate, format: 'dd-MMM-yyyy' } " />
+                        </div>
+                    </div>
+                </div>
+                <div data-bind="if: inv_Process()!=$root.invoice_process_paid()">
+                    @*<span data-bind="text:moment(inv_AmountPaidDate()).format('DD-MMM-YYYY')"></span>*@
+                </div>
+            </div>
+            <span data-bind="visible:!IsVisible(),text:moment(inv_AmountPaidDate()).format('DD-MMM-YYYY')"></span>
+        </td>
+
+        <td>
+            <span data-bind="text:GrossAmount"></span>
+        </td>
+        <td>
+            <span data-bind="text:IncomeTax"></span>
+        </td>
+        <td>
+            <span data-bind="text:LabourCess"></span>
+        </td>
+        @*<td>
+            <span data-bind="text:CGST"></span>
+        </td>
+
+        <td>
+            <span data-bind="text:SGST"></span>
+        </td>
+        <td>
+            <span data-bind="text:IGST"></span>
+        </td>*@
+        <td>
+            <span data-bind="text:Security"></span>
+        </td>
+        <td>
+            <span data-bind="text:MiscellaneousDeposit"></span>
+        </td>
+
+        <td>
+            <span data-bind="text:OtherDeductionOrRecoveryAmount"></span>
+        </td>
+        <td>
+            <span data-bind="text:NetAmount"></span>
+        </td>
+
+
+        @*<td class="action">
+            <div data-bind="if: inv_Process()!=$root.invoice_process_paid()">
+                <i data-icon="edit" class="edit" data-bind="visible:IsVisible()!=true,click:$root.EditInvoiceDetail"></i>
+                <i data-icon="clear" class="clear" data-bind="visible:IsVisible()!=true,click:$root.RemoveInvDetail"></i>
+            </div>
+            <i data-icon="cancel" class="cancel" data-bind="visible:IsVisible()==true,click:$root.CancelInvoiceDetail"></i>
+        </td>*@
+    </tr>
+</script>
+<script type="text/javascript">
+    var invoice_Process_UnPaid = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeID.invoice_Process_UnPaid';
+    var invoice_Process_Paid = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeID.invoice_Process_Paid';
+</script>
+
+<script>
+    $(document).ready(function () {
+        $("#gridRemarksDataPayment").data("kendoGrid").wrapper.find(".k-grid-header-wrap").off("scroll.kendoGrid");
+        $("#InvoiceHeader").hide();
+        $("#PaymentForm").validationEngine('attach', { 'updatePromptsPosition': true });
+        $("#PaymentFormHeader").validationEngine('attach', { 'updatePromptsPosition': true });
+
+        $(".ApproverListApprove").validationEngine({});
+
+        SetMenuAsSelected("Payment");
+
+        // 22 jan 2019
+        var _UserID = LoggedIn_userId != null && LoggedIn_userId != '' ? parseInt(LoggedIn_userId) : 0;
+        if (_UserID > 0) {
+            paymentVM.getPimsUsersData(_UserID, _appid);
+        }// 22 jan 2019
+
+        var projectId = $("#hdnProjectId").val();
+        paymentVM.pro_ProjectId(projectId);
+
+        if (projectId != undefined && projectId != 0) {
+            $("#loader").show();
+            paymentVM.InvoiceDetailsList_deleted([]);
+            paymentVM.InvoiceDetailsList([]);
+            paymentVM.oldInvoiceDetailsList([]);
+            paymentVM.InvoiceDetailsHeaderList([]);
+            $("#ParentIDPayment").val(projectId);// set it for document upload
+            paymentVM.loadProjectPayment(projectId);
+        }
+        else {
+            paymentVM.InvoiceDetailsList_deleted([]);
+            paymentVM.pro_ProjectId(0);
+            $("#ParentIDPayment").val(0);// set it for document upload
+            paymentVM.InvoiceDetailsList([]);
+            paymentVM.oldInvoiceDetailsList([]);
+            paymentVM.visible(false);
+            projectPaymentHeadKOVM.visible(false);
+            paymentVM.InvoiceDetailsHeaderList([]);
+        }
+
+    });
+
+    var projectPaymentHeadKOVM = new ProjectPaymentHeadKOVM();
+    ko.cleanNode(document.getElementById("ProjectPaymentHeadView"));
+    ko.applyBindings(projectPaymentHeadKOVM, document.getElementById('ProjectPaymentHeadView'));
+
+    var paymentVM = new ProjectPaymentKOVM();
+    ko.cleanNode(document.getElementById("ProjectPaymentView"));
+    ko.applyBindings(paymentVM, document.getElementById('ProjectPaymentView'));
+
+
+     $(function () {
+         $("#btnSendForApproval").click(function () {
+            var mycodition = true; var roleType = '@RoleType';
+            var vglobalCreateBy = $("#hdnCreatedBy").val();
+            var vgloablLoginUserId = gloablLoginUserId;
+            if (roleType == 'A') {
+                if (vglobalCreateBy == vgloablLoginUserId)
+                {
+                    $("#SelectApproverPopUp").modal('hide');
+                    paymentVM.ApprovedBy(vgloablLoginUserId);
+                    paymentVM.SubmitPaymentAdmin();
+                    return false;
+                }
+                else
+                {
+                    $("#SelectApproverPopUp").modal('show');
+                    return false;
+                }
+            }
+            else {
+                $("#SelectApproverPopUp").modal('show');
+                return false;
+            }
+        });
+    });
+    //form Submit
+
+
+    $('#PaymentFormHeader').on('submit', function (evt) {
+        evt.preventDefault();
+        var parentId = $("#ParentIDPayment").val();
+        var formData = new FormData($(this)[0]);
+        formData.append("parentId", parseInt(parentId));
+        if (formData != null) {
+            $.ajax({
+                url: '@Url.Action("UploadPaymentFiles", "ManageGeneralData", new { Area = "General" })',
+                type: 'POST',
+                data: formData,
+                async: false,
+                cache: false,
+                contentType: false,
+                enctype: 'multipart/form-data',
+                processData: false,
+                success: function (response) {
+                    if (response != null && response != '') {
+                    }
+                    evt.preventDefault();
+                }
+            });
+            }
+    });
+
+
+    var checkInvoiceDates = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];// Get ID
+            if (datename != '') {
+                var startDate = ConvertToDate(moment(paymentDetailsPartialViewKOVM.pro_StartDate()).format('DD-MM-YYYY'));
+                var invoiceDate = ConvertToDate(field.val());
+                if (Date.parse(startDate) > Date.parse(invoiceDate)) {
+                    return "invoice Date should be greater than or equal to Start Date."
+                }
+            }
+        }
+    };
+
+
+    var checkPaidDates = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];
+            if (datename != '') {
+                var startDate = ConvertToDate(moment(paymentDetailsPartialViewKOVM.pro_StartDate()).format('DD-MM-YYYY'));
+                var invoiceDate = ConvertToDate(field.val());
+                if (Date.parse(startDate) > Date.parse(invoiceDate)) {
+                    return "Amount Paid Date should be greater than or equal to Start Date."
+                }
+            }
+        }
+    };
+
+
+    var checkDuplicate = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var invoiceNo = (field.val());
+            var invoiceIndex = name[2];
+            var result = '';
+            if (paymentVM.InvoiceDetailsHeaderList().length > 0) {
+
+                ko.utils.arrayForEach(paymentVM.InvoiceDetailsHeaderList(), function (invoice) {
+
+                    if (invoice.inv_InvoiceNo() == invoiceNo && invoice.data_Type() == 'created' && invoice.inv_index() != invoiceIndex) {
+                        result = "invoice no. already exists";
+                    }
+                });
+                if (result != '') {
+                    return result;
+                }
+            }
+        }
+    };
+
+</script>

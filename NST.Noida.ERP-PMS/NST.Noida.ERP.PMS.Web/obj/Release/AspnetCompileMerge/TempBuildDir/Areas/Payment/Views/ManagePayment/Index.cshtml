@@ -1,0 +1,168 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Payment Report";
+}
+
+@Styles.Render("~/Content/paymentReportCSS")
+@Scripts.Render("~/bundles/PaymentReport")
+
+<form id="formReportPayment">
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="row m-0 bdr-btm-green">
+            <div class="col-6 p-0">
+                <div class="page-title d-block">
+                    <h1 class="page-title text-uppercase mb-0 p-15 pt-2 pb-2">Payment Report</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row m-0">
+        <div class="col-12 page-spcaing">
+            <div class="row p-0 m-0">
+                <div class="col-md-3">
+                    <label class="required">Start Date</label>
+                    <div class="validate[required, custom[date],funcCall[checkReportDates[$this.id]]]"
+                         data-bind="value:$root.StartDate() !=undefined ? moment($root.StartDate()).format('DD-MM-YYYY') : $root.StartDate()">
+                        <div class="k-content" data-provide="datepicker">
+                            <input onchange="this.focus()" id="txtStartDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: $root.StartDate, format: 'dd-MMM-yyyy'}" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="required">End Date</label>
+                    <div class="validate[required, custom[date]]" data-bind="value:$root.EndDate() !=undefined ? moment($root.EndDate()).format('DD-MM-YYYY') : $root.EndDate(), attr: { id: 'EndDate_'}">
+                        <div class="k-content" data-provide="datepicker">
+                            <input onchange="this.focus()" id="txtEndDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: $root.EndDate, format: 'dd-MMM-yyyy'}" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <input type="button" style="margin-top: 22px;" value="Generate Report" class="btn btn-custom btn-nxt"
+                           data-bind="click: $root.GetPaymentReport" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="row m-0 bdr-btm-green">
+            <div class="col-6 p-0">
+                <div class="page-title d-block">
+                    <h1 class="page-title text-uppercase mb-0 p-15 pt-2 pb-2">Report Details</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row m-0">
+        <div class="col-12">
+            <div class="k-content">
+                <div class="col-12 page-spcaing mb-3">
+                    <div class="k-content">
+                        <div id="" class="" data-bind="kendoGrid: {
+							 data: paymentReportVM.PaymentReportData,
+							  columns: [
+                                { field:'project()', title: 'Project',type:'string', width:'88px'},
+                                { field:'inv_InvoiceNo()', title: 'Invoice No.',type:'string', width:'88px'},
+                                { field:'inv_InvoiceDate()', title: 'Invoice Date',type:'string'},
+                                { field:'inv_TotalAmount()', title: 'Invoice Amt',type:'string'},
+                               { field:'inv_CGST()', title: 'CGST Amt.',type:'string'},
+                                { field:'inv_SGST()', title: 'SGST Amt.',type:'string'},
+                                { field:'inv_IGST()', title: 'IGST Amt.',type:'string'},
+                                 { field:'inv_TotalAmount()', title: 'Total Amt.',type:'string'},
+                                { field:'PaymentProcessStatus()', title: 'Payment Status',type:'string'},
+
+                               { field:'inv_InvoiceNo()', title: 'Amount Paid',type:'string'}
+                                @*, { field:'inv_InvoiceNo()', title: 'Paid Date',type:'string'}*@
+
+								],
+								noRecords: {
+										template: 'No Records Found.'
+								},
+								rowTemplate: 'rowTmpl1',
+								useKOTemplates: true,
+								scrollable: true,
+								filterable: true,
+								sortable: true}">
+                        </div>
+                        <script type="text/html" id="rowTmpl1">
+                            <tr>
+                                <td>
+                                    <span data-bind="text:project"></span>
+                                </td>
+                                <td>
+                                    <span class="truncate" data-toggle="tooltip" data-placement="top" data-bind="text:inv_InvoiceNo,attr:{title:inv_InvoiceNo()}"></span>
+                                </td>
+                                <td>
+                                    <span data-bind="text:moment(inv_InvoiceDate()).format('DD-MMM-YYYY')"></span>
+                                </td>
+                                <td>
+                                    <span data-bind="text:inv_InvoiceAmount"></span>
+                                </td>
+                                <td>
+                                    <span data-bind="text:inv_CGST"></span>
+                                </td>
+                                <td>
+                                    <span data-bind="text:inv_SGST"></span>
+                                </td>
+                                <td>
+                                    <span data-bind="text:inv_IGST"></span>
+                                </td>
+                                <td>
+                                    <span data-bind="text:inv_TotalAmount"></span>
+                                </td>
+                                <td>
+                                    <span data-bind="text:PaymentProcessStatus"></span>
+                                </td>
+                                <td>
+                                    <span data-bind="text:inv_AmountPaid"></span>
+                                </td>
+                                @* <td>
+            <span data-bind="text:text:moment(inv_AmountPaidDate()).format('DD-MMM-YYYY')"></span>
+        </td>*@
+
+                            </tr>
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br />
+</form>
+
+<script>
+    var paymentReportVM = new PaymentReportVM();
+
+    $(document).ready(function () {
+
+        $("#formReportPayment").validationEngine('attach');
+        paymentReportVM.GetPaymentReport();
+    });
+    ko.applyBindings(paymentReportVM, document.getElementById('formReportPayment'));
+
+    var checkReportDates = function (field, rules, i, options) {
+        var EndDate = ConvertToDate(jQuery("#EndDate_").val());
+        var StartDate = ConvertToDate(field.val());
+        // YYYY-MM-DD
+        if (Date.parse(StartDate) > Date.parse(EndDate)) {
+            return "Start Date should be less than or equal to End Date."
+        }
+    };
+
+    function ConvertToDate(OldDate) {
+        // DD- MM --YYYY
+        var pattern = new RegExp(/^(0?[1-9]|[12][0-9]|3[01])[\/\-\.](0?[1-9]|1[012])[\/\-\.](\d{4})$/);
+        var match = pattern.exec(OldDate);
+        if (match == null)
+            return false;
+
+        var year = match[3];
+        var month = match[2] * 1;
+        var day = match[1] * 1;
+        var date = new Date(year, month - 1, day); // because months starts from 0.
+        return date;
+    }
+
+</script>

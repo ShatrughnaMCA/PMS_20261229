@@ -1,0 +1,233 @@
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.BusinessLogics.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.BusinessLogics.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Kendo.Mvc.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Common.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.DataAccess.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Models.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\log4net.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\AutoMapper.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Entities.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Http.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\EntityFramework.SqlServer.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Net.Http.Formatting.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Newtonsoft.Json.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Microsoft.Web.Infrastructure.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Razor.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.Deployment.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Common.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.DataAccess.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.DataAccess.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Models.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\log4net.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\AutoMapper.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Entities.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Entities.dll.config
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Http.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\EntityFramework.SqlServer.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Net.Http.Formatting.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Microsoft.Web.Infrastructure.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Razor.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.Deployment.xml
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.csprojAssemblyReference.cache
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.csproj.CoreCompileInputs.cache
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.csproj.CopyComplete
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.dll
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.pdb
+D:\TFSProject\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Newtonsoft.Json.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.BusinessLogics.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.BusinessLogics.pdb
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Kendo.Mvc.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Common.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.DataAccess.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Models.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Mvc.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\log4net.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\AutoMapper.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Newtonsoft.Json.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Entities.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\EntityFramework.SqlServer.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Common.pdb
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.DataAccess.pdb
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.DataAccess.dll.config
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Models.pdb
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Mvc.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\log4net.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\AutoMapper.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Newtonsoft.Json.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Entities.pdb
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Entities.dll.config
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\EntityFramework.SqlServer.xml
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.csprojAssemblyReference.cache
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.csproj.CoreCompileInputs.cache
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.csproj.CopyComplete
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.dll
+F:\NST_NOIDA_ERP\Source Code\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.BusinessLogics.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.BusinessLogics.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Kendo.Mvc.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Common.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.DataAccess.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Models.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Mvc.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\log4net.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\AutoMapper.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Newtonsoft.Json.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Entities.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Common.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.DataAccess.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.DataAccess.dll.config
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Models.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Mvc.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\log4net.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\AutoMapper.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Newtonsoft.Json.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Entities.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Entities.dll.config
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.csprojAssemblyReference.cache
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.csproj.CoreCompileInputs.cache
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.csproj.CopyComplete
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.BusinessLogics.dll.config
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\CommonServiceLocator.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Microsoft.Web.Infrastructure.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Helpers.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Razor.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.Deployment.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.Razor.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Abstractions.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Configuration.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Container.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Interception.Configuration.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Interception.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Mvc5.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.RegistrationByConvention.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.ServiceLocation.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\CommonServiceLocator.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Helpers.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Razor.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.Deployment.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.Razor.xml
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Abstractions.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Configuration.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Container.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Interception.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Interception.Configuration.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.RegistrationByConvention.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.ServiceLocation.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.BusinessLogics.dll.config
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.BusinessLogics.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.BusinessLogics.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\CommonServiceLocator.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Kendo.Mvc.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Microsoft.Web.Infrastructure.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Common.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.DataAccess.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Models.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Helpers.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Mvc.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Razor.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.Deployment.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.Razor.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Abstractions.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Configuration.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Container.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Interception.Configuration.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Interception.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Mvc5.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.RegistrationByConvention.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.ServiceLocation.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Newtonsoft.Json.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\log4net.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\AutoMapper.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Entities.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Common.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.DataAccess.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.DataAccess.dll.config
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Models.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\CommonServiceLocator.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Helpers.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Mvc.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Razor.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.Deployment.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.Razor.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Abstractions.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Configuration.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Container.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Interception.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Interception.Configuration.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.RegistrationByConvention.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.ServiceLocation.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Newtonsoft.Json.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\log4net.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\AutoMapper.xml
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Entities.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Entities.dll.config
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Common.dll.config
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.csprojAssemblyReference.cache
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.csproj.CoreCompileInputs.cache
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.csproj.CopyComplete
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.csprojAssemblyReference.cache
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.csproj.CoreCompileInputs.cache
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.BusinessLogics.dll.config
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.BusinessLogics.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.BusinessLogics.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\CommonServiceLocator.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Kendo.Mvc.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Microsoft.Web.Infrastructure.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Newtonsoft.Json.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Common.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.DataAccess.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Models.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Helpers.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Mvc.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Razor.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.Deployment.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.Razor.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Abstractions.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Configuration.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Container.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Interception.Configuration.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Interception.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Mvc5.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.RegistrationByConvention.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.ServiceLocation.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\log4net.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\AutoMapper.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Entities.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Common.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Common.dll.config
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.DataAccess.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.DataAccess.dll.config
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Models.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\CommonServiceLocator.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Newtonsoft.Json.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Helpers.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Mvc.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.Razor.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.Deployment.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\System.Web.WebPages.Razor.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Abstractions.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Configuration.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Container.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Interception.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.Interception.Configuration.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.RegistrationByConvention.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\Unity.ServiceLocation.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\log4net.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\AutoMapper.xml
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Entities.pdb
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\bin\Debug\NST.Noida.ERP.PMS.Entities.dll.config
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.csproj.CopyComplete
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.dll
+D:\NSTPROJECTS\NST.Noida.ERP-PMS\NST.Noida.ERP.PMS.BusinessLogics\obj\Debug\NST.Noida.ERP.PMS.BusinessLogics.pdb

@@ -1,0 +1,120 @@
+﻿@{
+	ViewBag.Title = "Index";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Scripts.Render("~/bundles/ProjectRisk")
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/ProjectRisk/ProjectRisk/Risk">Project Risk</a></li></ol>');
+</script>
+
+<section class="container-fluid flex-grow">
+	<div class="content-area">
+		<div class="row m-0">
+			<div id="RiskHeader" class="col-12 page-spcaing">
+				<div class="d-block bdr-btm-green pb-1 pr-3">
+					<h1 class="page-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2">Manage Project Risk/Issue</h1>
+					<div class="text-right d-inline-block float-right">
+						<input data-bind="click : $root.addNewRisk" type="button" value="Add Risk/Issue" class="btn btn-custom btn-submit" />
+					</div>
+				</div>
+			</div>
+			<div id="PartialView" class="col-12 page-spcaing">
+				@Html.Partial("~/Areas/General/Views/Shared/ProjectPMS_PartialView.cshtml")
+			</div>
+		</div>
+		<div id="ProjectRiskView">
+			<form id="riskForm">
+				<div class="row mt-4 mx-0">
+					<div class="col-12 page-spcaing mb-3">
+						<span id="ErrorMsg" class="float-right col-sm-3"></span>
+						<div class="k-content">
+							<div id="grid" class="custom-grid" data-bind="kendoGrid: {
+                         data: $root.projectRisks,
+                          columns: [
+							{ field:'ris_Risk_Issue()', title: 'Risk/Issue',type:'string', width:'24%' },
+							{ field:'ris_Mitigation()', title: 'Mitigation', width:'24%' },
+							{ field: 'ris_StatusName()', title: 'Status', width:'22%' },
+							{ field:'ris_AssignedTo()', title: 'Assigned To' , width:'18%'},
+							{ title: 'Action', width:'12%' }
+							],
+							noRecords: {
+									template: 'No Records Found.'
+							},
+							rowTemplate: 'rowTmpl',
+							useKOTemplates: true ,
+							scrollable: false,
+							filterable: true,
+							sortable: true,
+							pageable: { pageSize: 5 } }">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-12 text-center page-spacing">
+					<div class="btn-wrap pb-3">
+						<input type="submit" value="Cancel" class="btn btn-custom btn-cancel" data-bind="click:$root.btnCancel" />
+						<input type="submit" id="saveRisk" data-bind="click : $root.sendData" value="Save" class="btn btn-custom btn-submit" />
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</section>
+<script id="rowTmpl" type="text/html">
+	<tr data-bind="if:ris_IsActive()==1">
+		<td>
+			<input class="form-control rounded-0" type="text" data-bind="value:ris_Risk_Issue, visible: ris_IsDone, css: {'validate[required,custom[onlyLetterSp],funcCall[checkduplicate[$this.id]],maxSize[50]]' : ris_IsDone()==true} ">
+			<span data-bind="text:ris_Risk_Issue,visible : !ris_IsDone()"></span>
+		</td>
+		<td>
+			<input class="form-control rounded-0 validate[required,custom[onlyLetterSp],maxSize[20]]" type="text" data-bind="value:ris_Mitigation, visible: ris_IsDone ">
+			<span data-bind="text:ris_Mitigation,visible : !ris_IsDone()"></span>
+		</td>
+		<td>
+			<div data-bind="visible :ris_IsDone">
+				<input class="full-width" data-bind="kendoDropDownList: { data: $root.status, dataTextField: 'Text', dataValueField: 'Value', value: ris_Status, enabled:ris_IsDone}" />
+			</div>
+			<span data-bind="text:$root.status()[ris_Status()-1].Text,visible : !ris_IsDone()"></span>
+		</td>
+		<td>
+			<div class="validate[required]" style="visibility:hidden" data-bind="value: ris_AssignedTo" />
+			<div data-bind="visible :ris_IsDone">
+				<input class="full-width" data-bind="kendoDropDownList: { data: $root.assignedTo, dataTextField: 'Text', dataValueField: 'Text', value: ris_AssignedTo, optionLabel:'Choose..'}" />
+			</div>
+			@*<input class="form-control rounded-0 mb-2 validate[required,custom[onlyLetterSp]]" type="text" data-bind="value:ris_AssignedTo, visible : ris_IsDone">*@
+			<span data-bind="text:ris_AssignedTo, visible: !ris_IsDone()"></span>
+		</td>
+		<td class="action">
+			<i data-icon="edit" data-bind="click:$root.editRisk,visible : !ris_IsDone(), style: { pointerEvents: ris_Status()!=3 ? 'auto' : 'none'},css: { edit: ris_Status()!=3}"></i>
+			<i data-icon="clear" data-bind="click:$root.removeRisk, visible : !ris_IsDone(), style: { pointerEvents: ris_Status()!=3 ? 'auto' : 'none'},css: { clear: ris_Status()!=3}""/>
+			<i data-icon="cancel" data-bind="click:$root.cancelRisk, visible: ris_IsDone() && ris_Id"></i>
+			<i data-icon="clear" class="clear" data-bind="click:$root.removeRisk, visible: !ris_Id()"></i>
+		</td>
+	</tr>
+</script>
+<script>
+	$(document).ready(function () {
+		$("#riskForm").validationEngine('attach', {'updatePromptsPosition':true});
+	});
+	ko.applyBindings(new RiskHeaderVM(), document.getElementById('RiskHeader'));
+	var riskVM = new RiskViewModel();
+	ko.applyBindings(riskVM, document.getElementById('ProjectRiskView'));
+
+    var checkduplicate = function (field, rules, i, options) {
+        var count = 0; var returnmesage = '';
+        $.each(riskVM.projectRisks(), function (index, val) {
+            if (field.val() == val.ris_Risk_Issue()) {
+                count = count + 1;
+            }
+        })
+        if (count > 1) {
+            returnmesage = "Risk already exists";
+            return returnmesage;
+        }
+        else
+            return false;
+    }
+
+</script>

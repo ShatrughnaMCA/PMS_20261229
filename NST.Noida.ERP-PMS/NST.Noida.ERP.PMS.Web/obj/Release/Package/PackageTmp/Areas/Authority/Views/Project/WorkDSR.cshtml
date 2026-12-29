@@ -1,0 +1,88 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "DSR";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Authority/Project/ManageDSR">Manage Estimation</a></li></ol>');
+</script>
+
+<style>
+    .k-numerictextbox .k-numeric-wrap{
+        border-radius: 0 !important;
+    }
+    .k-numeric-wrap .k-select{
+        /*pointer-events: none;*/
+    }
+</style>
+
+<form class="content-area page-spcaing" id="dsr-container">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="row m-0">
+            <div class="col-md-8 pl-0 pt-2 d-block" style="max-width:75%;flex:75% !important;">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2">Work DSR</h1>
+
+            </div>
+            <div class="col-md-4 pt-2 pr-0" style="max-width:25%;flex:25% !important;">
+                <div class="financial-year input-group">
+                    <div class="input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                        <div class="input-group-prepend rounded-0">
+                            <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                        </div>
+                        <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _vvm.DSRVM().FinancialYear" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3">
+                <label>DSR Code</label>
+                <input type="text" class="form-control rounded-0" data-bind="value: _vvm.DSRVM().DSRCode" />
+            </div>
+            <div class="col-md-3">
+                <label>DSR Rate</label>
+                <input type="number" id="DSRRate" class="form-control rounded-0 full-width" data-bind="kendoNumericTextBox: _vvm.DSRVM().DSRRate" />
+            </div>
+            <div class="col-md-2">
+                <label>DSR Type</label>
+                <input id="DSRType" class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: _vvm.DSRTypeDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _vvm.DSRVM().DSRType}" />
+            </div>
+
+            <div class="col-md-2">
+                <label>DSR UNIT</label>
+                <input id="Unit" class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: _vvm.UnitDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _vvm.DSRVM().Unit}" />
+            </div>
+            <div class="col-md-2">
+                <label>Work Type</label>
+                <input id="WorkType" class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: _vvm.WorkTypeDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _vvm.DSRVM().WorkType}" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <label>DSR Description</label>
+                <textarea class="form-control rounded-0" rows="3" data-bind="value: _vvm.DSRVM().Description"></textarea>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <label class="full-width" style="visibility:hidden;">Button</label>
+                <input type="button" class="btn btn-custom btn-submit btn-sm text-uppercase" value="Submit" data-bind="click: _vvm.SaveProjectWorkDSR" />
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="~/Areas/Authority/Content/Script/ProjectDSRKOVM.js"></script>
+<script>
+    SetMenuAsSelected("Project");
+
+    var _vvm = new ProjectDSRVVM();
+    ko.applyBindings(_vvm, document.getElementById('dsr-container'));
+
+    _vvm.InitializeWorkDSRPage();
+
+</script>

@@ -1,0 +1,257 @@
+﻿@using NST.Noida.ERP.PMS.Models.BusinessModels;
+@using NST.Noida.ERP.PMS.Common.Constants;
+
+@{
+    if (ViewBag.PartyId > 0) { ViewBag.Title = "Edit Party"; }
+    else { ViewBag.Title = "Add Party"; }
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script type="text/javascript">
+    var _duplicateRecord = '@PartMasterIds.Exist';
+    var party_contractor = '@PartMasterIds.Contractor';
+    var party_employee = '@PartMasterIds.Employee';
+    var party_allottee = '@PartMasterIds.Allottee';
+</script>
+
+<script>
+    if ("@ViewBag.Title" == "Add Party") {
+        $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/General/ManageContractor/ManagePartyMaster">Manage Contractor Data</a></li><li class="breadcrumb-item active"><a href="/General/ManageContractor/AddEditParty?Length=0">Add Contractor</a></li></ol>');
+    }
+    else {
+        $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/General/ManageContractor/ManagePartyMaster">Manage Contractor Data</a></li><li class="breadcrumb-item active"><a href="/General/ManageContractor/AddEditParty/@ViewBag.PartyId">Edit Contractor</a></li></ol>');
+    }
+</script>
+
+<div class="content-area">
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="col-12 mt-2">
+            <div class="row mb-3">
+                <div class="col-12 pl-0 pr-0">
+                    @{
+                        if (ViewBag.PartyId > 0)
+                        { <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3">Edit Contractor</h2> }
+                        else
+                        { <h2 class="blue sub-title di-blck text-uppercase bdr-btm-green pb-2 mb-3">Add Contractor</h2> }
+                    }
+                </div>
+                <div class="col-12 mb-3">
+                    <form id="addEditParty">
+                        <div class="row">
+                            <div class="col-12 pl-0 pr-0">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label class="required">Is Ledger</label>
+                                        <div class="row" data-bind="visible :( PartyVM().PartyId()==null)">
+                                            <div class="col-3">
+                                                <label class="rdio-inr-cont">
+                                                    Yes
+                                                    <input type="radio" data-bind="checked: PartyVM().IsLedgerId, checkedValue: true" />
+                                                    <span class="circmark"></span>
+                                                </label>
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="rdio-inr-cont">
+                                                    No
+                                                    <input type="radio" data-bind="checked: PartyVM().IsLedgerId, checkedValue: false" />
+                                                    <span class="circmark"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div data-bind="visible :( PartyVM().PartyId()!=null)">
+                                            <span class="form-control full-width rounded-0" readonly data-bind="text:IsLedgerName()"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-9 " data-bind="visible:PartyVM().IsLedgerId()">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <label class="required">Account Category</label>
+                                                <div class="" data-bind="value: PartyVM().COALedgerDetail().AccountCategoryId,visible :( PartyVM().PartyId()==null),css:{'validate[required]':PartyVM().IsLedgerId()}">
+                                                    <input class="form-control full-width rounded-0 setWidth pr-0"
+                                                           data-bind="kendoComboBox: { data: AccountCategoryCombo, dataTextField  :'AccountCategoryDescription', dataValueField  :'AccountCategoryId', value: PartyVM().COALedgerDetail().AccountCategoryId, selectedOptions: '--Select--'}" />
+                                                </div>
+                                                <div data-bind="visible :( PartyVM().PartyId()!=null)">
+                                                    <span class="form-control full-width rounded-0" readonly data-bind="text:PartyVM().COALedgerDetail().AccountCategoryName()"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="required">Account Head</label>
+                                                <div class="" data-bind="value: PartyVM().COALedgerDetail().AccountHeadId,visible :( PartyVM().PartyId()==null),css:{'validate[required]':PartyVM().IsLedgerId()}">
+                                                    <input class="form-control full-width rounded-0 setWidth"
+                                                           data-bind="kendoComboBox: { data: AccountHeadCombo, dataTextField  :'LedgerName', dataValueField  :'LedgerId', value: PartyVM().COALedgerDetail().AccountHeadId, selectedOptions: '--Select--'}" />
+                                                </div>
+                                                <div data-bind="visible :( PartyVM().PartyId()!=null)">
+                                                    <span class="form-control full-width rounded-0" readonly data-bind="text:PartyVM().COALedgerDetail().AccountHeadName()"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4 Correspondence_tootlip">
+                                                <label class="required">Primary Account</label>
+                                                <div class="" data-bind="value: PartyVM().COALedgerDetail().PrimaryAccountId,visible :( PartyVM().PartyId()==null),css:{'validate[required]':PartyVM().IsLedgerId()}">
+                                                    <input class="form-control full-width rounded-0 setWidth"
+                                                           data-bind="kendoComboBox: { data: PrimaryAccountCombo, dataTextField  :'LedgerName', dataValueField  :'LedgerId', value: PartyVM().COALedgerDetail().PrimaryAccountId, selectedOptions: '--Select--'}" />
+                                                </div>
+                                                <div data-bind="visible :( PartyVM().PartyId()!=null)">
+                                                    <span class="form-control full-width rounded-0" readonly data-bind="text:PartyVM().COALedgerDetail().PrimaryAccountName()"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label class="required">Contractor Type</label>
+                                        <div data-bind="visible :( PartyVM().PartyId()==null)">
+                                            <div class="validate[required]" data-bind="value: PartyVM().PartyTypeId">
+                                                <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: PartyTypeList, dataTextField   :'ConfigText', dataValueField  :'ConfigurationId', value: PartyVM().PartyTypeId}" />
+                                            </div>
+                                        </div>
+                                        <div data-bind="visible :(PartyVM().PartyId()!=null)">
+                                            <span class="form-control full-width rounded-0" readonly data-bind="text:PartyTypeName()"></span>
+                                        </div>
+                                    </div>
+                                    <div class="" data-bind="if:(PartyVM().PartyTypeId() != 28 && PartyVM().PartyTypeId() != '' && PartyVM().PartyTypeId() != undefined),css: { 'col-md-3': (PartyVM().PartyTypeId() != 28 && PartyVM().PartyTypeId() != '' && PartyVM().PartyTypeId() != undefined) }">
+                                        <label class="required">Type</label>
+                                        <div class="validate[required]" data-bind="value: PartyVM().EntityTypeId">
+                                            <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: EntityTypeList, dataTextField   :'ConfigText', dataValueField  :'ConfigurationId', value: PartyVM().EntityTypeId}" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="required">Contractor Name</label>
+                                        <input type="text" data-bind="value:PartyVM().PartyName" maxlength="300" class="form-control rounded-0 mb-1 text-left validate[required]">
+                                    </div>
+                                    <div class="col-md-3 Correspondence_tootlip" data-bind="visible:PartyVM().IsLedgerId()">
+                                        <label class="required">Ledger Name</label>
+                                        <input type="text" data-bind="value:PartyVM().LedgerName,css:{'validate[required]':PartyVM().IsLedgerId()}" maxlength="300" class="form-control rounded-0 mb-1 text-left">
+                                    </div>
+                                    <div class="col-md-3" id="DivEmployee" data-bind="if:(PartyVM().PartyTypeId() == 28 && PartyVM().PartyTypeId() != undefined)">
+                                        <label class="">Employee ID</label>
+                                        <input type="text" data-bind="value:PartyVM().EmployeeId" maxlength="50" class="form-control rounded-0 mb-1 text-left ">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label class="">Bank</label>
+                                        <input type="text" data-bind="value:PartyVM().BankName" maxlength="100" class="form-control rounded-0 mb-1 text-left">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="">Branch</label>
+                                        <input type="text" data-bind="value:PartyVM().BranchName" maxlength="200" class="form-control rounded-0 mb-1 text-left">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="">IFSC Code</label>
+                                        <input type="text" data-bind="value:PartyVM().IFSCode" maxlength="25" class="form-control rounded-0 mb-1 text-left">
+                                    </div>
+                                    <div class="col-md-3 Correspondence_tootlip">
+                                        <label class="">Contractor Account Number</label>
+                                        <input type="text" data-bind="value:PartyVM().PartyAcno" maxlength="25" class="form-control rounded-0 mb-1 text-left validate[custom[integer]]">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label class="">Phone Number</label>
+                                        <input type="text" data-bind="value:PartyVM().PhoneNo" maxlength="11" class="form-control rounded-0 mb-1 text-left validate[custom[phoneNo]]">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="">Mobile Number</label>
+                                        <input type="text" data-bind="value:PartyVM().MobileNo" maxlength="10" class="form-control rounded-0 mb-1 text-left validate[custom[mobileNo]]">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="">Email ID</label>
+                                        <input type="text" data-bind="value:PartyVM().EmailId" maxlength="60" class="form-control rounded-0 mb-1 text-left">
+                                    </div>
+                                    <div class="col-md-3 Correspondence_tootlip">
+                                        <label class="">PAN</label>
+                                        <input type="text" data-bind="value:PartyVM().PanNo" maxlength="10" class="form-control rounded-0 mb-1 text-left validate[custom[panNo]]">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="">Aadhaar Number</label>
+                                        <input type="text" data-bind="value:PartyVM().AadhaarNumber" maxlength="16" class="form-control rounded-0 mb-1 text-left validate[custom[aadhaarno]]">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="">GST Number</label>
+                                        <input type="text" data-bind="value:PartyVM().GSTNo" maxlength="20" class="form-control rounded-0 mb-1 text-left validate[custom[gstNo]]">
+                                    </div>
+                                </div>
+                                <div class="row" id="DivCompany" data-bind="if:(PartyVM().EntityTypeId() == 76 && PartyVM().EntityTypeId() != undefined)">
+                                    <div class="col-md-3">
+                                        <label class="">TIN/TAN Number</label>
+                                        <input type="text" data-bind="value:PartyVM().TinTanNo" maxlength="10" class="form-control rounded-0 mb-1 text-left validate[custom[tintanNo]]">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="">Service Tax Number</label>
+                                        <input type="text" data-bind="value:PartyVM().ServiceTaxNo" maxlength="25" class="form-control rounded-0 mb-1 text-left ">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="">Authorized Signatory</label>
+                                        <input type="text" data-bind="value:PartyVM().AuthorizedSignatory" maxlength="300" class="form-control rounded-0 mb-1 text-left ">
+                                    </div>
+                                </div>
+                                <div class="row" id="DivIndiviual" data-bind="if:(PartyVM().EntityTypeId() == 75 && PartyVM().PartyTypeId() == 32 && PartyVM().EntityTypeId() != undefined)">
+                                    <div class="col-md-3">
+                                        <label class="">Gender</label>
+                                        <div class="" data-bind="value: PartyVM().Gender">
+                                            <input class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: GenderList, dataTextField   :'ConfigText', dataValueField  :'ConfigurationId', value: PartyVM().Gender, optionLabel : ' -- Select --'}" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="">Date of Birth</label>
+                                        <div type="hidden" class="validate[custom[date]]" data-bind="value: PartyVM().DateofBirth()!=null? moment(PartyVM().DateofBirth()).format('DD-MM-YYYY'):PartyVM().DateofBirth">
+                                            <div class="k-content" data-provide="datepicker">
+                                                <input onchange="this.focus()" id="dateofBirth"
+                                                       class="form-control full-width rounded-0 setWidth" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: PartyVM().DateofBirth, format: 'dd-MMM-yyyy',min: minDate }" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="">Father's Name</label>
+                                        <input type="text" data-bind="value:PartyVM().FatherName" maxlength="200" class="form-control rounded-0 mb-1 text-left ">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="">Mother's Name</label>
+                                        <input type="text" data-bind="value:PartyVM().MotherName" maxlength="200" class="form-control rounded-0 mb-1 text-left ">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="required">Permanent Address</label>
+                                        <textarea colspan="8" rowspan="8" maxlength="300" data-bind="value:PartyVM().PartyAddress" class="form-control rounded-0 mb-1 text-left validate[required]"></textarea>
+                                    </div>
+                                    <div class="col-md-6 Correspondence_tootlip">
+                                        <label class="required">Correspondence Address</label>
+                                        <textarea colspan="8" rowspan="8" maxlength="300" data-bind="value:PartyVM().CorrespondenceAddress" class="form-control rounded-0 mb-1 text-left validate[required]"></textarea>
+                                    </div>
+                                </div>
+                                <div class="row mx-0 mt-0">
+                                    <div class="row mx-0 mt-1">
+                                        <div class="col-12 text-center moveRight pl-0 pr-0">
+                                            <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: partyKOVM.CancelData" />
+                                            <input type="submit" value="Save" class="btn btn-custom btn-submit text-uppercase" data-bind="click: partyKOVM.SaveData" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Areas/General/Content/party.js"></script>
+
+<script type="text/javascript">
+
+    var partyId = '@ViewBag.PartyId' != '' ? '@ViewBag.PartyId' : '';
+    var partyKOVM = new PartyKOVM();
+    ko.applyBindings(partyKOVM, document.getElementById('addEditParty'));
+
+    $(document).ready(function () {
+        $("#addEditParty").validationEngine('attach');
+        if (partyId != '') {
+            partyKOVM.GetPartybyId(partyId);
+        }
+    })
+
+</script>

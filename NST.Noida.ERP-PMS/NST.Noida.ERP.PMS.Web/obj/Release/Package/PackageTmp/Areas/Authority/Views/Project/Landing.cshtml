@@ -1,0 +1,97 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "Landing";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var _loginInfo = (NST.Noida.ERP.PMS.Common.SessionUserInfoModel)Session["CurrentUserDetail"];    
+}
+<style>
+    .card {
+        background-color: #e9ecef;
+        border-radius: 0;
+        width: 170px;
+        height: 180px;
+        flex: 170px;
+    }
+
+    .card-body {
+        font-size: 12px;
+        text-align: center !important;
+        display: -webkit-box;
+        -webkit-box-pack: center;
+        -webkit-box-align: center;
+    }
+</style>
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0" id="breadCrumb">
+        <ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">
+            <li class="breadcrumb-item"><a href="/Home/">Home</a></li>
+            <li class="breadcrumb-item active"><a href="/Authority/Project/Landing">Project</a></li>
+        </ol>
+    </div>
+</div>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 mt-3 mb-4">
+        <div class="row">
+            @{
+                if (_loginInfo.UserID == 1613)
+                {
+                    <div class="col-md-2">
+                        <div class="card">
+                            <div class="card-body">
+                                <a class="text-uppercase" href="/Authority/Project/ManageEstimation"><b>Project Estimation</b></a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            <div class="col-md-2">
+                <div class="card">
+                    <div class="card-body">
+                        <a class="text-uppercase" href="/Authority/Project/Manage"><b>Mange Project</b></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card">
+                    <div class="card-body">
+                        <a class="text-uppercase" href="/Authority/Project/OverviewStatus"><b>Project Overview</b></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card">
+                    <div class="card-body">
+                        <a class="text-uppercase" href="/Authority/Project/ManageWorkInfo"><b>Project Work Info</b></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card">
+                    <div class="card-body">
+                        <a class="text-uppercase" href="/Authority/Project/ManageDSR"><b>Manage DSR</b></a>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-md-2">
+                <div class="card">
+                    <div class="card-body">
+                        <a class="text-uppercase" href="/Authority/Project/ManageSpecification"><b>Specification (Details of Measurement)</b></a>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+        </div>
+    </div>
+</div>
+
+<script>
+    SetMenuAsSelected("Project");
+</script>

@@ -1,0 +1,911 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+
+@{
+    ViewBag.Title = "Add Project";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var _ProjectId = ViewBag.ProjectId;
+    var _PageTitle = ViewBag.PageTitle;
+    bool _IsEditProject = ViewBag.IsEditProject;
+}
+<link href="~/Areas/Authority/Content/Style/ProjectSidebarStyle.css" rel="stylesheet" />
+
+<script>
+    if ("@ViewBag.ProjectId" > 0) {
+        $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">'
+            + '<li class="breadcrumb-item"><a href="/">Home</a></li>'
+            + '<li class="breadcrumb-item active"><a href="/Authority/Project/ManageProject">Manage Project</a></li>'
+            + '<li class="breadcrumb-item active"><a href="/Authority/Project/Edit/@ViewBag.ProjectId" >Edit Project</a></li>'
+        + '</ol>'); 
+    }
+    else {
+        $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">'
+            + '<li class="breadcrumb-item"><a href="/">Home</a></li>'
+            + '<li class="breadcrumb-item active"><a href="/Authority/Project/ManageProject">Manage Project</a></li>'
+            + '<li class="breadcrumb-item active"><a href="/Authority/Project/Register">Add Project</a></li>'
+        + '</ol>');
+    }
+    var _IsEditProject = '@_IsEditProject';
+</script>
+
+<style>
+    body {
+        overflow-y: hidden;
+    }
+    li{
+        text-transform: uppercase !important;
+        font-weight:bold;
+    }
+    .k-datepicker, .k-picker-wrap, .k-dropdown, .k-dropdown-wrap {
+        border-radius: 0px !important;
+    }
+    .btn{
+        text-transform: uppercase !important;
+    }
+    
+</style>
+<div id="addProject" class="content-area page-spcaing" style="overflow-y:scroll; height:70vh;">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block pb-0">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2 pb-2">@_PageTitle</h1>
+            <div class="text-right d-inline-block float-right" style="min-width:25%;">
+                <div class="financial-year input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                    <div class="input-group-prepend rounded-0">
+                        <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                    </div>
+                    <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="hidden">
+            <input type="hidden" id="NewProjectId" />
+            <input type="hidden" id="pro_ProjectId" />
+            <input type="hidden" id="TranPro_Id" />
+            <input type="hidden" id="mil_Id" />
+
+            <input type="hidden" id="fileProjectReport" />
+            <input type="hidden" id="hdnProjectId" value="@ViewBag.ProjectId" />
+        </div>
+        <div class="row mx-0 mt-2">
+            <div class="col-sm-3 col-md-2 col-lg-2 p-0" style="background: #c6d9e8;">
+                <div class="sidebar" id="sampleTabs">
+                    <ul class="nav nav-tabs full-width tabs custom-tabs p-0 mb-3">
+                        <li>
+                            <a class="full-width float-left active show" id="lnkProjectDetails" data-toggle="tab" href="#tab1" role="tab" aria-controls="tab1">
+                                <span class="float-left">Information</span><span style="text-align:right" class="float-right addIcon1 fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="full-width float-left" id="lnkProjectTeam" data-toggle="tab" href="#tab2" role="tab" aria-controls="tab2">
+                                <span class="float-left">Contract Bond</span><span style="text-align:right" class="float-right addIcon2 fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="full-width float-left" id="lnkNITRates" data-toggle="tab" href="#tab3" role="tab" aria-controls="tab3">
+                                <span class="float-left">Documents</span><span style="text-align:right" class="float-right addIcon3 fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="full-width float-left" id="lnkNegotiationRate" data-toggle="tab" href="#tab4" role="tab" aria-controls="tab4">
+                                <span class="">Negotiation</span><span style="text-align:right" class="float-right addIcon4 fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="full-width float-left" id="lnkProjectMilestone" data-toggle="tab" href="#tab5" role="tab" aria-controls="tab5">
+                                <span class="">Milestone</span><span style="text-align:right" class="float-right addIcon5 fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="full-width float-left" id="lnkTentativeVariation" data-toggle="tab" href="#tab6" role="tab" aria-controls="tab6">
+                                <span class="">Variation</span><span style="text-align:right" class="float-right addIcon6 fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="full-width float-left" id="lnkProjectClosure" data-toggle="tab" href="#tab7" role="tab" aria-controls="tab7">
+                                <span class="">Closure</span><span style="text-align:right" class="float-right addIcon7 fa fa-chevron-down" aria-hidden="true"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-sm-9 col-md-10 col-lg-10 pr-0 tab-content project-inner-tab">
+                <div class="tab-pane fade active show" id="tab1" role="tabpanel">
+                    @Html.Partial("_PartialProjectInfo")
+                </div>
+
+                <div class="tab-pane" id="tab2" role="tabpanel">
+                    @Html.Partial("_PartialContractBond")
+                </div>
+
+                <div class="tab-pane" id="tab3" role="tabpanel">
+                    @Html.Partial("_PartialProjectDocument")
+                </div>
+
+                <div class="tab-pane" id="tab4" role="tabpanel">
+                    @Html.Partial("_NegotiationRate")
+                </div>
+
+                <div class="tab-pane" id="tab5" role="tabpanel">
+                    @Html.Partial("_ProjectMileStone")
+                </div>
+
+                <div class="tab-pane" id="tab6" role="tabpanel">
+                    @Html.Partial("_TentativeVariation")
+                </div>
+
+                <div class="tab-pane" id="tab7" role="tabpanel">
+                    @Html.Partial("_ProjectClosure")
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    SetMenuAsSelected("Project");
+
+    jQuery("#FinancialYearDropDownList").kendoDropDownList({
+        //"change": self.AllocationDropDownListChangeEvent,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": {
+                "read": {
+                    "url": '/Authority/Project/GetFinancialYearDropDownAsDataSource'
+                }
+            },
+            "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "Text", "dataValueField": "Value", "filter": "contains", "optionLabel": "---select---"
+    });
+
+    var draftName = '@ViewBag.DraftName';
+    if (draftName == 'A')
+        projectClosureKOVM.ClosureUpdate.pro_status(1);
+
+    if (draftName == 'W')
+        projectClosureKOVM.IsWaitingForApprovalProject(true);
+
+    $(document).ready(function () {
+       
+    
+
+    });
+
+    //$('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+    //    var target = $(e.target).attr("href") // activated tab
+    //    var activeTab = target;
+
+    //    if (globalIsDraft == "false") {
+    //        return false;
+    //    }
+
+    //    if (activeTab == "#tab2") {
+
+    //        var ProjectDetailsvalid = false;
+    //        ProjectDetailsvalid = $(".projectFirst").validationEngine("validate", { validateNonVisibleFields: true });
+            
+    //        if (ProjectDetailsvalid == true) {
+    //            if (projectVM.AfterSaveFlag() == false) {
+    //                //projectVM.SaveAsDraft();
+    //            }
+    //        }
+    //        else {
+    //            $('#loader').show();
+    //            $('.nav-tabs a[href="#tab' + 1 + '"]').tab('show');
+    //            $('#loader').hide();
+    //            $(".projectFirst").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+    //    }
+    //    else if (activeTab == "#tab3") {
+
+    //        var ProjectDetailsvalid = false;
+    //        ProjectDetailsvalid = $(".projectFirst").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (ProjectDetailsvalid == true) {
+    //            if (projectVM.AfterSaveFlag() == false) {
+    //                projectVM.SaveAsDraft();
+    //            }
+    //        }
+    //        else {
+    //            $('#loader').show();
+    //            $('.nav-tabs a[href="#tab' + 1 + '"]').tab('show');
+    //            $('#loader').hide();
+    //            $(".projectFirst").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var ProjectTeamvalid = false;
+    //        ProjectTeamvalid = $("#projectTeamForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (ProjectTeamvalid == true) {
+    //            if (projectTeamKOVM.AfterSaveFlag() == false) {
+    //                projectTeamKOVM.SaveAsDraft();
+    //            }
+    //        }
+    //        else {
+    //            $('#loader').show();
+                
+    //            $("#projectTeamForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 2 + '"]').tab('show');
+    //            $('#loader').hide();
+    //            $("#projectTeamForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+    //    }
+
+    //    else if (activeTab == "#tab5") {
+
+    //        var ProjectDetailsvalid = false;
+    //        ProjectDetailsvalid = $(".projectFirst").validationEngine("validate", { validateNonVisibleFields: true });
+    //        //ProjectDetailsvalid=$(".projectFirst").validationEngine('attach', { promptPosition: "topRight", validationEventTrigger: "submit", showArrow: true,validateNonVisibleFields: true, updatePromptsPosition: true});
+    //        if (ProjectDetailsvalid == true) {
+    //            if (projectVM.AfterSaveFlag() == false) {
+    //                projectVM.SaveAsDraft();
+    //                //alert(ProjectDetailsvalid);
+    //            }
+    //        }
+    //        else {
+    //            $('#loader').show();
+    //            //alert("Please Insert Project Details Data First");
+    //            //$(".projectFirst").validationEngine('validate');
+    //            $('.nav-tabs a[href="#tab' + 1 + '"]').tab('show');
+    //            $('#loader').hide();
+    //            $(".projectFirst").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var ProjectTeamvalid = false;
+    //        ProjectTeamvalid = $("#projectTeamForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (ProjectTeamvalid == true) {
+    //            if (projectTeamKOVM.AfterSaveFlag() == false) {
+    //                projectTeamKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            $('#loader').show();
+    //            //alert("Please Insert Project Team Data First");
+    //            //$("#projectTeamForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 2 + '"]').tab('show');
+    //            $('#loader').hide();
+    //            $("#projectTeamForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var NITRatesvalid = false;
+    //        NITRatesvalid = $("#NITRatesForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (NITRatesvalid == true) {
+    //            if (nITRatesKOVM.AfterSaveFlag() == false) {
+    //                nITRatesKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+
+    //        }
+    //        else {
+    //            $('#loader').show();
+    //            //alert("Please Insert NIT Rates Data First");
+    //            //$("#NITRatesForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 3 + '"]').tab('show');
+    //            $('#loader').hide();
+    //            $("#NITRatesForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+    //    }
+
+    //    else if (activeTab == "#tab4") {
+
+    //        var ProjectDetailsvalid = false;
+    //        ProjectDetailsvalid = $(".projectFirst").validationEngine("validate", { validateNonVisibleFields: true });
+    //        //ProjectDetailsvalid=$(".projectFirst").validationEngine('attach', { promptPosition: "topRight", validationEventTrigger: "submit", showArrow: true,validateNonVisibleFields: true, updatePromptsPosition: true});
+    //        if (ProjectDetailsvalid == true) {
+    //            if (projectVM.AfterSaveFlag() == false) {
+    //                projectVM.SaveAsDraft();
+    //                //alert(ProjectDetailsvalid);
+    //            }
+    //        }
+    //        else {
+    //            $('#loader').show();
+    //            //alert("Please Insert Project Details Data First");
+    //            //$(".projectFirst").validationEngine('validate');
+    //            $('.nav-tabs a[href="#tab' + 1 + '"]').tab('show');
+    //            $('#loader').hide();
+    //            $(".projectFirst").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var ProjectTeamvalid = false;
+    //        ProjectTeamvalid = $("#projectTeamForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (ProjectTeamvalid == true) {
+    //            if (projectTeamKOVM.AfterSaveFlag() == false) {
+    //                projectTeamKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            $('#loader').show();
+    //            //alert("Please Insert Project Team Data First");
+    //            //$("#projectTeamForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 2 + '"]').tab('show');
+    //            $('#loader').hide();
+    //            $("#projectTeamForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var NITRatesvalid = false;
+    //        NITRatesvalid = $("#NITRatesForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (NITRatesvalid == true) {
+    //            if (nITRatesKOVM.AfterSaveFlag() == false) {
+    //                nITRatesKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+
+    //        }
+    //        else {
+    //            $('#loader').show();
+    //            //alert("Please Insert NIT Rates Data First");
+    //            //$("#NITRatesForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 3 + '"]').tab('show');
+    //            $('#loader').hide();
+    //            $("#NITRatesForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var COntractorDetailsvalid = false;
+    //        COntractorDetailsvalid = $("#ContractorDetailsForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (COntractorDetailsvalid == true)
+    //        {
+    //            if (contractorDetailsKOVM.AfterSaveFlag() == false) {
+    //                contractorDetailsKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //                //var x = contractorDetailsKOVM.IsCbNumberExist();
+
+    //            }
+    //        }
+    //        else {
+    //            $('#loader').show();
+    //            //alert("Please Insert Contractor Details Data First");
+    //            //$("#ContractorDetailsForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 5 + '"]').tab('show');
+    //            $('#loader').hide();
+    //            $("#ContractorDetailsForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //    }
+
+    //    else if (activeTab == "#tab5") {
+
+    //        var ProjectDetailsvalid = false;
+    //        ProjectDetailsvalid = $(".projectFirst").validationEngine("validate", { validateNonVisibleFields: true });
+    //        //ProjectDetailsvalid=$(".projectFirst").validationEngine('attach', { promptPosition: "topRight", validationEventTrigger: "submit", showArrow: true,validateNonVisibleFields: true, updatePromptsPosition: true});
+    //        if (ProjectDetailsvalid == true) {
+    //            if (projectVM.AfterSaveFlag() == false) {
+    //                projectVM.SaveAsDraft();
+    //                //alert(ProjectDetailsvalid);
+    //            }
+    //        }
+    //        else {
+    //            $('#loader').show();
+    //            //alert("Please Insert Project Details Data First");
+    //            //$(".projectFirst").validationEngine('validate');
+    //            $('.nav-tabs a[href="#tab' + 1 + '"]').tab('show');
+    //            $('#loader').hide();
+    //            $(".projectFirst").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var ProjectTeamvalid = false;
+    //        ProjectTeamvalid = $("#projectTeamForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (ProjectTeamvalid == true) {
+    //            if (projectTeamKOVM.AfterSaveFlag() == false) {
+    //                projectTeamKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            $('#loader').show();
+    //            //alert("Please Insert Project Team Data First");
+    //            //$("#projectTeamForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 2 + '"]').tab('show');
+    //            $('#loader').hide();
+    //            $("#projectTeamForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var NITRatesvalid = false;
+    //        NITRatesvalid = $("#NITRatesForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (NITRatesvalid == true) {
+    //            if (nITRatesKOVM.AfterSaveFlag() == false) {
+    //                nITRatesKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+
+    //        }
+    //        else {
+    //            $('#loader').show();
+    //            //alert("Please Insert NIT Rates Data First");
+    //            //$("#NITRatesForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 3 + '"]').tab('show');
+    //            $('#loader').hide();
+    //            $("#NITRatesForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var COntractorDetailsvalid = false;
+    //        COntractorDetailsvalid = $("#ContractorDetailsForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (COntractorDetailsvalid == true) {
+    //            if (contractorDetailsKOVM.AfterSaveFlag() == false) {
+    //                contractorDetailsKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            $('#loader').show();
+    //            //alert("Please Insert Contractor Details Data First");
+    //            //$("#ContractorDetailsForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 5 + '"]').tab('show');
+    //            $('#loader').hide();
+    //            $("#ContractorDetailsForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+
+    //        var NegotiationRatevalid = false;
+    //        NegotiationRatevalid = $("#NegotiationRateForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (NegotiationRatevalid == true) {
+    //            if (negotiationRateKOVM.AfterSaveFlag() == false) {
+    //                negotiationRateKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Negotiation Rate Data First");
+    //            //$("#NegotiationRateForm").validationEngine("validate");
+    //            //$("#NegotiationRateForm").validationEngine('attach', { 'updatePromptsPosition': true });
+    //            $('.nav-tabs a[href="#tab' + 6 + '"]').tab('show');
+    //            $("#NegotiationRateForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+
+    //        }
+
+    //    }
+
+    //    else if (activeTab == "#tab6") {
+
+    //        var ProjectDetailsvalid = false;
+    //        ProjectDetailsvalid = $(".projectFirst").validationEngine("validate", { validateNonVisibleFields: true });
+    //        //ProjectDetailsvalid=$(".projectFirst").validationEngine('attach', { promptPosition: "topRight", validationEventTrigger: "submit", showArrow: true,validateNonVisibleFields: true, updatePromptsPosition: true});
+    //        if (ProjectDetailsvalid == true) {
+    //            if (projectVM.AfterSaveFlag() == false) {
+    //                projectVM.SaveAsDraft();
+    //                //alert(ProjectDetailsvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Project Details Data First");
+    //            //$(".projectFirst").validationEngine('validate');
+    //            $('.nav-tabs a[href="#tab' + 1 + '"]').tab('show');
+    //            $(".projectFirst").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var ProjectTeamvalid = false;
+    //        ProjectTeamvalid = $("#projectTeamForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (ProjectTeamvalid == true) {
+    //            if (projectTeamKOVM.AfterSaveFlag() == false) {
+    //                projectTeamKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Project Team Data First");
+    //            //$("#projectTeamForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 2 + '"]').tab('show');
+    //            $("#projectTeamForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var NITRatesvalid = false;
+    //        NITRatesvalid = $("#NITRatesForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (NITRatesvalid == true) {
+    //            if (nITRatesKOVM.AfterSaveFlag() == false) {
+    //                nITRatesKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+
+    //        }
+    //        else {
+    //            //alert("Please Insert NIT Rates Data First");
+    //            //$("#NITRatesForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 3 + '"]').tab('show');
+    //            $("#NITRatesForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var COntractorDetailsvalid = false;
+    //        COntractorDetailsvalid = $("#ContractorDetailsForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (COntractorDetailsvalid == true) {
+    //            if (contractorDetailsKOVM.AfterSaveFlag() == false) {
+    //                contractorDetailsKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Contractor Details Data First");
+    //            //$("#ContractorDetailsForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 5 + '"]').tab('show');
+    //            $("#ContractorDetailsForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+
+    //        var NegotiationRatevalid = false;
+    //        NegotiationRatevalid = $("#NegotiationRateForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (NegotiationRatevalid == true) {
+    //            if (negotiationRateKOVM.AfterSaveFlag() == false) {
+    //                negotiationRateKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Negotiation Rate Data First");
+    //            //$("#NegotiationRateForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 6 + '"]').tab('show');
+    //            $("#NegotiationRateForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+
+    //        }
+
+    //        var milestoneFormvalid = false;
+    //        milestoneFormvalid = $("#milestoneForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (milestoneFormvalid == true) {
+    //            if (milestoneVM.AfterSaveFlag() == false) {
+    //                //milestoneVM.sendData(); Previous code
+
+    //                milestoneVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Milestone Data First");
+    //            //$("#milestoneForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 7 + '"]').tab('show');
+    //            $("#milestoneForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //    }
+
+    //    else if (activeTab == "#tab7") {
+
+    //        var ProjectDetailsvalid = false;
+    //        ProjectDetailsvalid = $(".projectFirst").validationEngine("validate", { validateNonVisibleFields: true });
+    //        //ProjectDetailsvalid=$(".projectFirst").validationEngine('attach', { promptPosition: "topRight", validationEventTrigger: "submit", showArrow: true,validateNonVisibleFields: true, updatePromptsPosition: true});
+    //        if (ProjectDetailsvalid == true) {
+    //            if (projectVM.AfterSaveFlag() == false) {
+    //                projectVM.SaveAsDraft();
+    //                //alert(ProjectDetailsvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Project Details Data First");
+    //            //$(".projectFirst").validationEngine('validate');
+    //            $('.nav-tabs a[href="#tab' + 1 + '"]').tab('show');
+    //            $(".projectFirst").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var ProjectTeamvalid = false;
+    //        ProjectTeamvalid = $("#projectTeamForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (ProjectTeamvalid == true) {
+    //            if (projectTeamKOVM.AfterSaveFlag() == false) {
+    //                projectTeamKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Project Team Data First");
+    //            //$("#projectTeamForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 2 + '"]').tab('show');
+    //            $("#projectTeamForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var NITRatesvalid = false;
+    //        NITRatesvalid = $("#NITRatesForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (NITRatesvalid == true) {
+    //            if (nITRatesKOVM.AfterSaveFlag() == false) {
+    //                nITRatesKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+
+    //        }
+    //        else {
+    //            //alert("Please Insert NIT Rates Data First");
+    //            //$("#NITRatesForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 3 + '"]').tab('show');
+    //            $("#NITRatesForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var COntractorDetailsvalid = false;
+    //        COntractorDetailsvalid = $("#ContractorDetailsForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (COntractorDetailsvalid == true) {
+    //            if (contractorDetailsKOVM.AfterSaveFlag() == false) {
+    //                contractorDetailsKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Contractor Details Data First");
+    //            //$("#WorkCodeDetailsForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 5 + '"]').tab('show');
+    //            $("#ContractorDetailsForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+
+    //        var NegotiationRatevalid = false;
+    //        NegotiationRatevalid = $("#NegotiationRateForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (NegotiationRatevalid == true) {
+    //            if (negotiationRateKOVM.AfterSaveFlag() == false) {
+    //                negotiationRateKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Negotiation Rate Data First");
+    //            //$("#NegotiationRateForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 6 + '"]').tab('show');
+    //            $("#NegotiationRateForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var milestoneFormvalid = false;
+    //        milestoneFormvalid = $("#milestoneForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (milestoneFormvalid == true) {
+    //            if (milestoneVM.AfterSaveFlag() == false) {
+    //                //milestoneVM.sendData(); previous code
+
+    //                milestoneVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Milestone Data First");
+    //            //$("#milestoneForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 7 + '"]').tab('show');
+    //            $("#milestoneForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var projectPaymentFormvalid = false;
+    //        projectPaymentFormvalid = $("#PaymentFormHeader").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (projectPaymentFormvalid == true) {
+    //            if (paymentVM.AfterSaveFlag() == false) {
+    //                paymentVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Project Task Data First");
+    //            //$("#PaymentFormHeader").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 8 + '"]').tab('show');
+    //            $("#PaymentFormHeader").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //    }
+
+    //    else if (activeTab == "#tab8") {
+
+    //        var ProjectDetailsvalid = false;
+    //        ProjectDetailsvalid = $(".projectFirst").validationEngine("validate", { validateNonVisibleFields: true });
+    //        //ProjectDetailsvalid=$(".projectFirst").validationEngine('attach', { promptPosition: "topRight", validationEventTrigger: "submit", showArrow: true,validateNonVisibleFields: true, updatePromptsPosition: true});
+    //        if (ProjectDetailsvalid == true) {
+    //            if (projectVM.AfterSaveFlag() == false) {
+    //                projectVM.SaveAsDraft();
+    //                //alert(ProjectDetailsvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Project Details Data First");
+    //            //$(".projectFirst").validationEngine('validate');
+    //            $('.nav-tabs a[href="#tab' + 1 + '"]').tab('show');
+    //            $(".projectFirst").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var ProjectTeamvalid = false;
+    //        ProjectTeamvalid = $("#projectTeamForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (ProjectTeamvalid == true) {
+    //            if (projectTeamKOVM.AfterSaveFlag() == false) {
+    //                projectTeamKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Project Team Data First");
+    //            //$("#projectTeamForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 2 + '"]').tab('show');
+    //            $("#projectTeamForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var NITRatesvalid = false;
+    //        NITRatesvalid = $("#NITRatesForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (NITRatesvalid == true) {
+    //            if (nITRatesKOVM.AfterSaveFlag() == false) {
+    //                nITRatesKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+
+    //        }
+    //        else {
+    //            //alert("Please Insert NIT Rates Data First");
+    //            //$("#NITRatesForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 3 + '"]').tab('show');
+    //            $("#NITRatesForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var COntractorDetailsvalid = false;
+    //        COntractorDetailsvalid = $("#ContractorDetailsForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (COntractorDetailsvalid == true) {
+    //            if (contractorDetailsKOVM.AfterSaveFlag() == false) {
+    //                contractorDetailsKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Contractor Details Data First");
+    //            //$("#ContractorDetailsForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 5 + '"]').tab('show');
+    //            $("#ContractorDetailsForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+
+    //        var NegotiationRatevalid = false;
+    //        NegotiationRatevalid = $("#NegotiationRateForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (NegotiationRatevalid == true) {
+    //            if (negotiationRateKOVM.AfterSaveFlag() == false) {
+    //                negotiationRateKOVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Negotiation Rate Data First");
+    //            //$("#NegotiationRateForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 6 + '"]').tab('show');
+    //            $("#NegotiationRateForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var milestoneFormvalid = false;
+    //        milestoneFormvalid = $("#milestoneForm").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (milestoneFormvalid == true) {
+    //            if (milestoneVM.AfterSaveFlag() == false) {
+    //                //milestoneVM.sendData(); Previous code
+
+
+    //                milestoneVM.SaveAsDraft();
+
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Milestone Data First");
+    //            //$("#milestoneForm").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 7 + '"]').tab('show');
+    //            $("#milestoneForm").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var projectPaymentFormvalid = false;
+    //        projectPaymentFormvalid = $("#PaymentFormHeader").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (projectPaymentFormvalid == true) {
+    //            if (paymentVM.AfterSaveFlag() == false) {
+    //                paymentVM.SaveAsDraft();
+    //                //alert(ProjectTeamvalid);
+    //            }
+    //        }
+    //        else {
+    //            //alert("Please Insert Project Task Data First");
+    //            //$("#PaymentFormHeader").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 8 + '"]').tab('show');
+    //            $("#PaymentFormHeader").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //        var projecttentativeVariationFormvalid = false;
+    //        projecttentativeVariationFormvalid = $("#tentativeVariation").validationEngine("validate", { validateNonVisibleFields: true });
+    //        if (projecttentativeVariationFormvalid == true) {
+    //            if (variationKOVM.AfterSaveFlag() == false) {
+    //                variationKOVM.SaveVariation();
+    //            }
+    //            //alert(ProjectTeamvalid);
+    //        }
+    //        else {
+    //            //alert("Please Insert Project Task Data First");
+    //            //$("#tentativeVariation").validationEngine("validate");
+    //            $('.nav-tabs a[href="#tab' + 9 + '"]').tab('show');
+    //            $("#tentativeVariation").validationEngine('validate', { showArrow: true, validateNonVisibleFields: true, updatePromptsPosition: true });
+    //        }
+
+    //    }
+    //});
+
+    //var Response = 0; var propertyidglobal = 0; var globallApprovedRejectFlag = ''; var globalIsDraft = '';
+    //var globalCreateBy = '';
+    //var gloablLoginUserId = ''
+
+    //function EnableDisableSumbitButton(projectid) {
+    //    //$("#loader").show();
+    //    var ProjectId = $("#hdnProjectId").val();
+    //    var ApprovedBy = $("#hdnProjectDetailsapprovedby").val();
+
+
+    //    globallApprovedRejectFlag = $("#hdnProjectDetailsApprovedFlag").val();
+    //    propertyidglobal = $("#hdnProjectDetailsapprovedby").val();
+    //    globalIsDraft = $("#hdnProjectIsDraftFlag").val();
+    //    gloablLoginUserId = $("#hdnLoginUserId").val();
+    //    globalCreateBy = $("#hdnCreatedBy").val();
+
+
+    //    globallNegotaionApprovedRejectFlag = $("#hdnNegotaionApprovedRejectFlag").val();
+    //    globallNegotaionApprovedBy = $("#hdnNegotaionApprovedBy").val();
+
+
+
+    //    if (draftName == 'W') {
+    //        $("#btnProjectDetailsSubmit").hide();
+    //        $("#btnNITRatesSubmit").hide();
+    //        $("#btnTeamSubmit").hide();
+    //        $("#btnNITRatesSubmit").hide();
+    //        $("#btnProjectDetailsSave").hide();
+    //        $("#btnTeamSave").hide();
+    //        $("#btnNITRatesSave").hide();
+    //        $("#btnContractorSave").hide();
+    //    }
+    //    else {
+    //        if ((ProjectId != undefined && ProjectId != 0 && ProjectId != null && ProjectId != "") && (ApprovedBy == undefined || ApprovedBy == '0' || ApprovedBy == null || ApprovedBy == "")) {
+    //            $.ajax({
+    //                type: "GET",
+    //                dataType: "Json",
+    //                contentType: 'application/json',
+    //                url: APIUrl + 'Project/EnabledDisabledSubmit?ProjectId=' + ProjectId,
+    //                //data: { projectid: projectid },
+    //                beforeSend: function () {
+    //                    $('#loader').show();
+    //                },
+    //                complete: function () {
+    //                    $("#loader").hide();
+    //                },
+    //                success: function (response) {
+    //                    Response = response;
+    //                    if (response == 5) {
+    //                        if (globalCreateBy == gloablLoginUserId || globalCreateBy == 0) {
+    //                            $("#btnProjectDetailsSubmit").show();
+    //                            $("#btnTeamSubmit").show();
+    //                            $("#btnWorkCodeSubmit").show();
+    //                            $("#btnContractorSubmit").show();
+    //                            $("#btnNITRatesSubmit").show();
+
+    //                            $("#btnProjectDetailsSave").show();
+    //                            $("#btnTeamSave").show();
+    //                            $("#btnNITRatesSave").show();
+    //                            $("#btnWorkCodeSave").show();
+    //                            $("#btnContractorSave").show();
+    //                        }
+    //                    }
+    //                    else if (response < 5) {
+
+    //                        if (globalCreateBy == gloablLoginUserId || globalCreateBy == 0) {
+    //                            $("#btnProjectDetailsSubmit").hide();
+    //                            $("#btnNITRatesSubmit").hide();
+    //                            $("#btnTeamSubmit").hide();
+    //                            $("#btnWorkCodeSubmit").hide();
+
+    //                            $("#btnProjectDetailsSave").show();
+    //                            $("#btnTeamSave").show();
+    //                            $("#btnNITRatesSave").show();
+    //                            $("#btnWorkCodeSave").show();
+
+    //                            if (response == 4) {
+    //                                $("#btnContractorSubmit").show();
+    //                                $("#btnContractorSave").show();
+    //                            }
+    //                        }
+    //                    }
+    //                }
+    //            });
+    //        }
+    //        else {
+    //            $("#btnProjectDetailsSubmit").hide();
+    //            $("#btnNITRatesSubmit").hide();
+    //            $("#btnTeamSubmit").hide();
+    //            $("#btnWorkCodeSubmit").hide();
+    //            $("#btnNITRatesSubmit").hide();
+    //        }
+    //    }
+    //}
+
+
+    
+</script>

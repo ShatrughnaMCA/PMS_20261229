@@ -1,0 +1,27 @@
+﻿@model MvcSiteMapProvider.Web.Html.Models.MenuHelperModel
+@using System.Web.Mvc.Html
+@using MvcSiteMapProvider.Web.Html.Models
+
+@helper  TopMenu(List<SiteMapNodeModel> nodeList)
+{
+    
+        <ul class="list-inline common-tools">
+            @foreach (SiteMapNodeModel node in nodeList)
+            {
+                string url = node.IsClickable ? node.Url : "#";
+
+                if (!node.Children.Any())
+                {
+                    <li class="list-inline-item @node.Title.Replace(' ','_').ToLower()"><a href="@url">@node.Title</a></li>
+                }
+
+                if (node != nodeList.Last())
+                {
+                    @*<li class="list-inline-item divider-vertical"></li>*@
+                }
+            }
+        </ul>
+    
+}
+
+@TopMenu(Model.Nodes)

@@ -1,0 +1,609 @@
+﻿@model NST.Noida.ERP.PMS.Models.BusinessModels.InvoiceVVM
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@{
+    ViewBag.Title = "Invoice Entry";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var apiurl1 = ViewBag.ApiUrl;
+}
+@Scripts.Render("~/bundles/commonjs")
+@{
+
+    var menuID = MenuMaster.ProjectDetails;
+    var loginUserId = 0;
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            loginUserId = user.UserID;
+        }
+    }
+}
+<script>
+    var apiurl = '@ViewBag.ApiUrl';
+    $(".input-disabled").keypress(function () {
+        return false;
+    });
+</script>
+
+<style>
+    .cursur {
+        cursor: pointer;
+    }
+
+    .k-grid-content {
+        overflow-y: hidden;
+    }
+
+    table[role="grid"] .k-widget.k-dropdown.k-header.rounded-0.full-width {
+        min-width: 70px !important;
+    }
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    .di-none {
+        display: none;
+    }
+</style>
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Payment/managePayment/ManageInvoice">Manage Booking</a></li><li class="breadcrumb-item active"><a href="/Payment/managePayment/InvoiceEntry">Book Invoice</a></li></ol>');
+</script>
+
+<form id="divinvoice" style="">
+    <div class="container-fluid flex-grow">
+        <div class="content-area mt-0">
+            <div class="row m-0">
+                <div class="col-12 page-spcaing">
+                    <div class="d-block bdr-btm-green pb-0 pr-3">
+                        <h1 class="page-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2">Book Invoice</h1>
+                        <div class="text-right d-inline-block float-right">
+                            <input type="hidden" id="PartyInvoiceList" name="PartyInvoiceList" data-bind="value: viewModel.PartyInvoiceList" />
+                            <input type="hidden" id="InvoiceBillList" name="InvoiceBillList" />
+                            <input type="hidden" id="AttachmentList" name="AttachmentList" />
+                            <input type="hidden" id="BookingNo" name="BookingNo" data-bind="value: viewModel.BookingNo" />
+                            <input type="hidden" id="InvoiceNo" name="InvoiceNo" data-bind="value: viewModel.InvoiceNo" />
+                            <input type="hidden" id="ProjectId" name="ProjectId" data-bind="value: viewModel.ProjectId" />
+                            <input type="hidden" id="hdnLoginUserId" value="@loginUserId" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row page-spcaing mx-0 mt-3">
+                <div class="col-sm-12 col-md-12 col-lg-12 ">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="row">
+                                <div class="col-5">
+                                    <label class="required">Department</label>
+                                </div>
+                                <div class="col-7">
+                                    <div class="k-content">
+                                        <label type="hidden" class="validate[required] full-width" data-bind="" />
+                                        <input class="form-control rounded-0 full-width" type="text" data-bind="kendoDropDownList: { data: viewModel.WorkCircleDropDown, dataTextField: 'Text', dataValueField: 'Value', value: viewModel.WorkDepartmentId, filter:'contains', optionLabel : '--select--'}" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-5">
+                                    <label class="required">Project</label>
+                                </div>
+                                <div class="col-7">
+                                    <div class="k-content">
+                                        <label type="hidden" class="validate[required] full-width" data-bind="" />
+                                        <input class="form-control rounded-0 full-width" type="text" data-bind="kendoDropDownList: { data: viewModel.ProjectDropDown, dataTextField: 'Text', dataValueField: 'Value', value: viewModel.ProjectId, filter:'contains', optionLabel : '--select--'}" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-5">
+                                    <label class="required">Vendor</label>
+                                </div>
+                                <div class="col-7">
+                                    <div class="k-content">
+                                        <label type="hidden" id="projectType" class="validate[required] full-width" data-bind="" />
+                                        <input class="form-control rounded-0 full-width" type="text" data-bind="kendoDropDownList: { data: viewModel.PartyDropDown, dataTextField: 'Text', dataValueField: 'Value', value: viewModel.PartyId, filter:'contains', optionLabel : '--select--'}" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-5">
+                                    <label class="required">Account No</label>
+                                </div>
+                                <div class="col-7">
+                                    <div class="k-content">
+                                        <label type="hidden" class="validate[required] full-width" data-bind="" />
+                                        <input id="AccountNo" name="AccountNo" class="form-control full-width rounded-0 " data-bind="value: viewModel.AccountNo" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-5">
+                                    <label class="required">Bank Name</label>
+                                </div>
+                                <div class="col-7">
+                                    <div class="k-content">
+                                        <label type="hidden" class="validate[required] full-width" data-bind="" />
+                                        <input id="BankName" name="BankName" class="form-control full-width rounded-0 " data-bind="value: viewModel.BankName" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row" data-bind="visible:viewModel.StatusId()!=3">
+                                <div class="col-md-2">
+                                    <label class="required">Document</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="k-content">
+                                        <label type="hidden" class="validate[required] full-width" data-bind="" />
+                                        <input id="ddlDocumentType" class="form-control full-width rounded-0 setWidth" type="text"
+                                               data-bind="kendoDropDownList: { data: viewModel.InvoiceDocumentDropDown, dataTextField: 'DocumentName', dataValueField: 'DocumentId', value: viewModel.DocumentRefId, filter:'contains', optionLabel : '--select--'}" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6 text-right">
+                                    <input id="btn-save" type="button" class="btn btn-custom btn-submit text-uppercase mt-0" value="Add" data-bind="click: viewModel.AddDocumentList" />
+                                    <input id="btn-save" type="submit" value="Upload" class="btn btn-custom btn-submit text-uppercase mt-0" data-bind="click: viewModel.UploadInvoiceDocs,visible:viewModel.StatusId()!=3" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="k-content">
+                                        <div id="DocumentGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                                         data: viewModel.InvoiceDocumentList,
+                                         columns: [
+                                                  { field:'DocumentId()', title: 'Document Type', width:'30%'},
+                                                  { field:'DocumentType()', title: 'Upload',width:'50%'},
+                                                  { title:'Action', width:'10%'}
+                                         ],
+                                         noRecords: { template: 'No Records Found.' },
+                                         rowTemplate: 'InvoiceDocumentTempl',
+                                         useKOTemplates: true,
+                                         scrollable: false
+                                         }"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12 mt-2" style="border:1px solid #c6d9e8;">
+                    <div class="row">
+                        <div class="col-md-12" style="background-color:#c6d9e8;">
+                            <label class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Invoice Detail</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12 mb-2" style="border:1px solid #c6d9e8;" data-bind="visible:viewModel.StatusId()!=3">
+                    <div class="row">
+                        <div class="col-4">
+                            <label class="required">Invoice No</label>
+                            <div class="k-content">
+                                <label type="hidden" class="validate[required] full-width" data-bind="" />
+                                <input id="InvoiceNo" class="form-control full-width rounded-0 " data-bind="value: viewModel.InvoiceNo" />
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <label class="required">Invoice Amount</label>
+                            <div class="k-content">
+                                <label type="hidden" class="validate[required] full-width" data-bind="" />
+                                <input id="InvoiceBillAmount" name="InvoiceBillAmount" type="number" class="form-control full-width rounded-0 " data-bind="value: viewModel.InvoiceBillAmount" />
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <label class="required">Invoice Date</label>
+                            <div class="k-content" data-provide="datepicker">
+                                <input id="InvoiceDate" name="InvoiceDate" onchange="this.focus()"
+                                       class="form-control full-width rounded-0 setWidth input-disabled" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: viewModel.InvoiceDate, format: 'dd-MMM-yyyy' }" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="k-content">
+                                <div id="InvoiceGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                                     data: viewModel.InvoiceGridListModel,
+                                     columns: [
+                                              { field:'ServiceName', title: 'Item/Service',width:'140px'},
+                                              { field:'WorkCode', title: 'Work Code',width:'140px'},
+                                              { field:'NetAmount', title: 'Net Amount',width:'140px'},
+                                              { field:'CGST', title: 'CGST'},
+                                              { field:'SGST', title: 'SGST'},
+                                              { field:'IGST', title: 'IGST'},
+                                              { field:'EducationCess', title: 'Edu Cess',width:'90px'},
+                                              { field:'LabourCess', title: 'Labour Cess',width:'100px'},
+                                              { field:'OtherCess', title: 'Other Cess',width:'90px'},
+                                              { title: ' '}
+                                     ],
+                                     noRecords: { template: 'No Records Found.' },
+                                     rowTemplate: 'InvoiceGridListTempl',
+                                     useKOTemplates: true ,
+                                     scrollable: false
+                                     }"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-3">
+                            <label class="required">Gross Amount</label>
+                            <div class="k-content">
+                                <label type="hidden" class="validate[required] full-width" data-bind="" />
+                                <input id="GrossAmount" class="form-control full-width rounded-0" readonly="readonly" data-bind="value: viewModel.InvoiceGrossAmount" />
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <label class="required">Upload Invoice</label>
+                            <div class="k-content upload-cntrl">
+                                <label type="hidden" class="validate[required] full-width" data-bind="" />
+                                <input type="file" accept=".pdf" id="" name="" Class="form-control full-width rounded-0 upload" data-bind="event:{change: viewModel.fileSelect}, attr: { id: 'UploadInvoiceDoc', name: 'UploadInvoiceDoc'}" />
+
+                            </div>
+                        </div>
+                        <div class="col-3 mt-4">
+                            <a target='_blank' class="pdf-icon" data-bind="attr: { href: '/UploadedFiles/'+ InvoiceDocumentPath() },visible:InvoiceDocumentPath()!=undefined"></a>
+                        </div>
+                        <div class="col-3 mt-3 text-right">
+                            <input id="btn-save" type="button" value="Clear" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: viewModel.ClearInvoiceItemList" />
+                            <input id="btn-save" type="button" value="Add Invoice" class="btn btn-custom btn-submit text-uppercase" data-bind="click: viewModel.SaveInvoiceItemList,value: IsEdit()==false?'Add Invoice':'Update Invoice'" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12 col-lg-12 mt-2">
+                    <div class="row">
+                        <div class="col-md-12 px-0">
+                            <div class="k-content">
+                                <div id="GeneratedInvoiceGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                                     data: viewModel.GeneratedInvoiceList,
+                                     columns: [
+                                              { field:'BookingNo', title: 'Booking No', width: '14%'},
+                                              { field:'InvoiceNo', title: 'Invoice No', width: '14%'},
+                                              { field:'PartyCode', title: 'Party Code', width: '14%'},
+                                              { field:'NetAmount', title: 'Net Amount', width: '14%'},
+                                              { field:'Tax', title: 'Tax', width: '14%'},
+                                              { field:'GrossAmount', title: 'Gross Amount', width: '14%'},
+                                              { field:'Status', title: 'Status', width: '8%'},
+                                              { title: ' ', width: '15%'},
+                                     ],
+                                     noRecords: { template: 'No Records Found.' },
+                                     rowTemplate: 'GeneratedInvoiceGridTempl',
+                                     useKOTemplates: true ,
+                                     scrollable: false
+                                     }"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12 mt-2" data-bind="visible:viewModel.StatusId()==3">
+                    <div class="row">
+                        <div class="col-12 mb-3 p-0">
+                            <div class="d-block bdr-btm-green pb-1">
+                                <h2 class="sub-title d-inline-block text-uppercase mb-0 pl-0">Standard Deduction</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 px-0">
+                            <div class="k-content">
+                                <div id="GeneratedInvoiceGrid" class="custom-grid colorwhite" data-bind="kendoGrid: {
+                                     data: viewModel.BookingInvoiceDeductionList,
+                                     columns: [
+                                              { field:'CGST', title: 'CGST', width: '14%'},
+                                              { field:'SGST', title: 'SGST', width: '14%'},
+                                              { field:'IGST', title: 'IGST', width: '14%'},
+                                              { field:'IncomeTax', title: 'Income Tax', width: '14%'},
+                                              { field:'LabourCess', title: 'Labour Cess', width: '14%'},
+                                              { field:'OtherCess', title: 'Other Cess', width: '14%'}
+                                     ],
+                                     noRecords: { template: 'No Records Found.' },
+                                     rowTemplate: 'BookingInvoiceDeductionTempl',
+                                     useKOTemplates: true ,
+                                     scrollable: false
+                                     }"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 text-right pr-0 mb-5" data-bind="">
+                    <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: viewModel.CancelInvoiceForm" />
+                    <input type="submit" value="Save" class="btn btn-custom btn-submit text-uppercase" data-bind="click: viewModel.SubmitInvoiceForm,visible:viewModel.StatusId()!=3" />
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div id="divDocumentView" style="overflow:hidden">
+    <div class="row">
+        <div class="col-md-12 no-margin no-padding" id="divPageView" style="overflow:hidden">
+            <iframe id="ifrmViewPdf"></iframe>
+        </div>
+    </div>
+</div>
+
+<script id="InvoiceGridListTempl" type="text/html">
+    <tr class="">
+        <td class="forrelative">
+            <input class="form-control full-width rounded-0 setWidth" type="text" data-bind="value: ServiceName" />
+        </td>
+        <td class="forrelative">
+
+            <input class="form-control rounded-0 full-width" type="text" data-bind="kendoDropDownList: { data: viewModel.WorkCodeDropDown, dataTextField: 'Text', dataValueField: 'Value', value: WorkCodeId, filter:'contains', optionLabel : '--select--'}" />
+
+        </td>
+        <td class="forrelative">
+
+            <input class="form-control full-width rounded-0 setWidth" type="number" data-bind="value: NetAmount, event: {change: viewModel.NetAmountChangeEvent}" />
+
+        </td>
+        <td class="forrelative">
+            <div class="" style="width:39%; float:left;">
+                <input class="form-control full-width rounded-0 setWidth" type="number" data-bind="value: CgstInPercent,  attr: {disabled: IsGSTDisabled()==true ? 'disabled' : false}" />
+            </div>
+            <div class="" style="width:59%; float:right;">
+                <input maxlength="15" class="form-control full-width rounded-0 setWidth" type="text" readonly="readonly" data-bind="value: CGST, attr: {disabled: IsGSTDisabled()==true ? 'disabled' : false}" />
+            </div>
+        </td>
+        <td class="forrelative">
+            <div class="" style="width:39%; float:left;">
+                <input class="form-control full-width rounded-0 setWidth" type="number" data-bind="value: SgstInPercent, attr: {disabled: IsGSTDisabled()==true ? 'disabled' : false}" />
+            </div>
+            <div class="" style="width:59%; float:right;">
+                <input maxlength="15" class="form-control full-width rounded-0 setWidth" type="text" readonly="readonly" data-bind="value: SGST, attr: {disabled: IsGSTDisabled()==true ? 'disabled' : false}" />
+            </div>
+        </td>
+        <td class="forrelative">
+            <div class="" style="width:39%; float:left;">
+                <input class="form-control full-width rounded-0 setWidth" type="number" data-bind="value: IgstInPercent, attr: {disabled: IsDisabled()==true ? 'disabled' : false}" />
+            </div>
+            <div class="" style="width:59%; float:right;">
+                <input maxlength="15" class="form-control full-width rounded-0 setWidth" type="text" readonly="readonly" data-bind="value: IGST, attr: {disabled: IsDisabled()==true ? 'disabled' : false}" />
+            </div>
+        </td>
+        <td class="forrelative">
+            <input maxlength="15" class="form-control full-width rounded-0 setWidth validate[required]" type="number" data-bind="value: EducationCess" />
+        </td>
+        <td class="forrelative">
+            <input maxlength="15" class="form-control full-width rounded-0 setWidth validate[required]" type="number" data-bind="value: LabourCess" />
+        </td>
+        <td class="forrelative">
+            <input maxlength="15" class="form-control full-width rounded-0 setWidth validate[required]" type="number" data-bind="value: OtherCess" />
+        </td>
+        <td data-bind="" class="action" style="width:50px;">
+            <div style="width:20px; float:left; text-align:center;">
+                <a href="#" class="clear" title="Delete" data-bind="click:$root.DeleteInvoiceGridListItem, visible: $root.IsInvoiceGridListRemove() === true"><i class="far fa-trash-alt"></i></a>
+            </div>
+            <div style="width:20px; float:right; text-align:center;">
+                <a href="#" class="add" title="Add Row" data-bind="click:$root.AddInvoiceList, visible: viewModel.IsInvoiceGridListAdd(SNo()) === true"><i class="fa fa-plus-circle text-custom"></i></a>
+            </div>
+        </td>
+    </tr>
+</script>
+
+<script id="GeneratedInvoiceGridTempl" type="text/html">
+    <tr class="">
+        <td class="forrelative">
+            <label class="full-width rounded-0 setWidth" data-bind="text: BookingNo"></label>
+        </td>
+        <td class="forrelative">
+            <label class="full-width rounded-0 setWidth" data-bind="text: InvoiceNo" />
+        </td>
+        <td class="forrelative">
+            <label class="full-width rounded-0 setWidth" data-bind="text: PartyCode" />
+        </td>
+        <td class="forrelative">
+            <label class="full-width rounded-0 setWidth" data-bind="text: NetAmount" />
+        </td>
+        <td class="forrelative">
+            <label class="full-width rounded-0 setWidth" data-bind="text: Tax" />
+        </td>
+        <td class="forrelative">
+            <label class="full-width rounded-0 setWidth" data-bind="text:  GrossAmount" />
+        </td>
+        <td class="forrelative">
+            <label class="full-width rounded-0 setWidth" data-bind="text: Status" />
+        </td>
+        <td class="action" data-bind="">
+            <i data-icon="edit" class="edit handCursor" data-bind="click:viewModel.EditGeneratedInvoiceItem,visible:viewModel.StatusId()!=3"></i>
+            <i data-icon="clear" class="clear handCursor" data-bind="click:viewModel.DeleteGeneratedInvoiceItem,visible:viewModel.StatusId()!=3"></i>
+            <a target='_blank' class="pdf-icon m-0 p-0" data-bind="attr: { href: '/UploadedFiles/'+ InvoiceDocumentPath() },visible:InvoiceDocumentPath()!=undefined"></a>
+        </td>
+    </tr>
+</script>
+
+<script id="InvoiceDocumentTempl" type="text/html">
+    <tr class="header">
+        <td class="forrelative">
+            <label class="rounded-0 full-width" data-bind="text: DocumentType"></label>
+        </td>
+        <td class="forrelative">
+            <div class="" style="width:70%; float:left;" data-bind="visible:viewModel.StatusId()!=3">
+                <input type="file" accept=".pdf" Class="form-control full-width rounded-0" data-bind="event:{change: viewModel.fileInvoiceSelect }, attr: { id: 'UploadInvoiceParentDoc'+ DocumentId(), name: 'UploadInvoiceParentDoc'+ DocumentId()}" />
+            </div>  <div class="" style="width:20%; float:right;">
+                <a target='_blank' class="pdf-icon" data-bind="attr: { href: '/UploadedFiles/'+ DocumentPath() },visible:DocumentPath()!=undefined"></a>
+            </div>
+        </td>
+        <td class="action" data-bind="visible:viewModel.StatusId()!=3">
+            <i data-icon="clear" class="clear handCursor" data-bind="click:$root.DeleteInvoiceDocument"></i>
+        </td>
+    </tr>
+</script>
+
+<script id="InvoiceBillTempl" type="text/html">
+    <tr class="">
+        <td class="forrelative">
+            <label class="rounded-0 full-width" data-bind="text: DocumentName"></label>
+        </td>
+        <td class="forrelative">
+            <input name="billfiles" class="rounded-0 full-width validate[required]" type="file" />
+        </td>
+        <td data-bind="" class="action">
+            <span title="Delete" class="delete cursur" data-bind="click:$root.DeleteBillDocument"><i class="far fa-trash-alt"></i></span>
+        </td>
+    </tr>
+</script>
+
+<script id="BookingInvoiceDeductionTempl" type="text/html">
+    <tr class="">
+        <td class="forrelative">
+            <label class="full-width rounded-0 setWidth" data-bind="text: CGST"></label>
+        </td>
+        <td class="forrelative">
+            <label class="full-width rounded-0 setWidth" data-bind="text: SGST" />
+        </td>
+        <td class="forrelative">
+            <label class="full-width rounded-0 setWidth" data-bind="text: IGST" />
+        </td>
+        <td class="forrelative">
+            <label class="full-width rounded-0 setWidth" data-bind="text: IncomeTax" />
+        </td>
+        <td class="forrelative">
+            <label class="full-width rounded-0 setWidth" data-bind="text: LabourCess" />
+        </td>
+        <td class="forrelative">
+            <label class="full-width rounded-0 setWidth" data-bind="text:  OtherCess" />
+        </td>
+    </tr>
+</script>
+
+<script src="~/Areas/Payment/Content/Script/InvoiceKOVM.js"></script>
+
+<script>
+
+    var viewModel = new InvoiceVVM();
+    ko.applyBindings(viewModel, document.getElementById('divinvoice'));
+
+    $(document).ready(function () {
+
+       SetMenuAsSelected("Manage Booking");
+
+        $('#divDocumentView').kendoWindow({
+            modal: true,
+            title: "Document",
+            visible: false,
+            position: {
+                top: 60,
+                left: "15%"
+            },
+            width: "70%", height: "80%"
+        });
+
+    var invoiceBookingId = '@ViewBag.InvoiceBookingId';
+    if (invoiceBookingId != "" && invoiceBookingId > 0) {
+        viewModel.GetInvoiceBookingDetails(invoiceBookingId);
+        }
+    });
+
+    var checkedIDs = [];
+    $(function () {
+        $('#GridDocuments').on('change', '.inpchk', function () {
+            var checked = $(this).is(':checked');
+            var grid = $('#GridDocuments').data().kendoGrid;
+            var dataItem = grid.dataItem($(this).closest('tr'));
+            if (checked == true) {
+                $("#f_" + dataItem.DocumentId).attr("disabled", false);
+                checkedIDs.push(dataItem.DocumentId);
+            }
+            else {
+                $("#f_" + dataItem.DocumentId).attr("disabled", true);
+                $("#f_" + dataItem.DocumentId).val('');
+                var i = checkedIDs.indexOf(dataItem.DocumentId);
+                checkedIDs.splice(i, 1);
+            }
+            $('#DocList').val(checkedIDs);
+        });
+    });
+
+    function OpenDocument(row) {
+        $("#divDocumentView").empty();
+        var tr = $(row).parent().parent();
+        var link = $(tr).children("td:eq(6)").text();
+        $("#divDocumentView").append($('<iframe src=' + link + ' style="width:100%; height:100%;"></iframe>'));
+        $("#divDocumentView").data("kendoWindow").center();
+        $("#divDocumentView").data("kendoWindow").open();
+    }
+
+    function RemoveDocument(row) {
+        var tr = $(row).parent().parent();
+        var link = $(tr).children("td:eq(6)").text();
+        var arr = link.split('/');
+        var filename = arr[arr.length - 1];
+        var formNumber = $('#ApplicationFormId').val();
+
+    }
+
+    var IsError = false;
+    function CheckFileSize(row) {
+        var filename = row.files[0].name;
+        var size = row.files[0].size / 1024;
+        var extension = filename.substr(filename.lastIndexOf('.') + 1);
+        if (extension.toLowerCase() == "pdf") {
+            //if (size < 100 ) {
+            //    alertify.error("Minimum 100kb file size is allowed");
+            //    IsError = true;
+            //}
+            if (size / 1024 > 5) {
+                IsError = true;
+                alertify.error("Maximum 5Mb file size is allowed.");
+            }
+            if (IsError == true) {
+                row.value = '';
+            }
+        }
+        else {
+            alertify.error("Please upload pdf documents.");
+            row.value = '';
+        }
+    }
+
+    $("#divinvoice").submit(function (evt) {
+        evt.preventDefault();
+
+        var formData = new FormData($(this)[0]);
+        formData.append("BookingNo", $("#BookingNo").val());
+        formData.append("InvoiceNo", $("#InvoiceNo").val());
+        formData.append("ProjectId", $("#ProjectId").val());
+        formData.append("LoginUserId", $("#hdnLoginUserId").val());
+
+        if (formData != null) {
+            $.ajax({
+                url: '@Url.Action("UploadInvoiceDocument", "ManagePayment", new { Area = "Payment"})',
+                type: "POST",
+                data: formData,
+                contentType: false,
+                enctype: 'multipart/form-data',
+                processData: false,
+                success: function (response) {
+                    if (response != null && response != '') {
+                        alertify.success("Booking invoice created successfully.");
+                        $("#UploadInvoiceDoc").val('');
+                    }
+                }
+        });
+        }
+
+         if (formData != null) {
+            $.ajax({
+                url: '@Url.Action("UploadBookingDocument", "ManagePayment", new { Area = "Payment"})',
+                type: "POST",
+                data: formData,
+                contentType: false,
+                enctype: 'multipart/form-data',
+                processData: false,
+                success: function (response) {
+                    if (response != null && response != '') {
+                    }
+                }
+        });
+        }
+        return false;
+    });
+
+</script>

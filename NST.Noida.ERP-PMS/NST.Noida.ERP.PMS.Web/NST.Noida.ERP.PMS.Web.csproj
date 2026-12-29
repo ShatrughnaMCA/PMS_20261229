@@ -1,0 +1,1118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{379A3681-37CE-4251-8693-357DC41B3B54}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>NST.Noida.ERP.PMS.Web</RootNamespace>
+    <AssemblyName>NST.Noida.ERP.PMS.Web</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <Use64BitIISExpress />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>7477c58a</NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime, Version=3.5.0.2, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="ClosedXML, Version=0.94.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\ClosedXML.0.94.2\lib\net40\ClosedXML.dll</HintPath>
+    </Reference>
+    <Reference Include="CommonServiceLocator, Version=2.0.1.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.5.2.0\lib\net45\CommonServiceLocator.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.9.1.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>..\packages\DocumentFormat.OpenXml.2.9.1\lib\net40\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelNumberFormat, Version=1.0.3.0, Culture=neutral, PublicKeyToken=23c6f5d73be07eca, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExcelNumberFormat.1.0.3\lib\net20\ExcelNumberFormat.dll</HintPath>
+    </Reference>
+    <Reference Include="FastMember, Version=1.3.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\FastMember.1.3.0\lib\net45\FastMember.dll</HintPath>
+    </Reference>
+    <Reference Include="Kendo.Mvc">
+      <HintPath>..\packages\KendoUI\Kendo.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Owin, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.1.0\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Cors, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Cors.4.1.0\lib\net45\Microsoft.Owin.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1537.0\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1537.0\lib\net40\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Design, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1537.0\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1537.0\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WebDesign, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1537.0\lib\net40\Microsoft.ReportViewer.WebDesign.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WebForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1537.0\lib\net40\Microsoft.ReportViewer.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.14.0.314.76\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="MvcSiteMapProvider, Version=4.6.22.0, Culture=neutral, PublicKeyToken=1923abe4657913cc, processorArchitecture=MSIL">
+      <HintPath>..\packages\MvcSiteMapProvider.MVC5.Core.4.6.22\lib\net45\MvcSiteMapProvider.dll</HintPath>
+    </Reference>
+    <Reference Include="MvcSiteMapProvider.WebActivator, Version=4.6.22.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MvcSiteMapProvider.MVC5.4.6.22\lib\net45\MvcSiteMapProvider.WebActivator.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="ReportViewerForMvc, Version=1.1.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\ReportViewerForMvc14.140.1000.523\lib\net45\ReportViewerForMvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Web.Cors, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Cors.5.0.0\lib\net45\System.Web.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.6\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.6\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.6\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.6\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.6\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.6\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.6\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="Unity.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=6d32ff45e0ccc69f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.5.2.0\lib\net45\Unity.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Configuration, Version=5.0.3.0, Culture=neutral, PublicKeyToken=6d32ff45e0ccc69f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.5.2.0\lib\net45\Unity.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Container, Version=5.2.0.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.5.2.0\lib\net45\Unity.Container.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Interception, Version=5.0.4.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.5.2.0\lib\net45\Unity.Interception.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Interception.Configuration, Version=5.0.4.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.5.2.0\lib\net45\Unity.Interception.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Mvc5, Version=1.3.0.0, Culture=neutral, PublicKeyToken=43da31bc42a85347, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.Mvc5.1.3.0\lib\net45\Unity.Mvc5.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.RegistrationByConvention, Version=2.0.2.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.5.2.0\lib\net45\Unity.RegistrationByConvention.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.ServiceLocation, Version=2.0.3.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.5.2.0\lib\net45\Unity.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="WebActivatorEx, Version=2.0.0.0, Culture=neutral, PublicKeyToken=7b26dc2a43f6a0d4, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebActivatorEx.2.2.0\lib\net40\WebActivatorEx.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease, Version=1.6.5135.21930, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.1\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.1\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.1\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.3.0.1\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security">
+      <HintPath>..\packages\Microsoft.Owin.Security.3.0.1\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Facebook">
+      <HintPath>..\packages\Microsoft.Owin.Security.Facebook.3.0.1\lib\net45\Microsoft.Owin.Security.Facebook.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.3.0.1\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.3.0.1\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Google">
+      <HintPath>..\packages\Microsoft.Owin.Security.Google.3.0.1\lib\net45\Microsoft.Owin.Security.Google.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Twitter">
+      <HintPath>..\packages\Microsoft.Owin.Security.Twitter.3.0.1\lib\net45\Microsoft.Owin.Security.Twitter.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.MicrosoftAccount">
+      <HintPath>..\packages\Microsoft.Owin.Security.MicrosoftAccount.3.0.1\lib\net45\Microsoft.Owin.Security.MicrosoftAccount.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\IdentityConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\SessionCheckConfig.cs" />
+    <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="App_Start\UnityConfig.cs" />
+    <Compile Include="Areas\Authority\AuthorityAreaRegistration.cs" />
+    <Compile Include="Areas\Authority\Controllers\DefaultController.cs" />
+    <Compile Include="Areas\Authority\Controllers\ProjectController.cs" />
+    <Compile Include="Areas\Authority\Controllers\ReportController.cs" />
+    <Compile Include="Areas\Authority\Controllers\SetupController.cs" />
+    <Compile Include="Areas\General\Controllers\ManageContractorController.cs" />
+    <Compile Include="Areas\General\Controllers\ManageGeneralDataController.cs" />
+    <Compile Include="Areas\General\GeneralAreaRegistration.cs" />
+    <Compile Include="Areas\Payment\Controllers\ManagePaymentController.cs" />
+    <Compile Include="Areas\Payment\PaymentAreaRegistration.cs" />
+    <Compile Include="Areas\ProjectClosure\Controllers\ProjectClosureController.cs" />
+    <Compile Include="Areas\ProjectClosure\ProjectClosureAreaRegistration.cs" />
+    <Compile Include="Areas\ProjectMilestone\Controllers\ManageMilestoneController.cs" />
+    <Compile Include="Areas\ProjectMilestone\ProjectMilestoneAreaRegistration.cs" />
+    <Compile Include="Areas\ProjectRisk\Controllers\ProjectRiskController.cs" />
+    <Compile Include="Areas\ProjectRisk\ProjectRiskAreaRegistration.cs" />
+    <Compile Include="Areas\ProjectStatus\Controllers\ManageProjectStatusController.cs" />
+    <Compile Include="Areas\ProjectStatus\ProjectStatusAreaRegistration.cs" />
+    <Compile Include="Areas\ProjectTask\Controllers\ProjectTaskController.cs" />
+    <Compile Include="Areas\ProjectTask\ProjectTaskAreaRegistration.cs" />
+    <Compile Include="Areas\Project\Controllers\ProjectController.cs" />
+    <Compile Include="Areas\Project\ProjectAreaRegistration.cs" />
+    <Compile Include="Areas\Report\Controllers\ReportController.cs" />
+    <Compile Include="Areas\Report\ReportAreaRegistration.cs" />
+    <Compile Include="Areas\WorkCircle\Controllers\WorkCircleMasterController.cs" />
+    <Compile Include="Areas\WorkCircle\WorkCircleAreaRegistration.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ManageController.cs" />
+    <Compile Include="Filters\LogAction.cs" />
+    <Compile Include="Filters\PMSAuthorization.cs" />
+    <Compile Include="Filters\PMSExceptionFilter.cs" />
+    <Compile Include="Filters\SessionExpire.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\IdentityModels.cs" />
+    <Compile Include="Models\ManageViewModels.cs" />
+    <Compile Include="Models\PMSReportModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SiteMapHelper\AuthenticatedVisibilityProvider.cs" />
+    <Compile Include="SqlServerTypes\Loader.cs" />
+    <Compile Include="Startup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Authority\Content\Script\AllProjectRemarkKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectInspectionKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectBondInfoKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectBondKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ManageInvoiceKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ContractorDetailsKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\NegotiationRateKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectDetailsKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\NITRatesKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ManagePartyKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\OverViewKOVM_Backup.js" />
+    <Content Include="Areas\Authority\Content\Script\PartyKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectClosureKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\EditProjectKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectDSRKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectInfoKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ContractBondKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectInformationKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectInvoiceInfoKOVM_Backup001.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectInvoiceInfoKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectMilestoneKOVM-20261210.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectTasksKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectViewerKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\OverViewKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectMilestoneKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectMilestoneTasksKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectPaymentKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectTeamKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectEstimationKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectWorkInfoKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\ProjectWorkSpecificationKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\TentativeVariationKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\UserInfoKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\WorkCodeDetailsKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\OrderInvoiceKOVM.js" />
+    <Content Include="Areas\Authority\Content\Script\WorkSupplyOrderKOVM.js" />
+    <Content Include="Areas\Authority\Content\Style\ProjectSidebarStyle.css" />
+    <Content Include="Areas\Authority\Content\Style\ViewStyle.css" />
+    <Content Include="Areas\General\Content\party.js" />
+    <Content Include="Areas\General\Content\PaymentDetailsPartialViewKOVM.js" />
+    <Content Include="Areas\General\Content\ProjectClosurePartialViewKOVM.js" />
+    <Content Include="Areas\General\Content\ProjectContractorKOVM.js" />
+    <Content Include="Areas\General\Content\ProjectPMSPartialKOVM.js" />
+    <Content Include="Areas\General\Content\TaskPartialViewKOVM.js" />
+    <Content Include="Areas\Payment\Content\Script\BookingInvoiceEntryKOVM.js" />
+    <Content Include="Areas\Payment\Content\Script\BookInvoiceKOVM.js" />
+    <Content Include="Areas\Payment\Content\Script\InvoiceDetailKOVM.js" />
+    <Content Include="Areas\Payment\Content\Script\InvoiceEntryKOVM.js" />
+    <Content Include="Areas\Payment\Content\Script\PaymentReport.js" />
+    <Content Include="Areas\Payment\Content\Script\ProjectPaymentKOVM.js" />
+    <Content Include="Areas\Payment\Content\Script\VendorInvoiceKOVM.js" />
+    <Content Include="Areas\Payment\Content\Style\PaymentReport.css" />
+    <Content Include="Areas\ProjectClosure\Content\Script\ProjectClosureKOVM.js" />
+    <Content Include="Areas\ProjectClosure\Content\Style\ProjectClosureGrid.css" />
+    <Content Include="Areas\ProjectMilestone\Content\Script\ProjectMilestoneKOVM.js" />
+    <Content Include="Areas\ProjectMilestone\Content\Script\ProjectMilestoneTasksKOVM.js" />
+    <Content Include="Areas\ProjectMilestone\Content\Styles\milestoneStyles.css" />
+    <Content Include="Areas\ProjectRisk\Content\Script\ProjectRiskKOVM.js" />
+    <Content Include="Areas\ProjectRisk\Content\Styles\riskStyles.css" />
+    <Content Include="Areas\ProjectRisk\Views\ProjectRisk\Risk.cshtml" />
+    <Content Include="Areas\ProjectStatus\Content\Script\ProjectStatusKOVM.js" />
+    <Content Include="Areas\ProjectTask\Content\Script\ProjectTaskKOVM.js" />
+    <Content Include="Areas\ProjectTask\Content\Script\ProjectTaskKOVM_Add.js" />
+    <Content Include="Areas\Project\Content\Script\AllProjectRemarkKOVM.js" />
+    <Content Include="Areas\Project\Content\Script\ContractorDetailsKOVM.js" />
+    <Content Include="Areas\Payment\Content\Script\InvoiceKOVM.js" />
+    <Content Include="Areas\Project\Content\Script\NegotiationRateKOVM.js" />
+    <Content Include="Areas\Project\Content\Script\NITRatesKOVM.js" />
+    <Content Include="Areas\Project\Content\Script\ProjectKOVMView.js" />
+    <Content Include="Areas\Project\Content\Script\ProjectKOVM.js" />
+    <Content Include="Areas\Project\Content\Script\ProjectOverViewKOVM.js" />
+    <Content Include="Areas\Project\Content\Script\ProjectTeamKOVM.js" />
+    <Content Include="Areas\Project\Content\Script\TentativeVariationKOVM.js" />
+    <Content Include="Areas\Project\Content\Script\WorkCodeDetailsKOVM.js" />
+    <Content Include="Areas\Project\Content\Style\ViewStyle.css" />
+    <Content Include="Areas\WorkCircle\Content\Script\WorkCircleKOVM.js" />
+    <Content Include="Content\alertify\alertify.css" />
+    <Content Include="Content\alertify\alertify.min.css" />
+    <Content Include="Content\alertify\default.css" />
+    <Content Include="Content\alertify\default.min.css" />
+    <Content Include="Content\alertify\semantic.css" />
+    <Content Include="Content\alertify\semantic.min.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\datepicker.css" />
+    <Content Include="Content\kendo.custom.css" />
+    <Content Include="Content\KendoCSS\2016.2\Bootstrap\editor.png" />
+    <Content Include="Content\KendoCSS\2016.2\Bootstrap\imagebrowser.png" />
+    <Content Include="Content\KendoCSS\2016.2\Bootstrap\indeterminate.gif" />
+    <Content Include="Content\KendoCSS\2016.2\Bootstrap\loading-image.gif" />
+    <Content Include="Content\KendoCSS\2016.2\Bootstrap\loading.gif" />
+    <Content Include="Content\KendoCSS\2016.2\Bootstrap\loading_2x.gif" />
+    <Content Include="Content\KendoCSS\2016.2\Bootstrap\markers.png" />
+    <Content Include="Content\KendoCSS\2016.2\Bootstrap\markers_2x.png" />
+    <Content Include="Content\KendoCSS\2016.2\Bootstrap\slider-h.gif" />
+    <Content Include="Content\KendoCSS\2016.2\Bootstrap\slider-v.gif" />
+    <Content Include="Content\KendoCSS\2016.2\Bootstrap\sprite.png" />
+    <Content Include="Content\KendoCSS\2016.2\Bootstrap\sprite_2x.png" />
+    <Content Include="Content\KendoCSS\2016.2\Bootstrap\sprite_kpi.png" />
+    <Content Include="Content\KendoCSS\2016.2\Bootstrap\sprite_kpi_2x.png" />
+    <Content Include="Content\KendoCSS\2016.2\Default\editor.png" />
+    <Content Include="Content\KendoCSS\2016.2\Default\imagebrowser.png" />
+    <Content Include="Content\KendoCSS\2016.2\Default\indeterminate.gif" />
+    <Content Include="Content\KendoCSS\2016.2\Default\loading-image.gif" />
+    <Content Include="Content\KendoCSS\2016.2\Default\loading.gif" />
+    <Content Include="Content\KendoCSS\2016.2\Default\loading_2x.gif" />
+    <Content Include="Content\KendoCSS\2016.2\Default\markers.png" />
+    <Content Include="Content\KendoCSS\2016.2\Default\markers_2x.png" />
+    <Content Include="Content\KendoCSS\2016.2\Default\slider-h.gif" />
+    <Content Include="Content\KendoCSS\2016.2\Default\slider-v.gif" />
+    <Content Include="Content\KendoCSS\2016.2\Default\sprite.png" />
+    <Content Include="Content\KendoCSS\2016.2\Default\sprite_2x.png" />
+    <Content Include="Content\KendoCSS\2016.2\Default\sprite_kpi.png" />
+    <Content Include="Content\KendoCSS\2016.2\Default\sprite_kpi_2x.png" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\DejaVu\LICENSE.txt" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\glyphs\KendoUIGlyphs.svg" />
+    <Content Include="Content\KendoCSS\2016.2\HighContrast\editor.png" />
+    <Content Include="Content\KendoCSS\2016.2\HighContrast\imagebrowser.png" />
+    <Content Include="Content\KendoCSS\2016.2\HighContrast\indeterminate.gif" />
+    <Content Include="Content\KendoCSS\2016.2\HighContrast\loading-image.gif" />
+    <Content Include="Content\KendoCSS\2016.2\HighContrast\loading.gif" />
+    <Content Include="Content\KendoCSS\2016.2\HighContrast\loading_2x.gif" />
+    <Content Include="Content\KendoCSS\2016.2\HighContrast\markers.png" />
+    <Content Include="Content\KendoCSS\2016.2\HighContrast\markers_2x.png" />
+    <Content Include="Content\KendoCSS\2016.2\HighContrast\slider-h.gif" />
+    <Content Include="Content\KendoCSS\2016.2\HighContrast\slider-v.gif" />
+    <Content Include="Content\KendoCSS\2016.2\HighContrast\sprite.png" />
+    <Content Include="Content\KendoCSS\2016.2\HighContrast\sprite_2x.png" />
+    <Content Include="Content\KendoCSS\2016.2\HighContrast\sprite_kpi.png" />
+    <Content Include="Content\KendoCSS\2016.2\HighContrast\sprite_kpi_2x.png" />
+    <Content Include="Content\KendoCSS\2016.2\images\back.png" />
+    <Content Include="Content\KendoCSS\2016.2\images\kendoui.svg" />
+    <Content Include="Content\KendoCSS\2016.2\images\wp8_icons.png" />
+    <Content Include="Content\KendoCSS\2016.2\images\wp8_inverseicons.png" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.bootstrap.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.bootstrap.mobile.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common-bootstrap.core.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common-bootstrap.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common-fiori.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common-material.core.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common-material.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common-nova.core.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common-nova.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common-office365.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common.core.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.dataviz.bootstrap.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.dataviz.default.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.dataviz.material.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.dataviz.materialblack.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.dataviz.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.default.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.default.mobile.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.material.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.material.mobile.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.materialblack.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.materialblack.mobile.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.rtl.min.css" />
+    <Content Include="Content\KendoCSS\2016.2\textures\brushed-metal.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\dots1.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\dots10.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\dots11.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\dots12.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\dots13.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\dots2.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\dots3.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\dots4.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\dots5.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\dots6.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\dots7.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\dots8.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\dots9.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\glass-lighter.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\glass.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\highlight.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\hsv-gradient.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\hue.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\leather1.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\leather2.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\noise.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\stripe1.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\stripe2.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\stripe3.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\stripe4.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\stripe5.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\stripe6.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\transparency.png" />
+    <Content Include="Content\KendoCSS\2016.2\textures\transtexture.png" />
+    <Content Include="Content\erp.pms.site.css" />
+    <Content Include="Content\style.css" />
+    <Content Include="Content\validationEngine.jquery.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="images\admin.png" />
+    <Content Include="images\admin_hover.png" />
+    <Content Include="images\blanck-image.png" />
+    <Content Include="images\cal_icn.png" />
+    <Content Include="images\cancel-hover.png" />
+    <Content Include="images\cancel.png" />
+    <Content Include="images\cancel_icon.png" />
+    <Content Include="images\dashboard-icon.png" />
+    <Content Include="images\delete.png" />
+    <Content Include="images\delete_icon.png" />
+    <Content Include="images\dropdown-arrow.png" />
+    <Content Include="images\edit-icon.png" />
+    <Content Include="images\edit_icon.png" />
+    <Content Include="images\icn_addcontractor.png" />
+    <Content Include="images\icn_contractor.png" />
+    <Content Include="images\icn_contractor_hover.png" />
+    <Content Include="images\icn_manage_payments.png" />
+    <Content Include="images\icn_manage_payments_hover.png" />
+    <Content Include="images\icn_manage_project.png" />
+    <Content Include="images\icn_manage_project_hover.png" />
+    <Content Include="images\icn_master_data.png" />
+    <Content Include="images\icn_master_data_hover.png" />
+    <Content Include="images\icn_project_closure.png" />
+    <Content Include="images\icn_project_closure_over.png" />
+    <Content Include="images\icn_project_milestone.png" />
+    <Content Include="images\icn_project_milestone_hover.png" />
+    <Content Include="images\icn_project_risk.png" />
+    <Content Include="images\icn_project_risk_hover.png" />
+    <Content Include="images\icn_project_status.png" />
+    <Content Include="images\icn_project_status_hover.png" />
+    <Content Include="images\icn_project_task.png" />
+    <Content Include="images\icn_project_task_hover.png" />
+    <Content Include="images\loader.gif" />
+    <Content Include="images\logo.png" />
+    <Content Include="images\nav_addproject_icn.png" />
+    <Content Include="images\nav_admin_icn.png" />
+    <Content Include="images\nav_home_icn.png" />
+    <Content Include="images\nav_library_icn.png" />
+    <Content Include="images\nav_project_icn.png" />
+    <Content Include="images\nav_report_icn.png" />
+    <Content Include="images\nav_status_icn.png" />
+    <Content Include="images\payment_icon.png" />
+    <Content Include="images\pdf_icon.png" />
+    <Content Include="images\pdf_icon.svg" />
+    <Content Include="images\project_overview.png" />
+    <Content Include="images\project_overview_hover.png" />
+    <Content Include="images\update-icon.png" />
+    <Content Include="images\view-project-detail-hover.png" />
+    <Content Include="images\view-project-detail.png" />
+    <Content Include="ReportViewerWebForm.aspx" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\dashboard\DashboardKOVM.js" />
+    <Content Include="Scripts\dashboard\dashboard.js" />
+    <Content Include="Areas\Authority\Views\Report\ReportViewer.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Edit.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\InvoiceDetail.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ManageWorkSupplyOrder.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\WorkSupplyOrder.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\WorkSupplyOrderDetail.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ManagePayment.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\OverViewBackup.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Payment.cshtml" />
+    <Content Include="Areas\Authority\Views\Report\BillInvoice.cshtml" />
+    <Content Include="Areas\Authority\Views\Report\OverviewSummary.cshtml" />
+    <Content Include="Areas\Authority\Views\Report\PaymentSummary.cshtml" />
+    <Content Include="Areas\Authority\Views\Report\ProjectOverview.cshtml" />
+    <Content Include="Areas\Authority\Views\Report\WorkSupplyOrder.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_PartialProjectDocument.cshtml" />
+    <Content Include="Areas\Authority\Views\Setup\UserInfo.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ManageRefund.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Refund.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\RefundDetail.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Manage_Backup.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Edit_Backup.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Details_Backup.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Invoice_Backup001.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\VoucherPartA.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\WorkDSR.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\WorkInfo.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Specification.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ManageDSR.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ManageWorkInfo.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ManageSpecification.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Landing.cshtml" />
+    <Content Include="Areas\Authority\Views\Report\Dashboard_bkp.cshtml" />
+    <Content Include="Areas\Authority\Views\Report\ProjectDetail.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Invoice_20240812.cshtml" />
+    <Content Include="Areas\Authority\Views\Setup\ManageApprovalLimit.cshtml" />
+    <Content Include="Areas\Authority\Views\Setup\ApprovalLimit.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ManageEstimation.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Estimation.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\EstimationV.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\EstimationE.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ContractBond.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\OrderInvoice.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Register20250509.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Edit_20250410.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Details_20250410.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Index_20250410.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\UpdateInfo.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ManageMeasurementBook.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\MeasurementBook.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ManageInspection.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Inspection.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ManageMilestone-20261210.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\InspectionE.cshtml" />
+    <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <Content Include="Scripts\jquery-1.10.2.js" />
+    <Content Include="Scripts\jquery-1.10.2.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\jquery.validationEngine.js" />
+    <Content Include="Scripts\knockout-3.5.1.debug.js" />
+    <Content Include="Scripts\knockout-3.5.1.js" />
+    <Content Include="Scripts\ProjectListDropDown.js" />
+    <Content Include="Scripts\respond.js" />
+    <Content Include="Scripts\respond.min.js" />
+    <Content Include="SqlServerTypes\readme.htm" />
+    <Content Include="SqlServerTypes\x64\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x64\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TermOfUse.html" />
+    <Content Include="PrivacyPolicy.html" />
+    <Content Include="Scripts\alertify\alertify.js" />
+    <Content Include="Areas\Project\Views\web.config" />
+    <Content Include="Areas\ProjectMilestone\Views\web.config" />
+    <Content Include="Areas\ProjectTask\Views\web.config" />
+    <Content Include="Areas\ProjectRisk\Views\web.config" />
+    <Content Include="Areas\ProjectStatus\Views\web.config" />
+    <Content Include="Areas\General\Views\web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Areas\Project\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\Project\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\Project\Views\Project\AddProject.cshtml" />
+    <Content Include="Areas\ProjectMilestone\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\ProjectMilestone\Views\ManageMilestone\Milestone.cshtml" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\DejaVu\DejaVuSans-Bold.ttf" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\DejaVu\DejaVuSans-BoldOblique.ttf" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\DejaVu\DejaVuSans-ExtraLight.ttf" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\DejaVu\DejaVuSans-Oblique.ttf" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\DejaVu\DejaVuSans.ttf" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\DejaVu\DejaVuSansMono-Bold.ttf" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\DejaVu\DejaVuSansMono-BoldOblique.ttf" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\DejaVu\DejaVuSansMono-Oblique.ttf" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\DejaVu\DejaVuSansMono.ttf" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\DejaVu\DejaVuSerif-Bold.ttf" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\DejaVu\DejaVuSerif-BoldItalic.ttf" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\DejaVu\DejaVuSerif-Italic.ttf" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\DejaVu\DejaVuSerif.ttf" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\glyphs\KendoUIGlyphs.eot" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\glyphs\KendoUIGlyphs.ttf" />
+    <Content Include="Content\KendoCSS\2016.2\fonts\glyphs\KendoUIGlyphs.woff" />
+    <Content Include="Content\KendoCSS\2016.2\images\kendoui.ttf" />
+    <Content Include="Content\KendoCSS\2016.2\images\kendoui.woff" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.bootstrap.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.bootstrap.mobile.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common-bootstrap.core.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common-bootstrap.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common-fiori.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common-material.core.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common-material.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common-nova.core.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common-nova.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common-office365.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common.core.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.common.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.dataviz.bootstrap.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.dataviz.default.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.dataviz.material.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.dataviz.materialblack.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.dataviz.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.default.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.default.mobile.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.material.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.material.mobile.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.materialblack.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.materialblack.mobile.min.css.map" />
+    <Content Include="Content\KendoCSS\2016.2\kendo.rtl.min.css.map" />
+    <Content Include="Areas\General\Views\ManageGeneralData\ManageMasterData.cshtml" />
+    <Content Include="Areas\ProjectTask\Views\ProjectTask\Index.cshtml" />
+    <Content Include="Areas\General\Views\Shared\ProjectPMS_PartialView.cshtml" />
+    <Content Include="Areas\General\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\ProjectClosure\Views\ProjectClosure\ProjectClosureDetails.cshtml" />
+    <Content Include="Areas\ProjectClosure\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\ProjectClosure\Views\web.config" />
+    <Content Include="Areas\ProjectClosure\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\Project\Views\Project\ManageProjects.cshtml" />
+    <Content Include="Mvc.sitemap">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Areas\ProjectRisk\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\Payment\Views\web.config" />
+    <Content Include="Areas\Payment\Views\ManagePayment\SetPayments.cshtml" />
+    <Content Include="Areas\ProjectStatus\Views\ManageProjectStatus\Index.cshtml" />
+    <Content Include="Areas\General\Views\Shared\_PartialUploadFile.cshtml" />
+    <Content Include="Areas\Project\Views\Project\ViewProject.cshtml" />
+    <Content Include="Areas\Project\Views\Project\ProjectOverView.cshtml" />
+    <Content Include="Areas\Project\Views\Shared\_ContractorDetails.cshtml" />
+    <Content Include="Areas\Project\Views\Shared\_NitRates.cshtml" />
+    <Content Include="Areas\Project\Views\Shared\_PaymentDetails.cshtml" />
+    <Content Include="Areas\Project\Views\Shared\_ProjectClosure.cshtml" />
+    <Content Include="Areas\Project\Views\Shared\_ProjectDetails.cshtml" />
+    <Content Include="Areas\Project\Views\Shared\_ProjectMileStone.cshtml" />
+    <Content Include="Areas\Project\Views\Shared\_ProjectTask.cshtml" />
+    <Content Include="Areas\Project\Views\Shared\_ProjectTeam.cshtml" />
+    <Content Include="Areas\Project\Views\Shared\_WorkCodeDetails.cshtml" />
+    <Content Include="Areas\General\Views\Shared\_TaskPartialView.cshtml" />
+    <Content Include="Areas\General\Views\Shared\_PaymentDetailsPartialView.cshtml" />
+    <Content Include="Areas\General\Views\Shared\_ProjectClosurePartialView.cshtml" />
+    <Content Include="Areas\Payment\Views\ManagePayment\Index.cshtml" />
+    <Content Include="Areas\Project\Views\Shared\_TentativeVariation.cshtml" />
+    <Content Include="Areas\Project\Views\Shared\_NegotiationRate.cshtml" />
+    <Content Include="Areas\WorkCircle\Views\web.config" />
+    <Content Include="Areas\WorkCircle\Views\WorkCircleMaster\AddWorkCircle.cshtml" />
+    <Content Include="Areas\Project\Views\Shared\_AllProjectRemarks.cshtml" />
+    <Content Include="Areas\General\Views\ManageContractor\AddEditParty.cshtml" />
+    <Content Include="Areas\General\Views\ManageContractor\ManagePartyMaster.cshtml" />
+    <Content Include="Areas\Report\Views\web.config" />
+    <Content Include="Areas\Report\Views\Report\ProjectReport.cshtml" />
+    <Content Include="Areas\Payment\Views\ManagePayment\ManageInvoice.cshtml" />
+    <Content Include="Areas\Payment\Views\ManagePayment\Invoice.cshtml" />
+    <Content Include="Areas\Payment\Views\ManagePayment\InvoiceDetail.cshtml" />
+    <Content Include="Areas\Payment\Views\ManagePayment\BookInvoice.cshtml" />
+    <Content Include="Areas\Payment\Views\ManagePayment\InvoiceEntry.cshtml" />
+    <Content Include="Areas\Payment\Views\ManagePayment\VendorInvoice.cshtml" />
+    <Content Include="Areas\Project\Views\Project\ProjectReport.cshtml" />
+    <Content Include="Areas\Report\Views\Report\ManageProject.cshtml" />
+    <Content Include="Areas\Report\Views\Report\Index.cshtml" />
+    <Content Include="Areas\Report\Views\Report\ProjectReportByType.cshtml" />
+    <Content Include="Areas\Authority\Views\web.config" />
+    <Content Include="Areas\Authority\Views\Project\Register.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Manage.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\OverView.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Report.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Details.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_AllProjectRemarks.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_ContractorDetails.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_NegotiationRate.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_NitRates.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_PaymentDetails.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_ProjectClosure.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_ProjectDetails.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_ProjectMileStone.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_ProjectTask.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_ProjectTeam.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_TentativeVariation.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_WorkCodeDetails.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Index.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ManageContractor.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Contractor.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ManageInvoices.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Invoice.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ManageVouchers.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Voucher.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\VoucherDetail.cshtml" />
+    <Content Include="Areas\Authority\Views\Setup\Index.cshtml" />
+    <Content Include="Areas\Authority\Views\Setup\ManageConfiguration.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_PartialDocumentDetail.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_PartialFileUpload.cshtml" />
+    <Content Include="Areas\Authority\Views\Report\Index.cshtml" />
+    <Content Include="Areas\Authority\Views\Report\Dashboard.cshtml" />
+    <Content Include="libman.json" />
+    <Content Include="Areas\Authority\Views\Shared\_PartialProjectInfo.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_PartialContractBond.cshtml" />
+    <Content Include="Areas\Authority\Views\Setup\Configuration.cshtml" />
+    <Content Include="Areas\Authority\Views\Setup\Workcode.cshtml" />
+    <Content Include="Areas\Authority\Views\Setup\ManageWorkcode.cshtml" />
+    <Content Include="Areas\Authority\Views\Setup\Department.cshtml" />
+    <Content Include="Areas\Authority\Views\Setup\SectorVillage.cshtml" />
+    <Content Include="Areas\Authority\Views\Setup\ManageParty.cshtml" />
+    <Content Include="Areas\Authority\Views\Setup\Party.cshtml" />
+    <Content Include="Areas\Authority\Views\Report\Project.cshtml" />
+    <Content Include="Areas\Authority\Views\Report\Payment.cshtml" />
+    <Content Include="Areas\Authority\Views\Setup\ChangePassword.cshtml" />
+    <Content Include="Areas\Authority\Views\Shared\_PartialProjectMileStone.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ManageMilestone.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ManageTask.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\ManageOverview.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Milestone.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\Task.cshtml" />
+    <Content Include="Areas\Authority\Views\Project\OverviewStatus.cshtml" />
+    <None Include="MvcSiteMapSchema.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Properties\PublishProfiles\FolderProfile1.pubxml" />
+    <Content Include="Scripts\common\common.js" />
+    <Content Include="Scripts\common\googleChart.js" />
+    <Content Include="Scripts\datepicker.js" />
+    <Content Include="Scripts\kendo-grid.js" />
+    <Content Include="Scripts\kendo-knockout.js" />
+    <Content Include="Scripts\KendoJS\2016.2\jszip.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.all.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.aspnetmvc.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.autocomplete.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.binder.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.button.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.calendar.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.color.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.colorpicker.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.columnmenu.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.columnsorter.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.combobox.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.core.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.data.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.data.odata.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.data.signalr.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.data.xml.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.barcode.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.chart.funnel.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.chart.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.chart.polar.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.core.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.diagram.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.gauge.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.map.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.themes.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.treemap.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.datepicker.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.datetimepicker.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dom.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dropdownlist.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.editable.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.editor.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.excel.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.filebrowser.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.filtercell.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.filtermenu.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.fx.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.grid.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.groupable.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.imagebrowser.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.list.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.listview.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.maskedtextbox.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.menu.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.multiselect.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.notification.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.numerictextbox.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.ooxml.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.pager.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.panelbar.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.pdf.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.popup.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.progressbar.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.reorderable.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.resizable.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.responsivepanel.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.router.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.selectable.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.slider.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.sortable.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.splitter.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.spreadsheet.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.tabstrip.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.timepicker.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.timezones.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.toolbar.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.tooltip.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.touch.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.treelist.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.treeview.draganddrop.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.treeview.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.upload.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.userevents.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.validator.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.view.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.virtuallist.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.web.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.webcomponents.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.window.min.js" />
+    <Content Include="Scripts\KendoJS\2016.2\pako_deflate.min.js" />
+    <Content Include="Scripts\knockout.mapping-latest.js" />
+    <Content Include="Scripts\languages\jquery.validationEngine-en.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\moment.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Account\_ExternalLoginsListPartial.cshtml" />
+    <Content Include="Views\Account\ConfirmEmail.cshtml" />
+    <Content Include="Views\Account\ExternalLoginConfirmation.cshtml" />
+    <Content Include="Views\Account\ExternalLoginFailure.cshtml" />
+    <Content Include="Views\Account\ForgotPassword.cshtml" />
+    <Content Include="Views\Account\ForgotPasswordConfirmation.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Account\Register.cshtml" />
+    <Content Include="Views\Account\ResetPassword.cshtml" />
+    <Content Include="Views\Account\ResetPasswordConfirmation.cshtml" />
+    <Content Include="Views\Account\SendCode.cshtml" />
+    <Content Include="Views\Account\VerifyCode.cshtml" />
+    <Content Include="Views\Manage\AddPhoneNumber.cshtml" />
+    <Content Include="Views\Manage\ChangePassword.cshtml" />
+    <Content Include="Views\Manage\Index.cshtml" />
+    <Content Include="Views\Manage\ManageLogins.cshtml" />
+    <Content Include="Views\Manage\SetPassword.cshtml" />
+    <Content Include="Views\Manage\VerifyPhoneNumber.cshtml" />
+    <Content Include="Views\Shared\Lockout.cshtml" />
+    <Content Include="Views\Shared\_LoginPartial.cshtml" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.all.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.autocomplete.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.binder.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.button.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.calendar.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.color.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.colorpicker.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.columnmenu.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.columnsorter.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.combobox.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.core.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.data.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.data.odata.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.data.signalr.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.data.xml.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.barcode.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.chart.funnel.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.chart.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.chart.polar.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.core.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.diagram.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.gauge.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.map.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.themes.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dataviz.treemap.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.datepicker.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.datetimepicker.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dom.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.dropdownlist.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.editable.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.editor.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.excel.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.filebrowser.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.filtercell.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.filtermenu.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.fx.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.grid.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.groupable.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.imagebrowser.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.list.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.listview.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.maskedtextbox.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.menu.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.multiselect.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.notification.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.numerictextbox.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.ooxml.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.pager.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.panelbar.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.pdf.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.popup.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.progressbar.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.reorderable.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.resizable.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.responsivepanel.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.router.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.selectable.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.slider.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.sortable.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.splitter.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.spreadsheet.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.tabstrip.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.timepicker.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.timezones.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.toolbar.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.tooltip.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.touch.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.treelist.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.treeview.draganddrop.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.treeview.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.upload.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.userevents.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.validator.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.view.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.virtuallist.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.web.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.webcomponents.min.js.map" />
+    <Content Include="Scripts\KendoJS\2016.2\kendo.window.min.js.map" />
+    <Content Include="Views\Shared\DisplayTemplates\SiteMapTitleHelperModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\SiteMapPathHelperModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\SiteMapNodeModelList.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\SiteMapNodeModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\SiteMapHelperModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\MetaRobotsHelperModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\MenuHelperModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\CanonicalHelperModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\BootstrapMenuHelperModel.cshtml" />
+    <Content Include="Views\Home\Dashboard.cshtml" />
+    <Content Include="Views\Home\Login.cshtml" />
+    <Content Include="Views\Shared\_LayoutBlank.cshtml" />
+    <Content Include="Views\Shared\_LayoutBackup.cshtml" />
+    <Content Include="Views\Home\IndexBackup.cshtml" />
+    <Content Include="Scripts\jquery-1.10.2.min.map" />
+    <Content Include="Views\Home\DashboardBackup.cshtml" />
+    <Content Include="Views\Home\Closing.cshtml" />
+    <Content Include="Views\Home\Index-20261210.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Areas\Authority\Models\" />
+    <Folder Include="Areas\Authority\Views\Default\" />
+    <Folder Include="Areas\General\Models\" />
+    <Folder Include="Areas\Payment\Models\" />
+    <Folder Include="Areas\Payment\Views\Shared\" />
+    <Folder Include="Areas\ProjectMilestone\Models\" />
+    <Folder Include="Areas\ProjectMilestone\Views\Shared\" />
+    <Folder Include="Areas\ProjectRisk\Models\" />
+    <Folder Include="Areas\ProjectRisk\Views\Shared\" />
+    <Folder Include="Areas\ProjectStatus\Models\" />
+    <Folder Include="Areas\ProjectStatus\Views\Shared\" />
+    <Folder Include="Areas\ProjectTask\Models\" />
+    <Folder Include="Areas\ProjectTask\Views\Shared\" />
+    <Folder Include="Areas\Project\Models\" />
+    <Folder Include="Areas\Report\Models\" />
+    <Folder Include="Areas\Report\Views\Shared\" />
+    <Folder Include="Areas\WorkCircle\Models\" />
+    <Folder Include="Areas\WorkCircle\Views\Shared\" />
+    <Folder Include="fonts\" />
+    <Folder Include="UploadedFiles\" />
+    <Folder Include="Views\Base\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="Project_Readme.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NST.Noida.ERP.PMS.BusinessLogics\NST.Noida.ERP.PMS.BusinessLogics.csproj">
+      <Project>{a6061789-1e08-4b7d-8588-40305c37b4f4}</Project>
+      <Name>NST.Noida.ERP.PMS.BusinessLogics</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\NST.Noida.ERP.PMS.Common\NST.Noida.ERP.PMS.Common.csproj">
+      <Project>{42f20bf1-edf9-4a24-b404-98af651adfc3}</Project>
+      <Name>NST.Noida.ERP.PMS.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\NST.Noida.ERP.PMS.Models\NST.Noida.ERP.PMS.Models.csproj">
+      <Project>{2dca7bba-39eb-40fa-8080-9a86f7035204}</Project>
+      <Name>NST.Noida.ERP.PMS.Models</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Reports\ContractBondSummary.rdlc" />
+    <EmbeddedResource Include="Reports\DashboardSummaryReport.rdlc" />
+    <EmbeddedResource Include="Reports\DivisionalProjectReport.rdlc" />
+    <EmbeddedResource Include="Reports\ProjectBillInvoiceReport.rdlc" />
+    <EmbeddedResource Include="Reports\ProjectEstimation.rdlc" />
+    <EmbeddedResource Include="Reports\ProjectInformationReport.rdlc" />
+    <EmbeddedResource Include="Reports\BondInvoiceDetailReport.rdlc" />
+    <EmbeddedResource Include="Reports\ProjectInvoiceReport.rdlc" />
+    <EmbeddedResource Include="Reports\ProjectSummaryReport.rdlc" />
+    <EmbeddedResource Include="Reports\WorkSupplyDetailReport.rdlc" />
+    <EmbeddedResource Include="Reports\WorkSupplyOrderReport.rdlc" />
+    <EmbeddedResource Include="Reports\WorkSupplySummaryReport.rdlc" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>60314</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:60314/</IISUrl>
+          <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
+          <IISAppRootUrl>http://localhost:60314/</IISAppRootUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

@@ -1,0 +1,12 @@
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Models\bin\Release\NST.Noida.ERP.PMS.Models.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Models\bin\Release\NST.Noida.ERP.PMS.Models.pdb
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Models\obj\Release\NST.Noida.ERP.PMS.Models.csprojAssemblyReference.cache
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Models\obj\Release\NST.Noida.ERP.PMS.Models.csproj.CoreCompileInputs.cache
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Models\obj\Release\NST.Noida.ERP.PMS.Models.dll
+F:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Models\obj\Release\NST.Noida.ERP.PMS.Models.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Models\bin\Release\NST.Noida.ERP.PMS.Models.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Models\bin\Release\NST.Noida.ERP.PMS.Models.pdb
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Models\obj\Release\NST.Noida.ERP.PMS.Models.csprojAssemblyReference.cache
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Models\obj\Release\NST.Noida.ERP.PMS.Models.csproj.CoreCompileInputs.cache
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Models\obj\Release\NST.Noida.ERP.PMS.Models.dll
+D:\NDAPROJECTS\PMS\NST.Noida.ERP-Branch-PMS\NST.Noida.ERP.PMS.Models\obj\Release\NST.Noida.ERP.PMS.Models.pdb

@@ -1,0 +1,324 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+@{
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy;
+    var projectType = ViewBag.ProjectType;
+    var APIUrl = ViewBag.ApiUrl;
+    //var APIUrl = !string.IsNullOrEmpty(ConfigurationManager.AppSettings["ApiUrl"]) ? ConfigurationManager.AppSettings["ApiUrl"] : string.Empty;
+}
+
+@Scripts.Render("~/bundles/ProjectTeam")
+@Styles.Render("~/bundles/viewCSS")
+
+@{
+
+    var menuID = MenuMaster.ProjectTeam;
+    var IsEditUpdate = false; var loginUserId = 0; var RoleType = "";
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+            loginUserId = user.UserID;
+            RoleType = user.RoleType;
+
+        }
+    }
+}
+<div id="divProjectTeam">
+    <form id="projectTeamForm">
+        <div class="row m-0">
+            <div class="col-12 mb-3">
+                <div class="d-block bdr-btm-green pb-1 pr-3">
+                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">@projectType Team</h2>
+                </div>
+            </div>
+            <div class="col-4">
+                <label>@projectType Engineer</label>
+                <div class="k-content">
+                    <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:projectTeamKOVM.ProjectTeamData().ProjectErName" />@*onlyLetterNumber*@
+                </div>
+            </div>
+            <div class="col-4">
+                <label>Assistant @projectType Engineer</label>
+                <div class="k-content">
+                    <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:projectTeamKOVM.ProjectTeamData().ProjectAsstErName" />@*onlyLetterNumber*@
+                </div>
+            </div>
+            <div class="col-4">
+                <label>Junior @projectType Engineer</label>
+                <div class="k-content">
+                    <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:projectTeamKOVM.ProjectTeamData().ProjectJuniorErName" />@*onlyLetterNumber*@
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="row m-0">
+            <div class="col-12 mb-3">
+                <div class="d-block bdr-btm-green pb-1 pr-3">
+                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Tender Approve Committee Team</h2>
+                </div>
+            </div>
+            <div class="col-4">
+                <label>First Member</label>
+                <div class="k-content">
+                    <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:projectTeamKOVM.ProjectTeamData().NITApproveCommitteeFirstMember" />@*onlyLetterNumber*@
+                </div>
+            </div>
+            <div class="col-4">
+                <label>Second Member</label>
+                <div class="k-content">
+                    <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:projectTeamKOVM.ProjectTeamData().NITApproveCommitteeSecondMember" />@*onlyLetterNumber*@
+                </div>
+            </div>
+            <div class="col-4">
+                <label>Third Member</label>
+                <div class="k-content">
+                    <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:projectTeamKOVM.ProjectTeamData().NITApproveCommitteeThirdMember" />@*onlyLetterNumber*@
+                </div>
+            </div>
+            <div class="col-4">
+                <label>Fourth Member</label>
+                <div class="k-content">
+                    <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:projectTeamKOVM.ProjectTeamData().NITApproveCommitteeFourthMember" />@*onlyLetterNumber*@
+                </div>
+            </div>
+            <div class="col-4">
+                <label>Fifth Member</label>
+                <div class="k-content">
+                    <input type="text" maxlength="50" id="projectName" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:projectTeamKOVM.ProjectTeamData().NITApproveCommitteeFifthMember" />@*onlyLetterNumber*@
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="row mx-0 mt-3">
+            <div class="col-12 text-center page-spacing">
+                <div class="btn-wrap pb-3">
+                    <input type="button" value="Cancel" data-bind="click:$root.btnCancel" class="btn btn-custom btn-cancel" />
+                    <input type="button" id="btnTeamSave" value="Save as Draft" class="btn btn-custom btn-submit" data-bind="click : $root.SaveAsDraft" />
+                    <input type="button" id="btnTeamSubmit" data-toggle="modal" data-target="#SelectProTeamApproverPopUp" value="Submit" class="btn btn-custom btn-submit" />
+                    <input type="button" id="btnApprovedTeam" data-toggle="modal" data-target="#ApprovedPopUpTeam" value="Approve" class="btn btn-custom btn-submit" data-bind="click : $root.ApprovedTeam" />
+                    <input type="button" id="btnRejectTeam" data-toggle="modal" data-target="#ApprovedPopUpTeam" value="Reject" class="btn btn-custom btn-submit" data-bind="click : $root.RejectedTeam" />
+                </div>
+            </div>
+        </div>
+    </form>
+
+
+
+
+    <div class="modal fade" id="SelectProTeamApproverPopUp" role="dialog">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="modal-dialog modal-md">
+                    <form class="ApproverListApprove">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h4 class="modal-title">Select Approver</h4>
+                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            </div>
+                            <div class="modal-body" style="overflow: auto;">
+                                <div class="forms">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <label class="required">Approver List</label>
+                                            <div class="full-width validate[required]" data-bind="value: $root.pimsUserId">
+                                                <input id="ddlApproverList" class="form-control full-width rounded-0 mb-1" type="text" data-bind="kendoDropDownList: { data: $root.pimsUsers, dataTextField :'text', dataValueField  :'id', value: $root.pimsUserId, optionLabel : 'Select'}" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mx-0 mt-3">
+                                    <div class="col-12 text-center page-spacing">
+                                        <div class="btn-wrap pb-3">
+                                            <input type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" data-bind="click : $root.CloseModal" />
+                                            <input type="button" id="btnProTeamApproveSave" value="Save" class="btn btn-custom btn-submit" data-bind="click : $root.Submit" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="modal fade" id="ApprovedPopUpTeam" role="dialog">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <label>Remark</label>
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+                        <div class="modal-body" style="overflow: auto;">
+                            <div class="forms">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <textarea class="form-control closure-txtarea rounded-0 mb-2 validate[required,maxSize[500]" data-bind="value: projectTeamKOVM.ProjectTeamData().Remark"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mx-0 mt-3">
+                                <div class="col-12 text-center page-spacing">
+                                    <div class="btn-wrap pb-3">
+                                        <input type="button" data-dismiss="modal" value="Cancel" class="btn btn-custom btn-cancel" />
+                                        <input type="button" value="Save" class="btn btn-custom btn-submit" data-bind="click:$root.saveProTeamRemark" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mx-0 mt-3">
+                                <div class="col-12 text-center page-spacing">
+                                    <a href="" data-toggle="modal" data-target="#AllRemarksPopUpTeam">View Previous Remarks</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="AllRemarksPopUpTeam" role="dialog">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1>Previous Remark</h1>
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+                        <div class="modal-body" style="overflow: auto;">
+
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    @*@{ Html.RenderPartial("_AllProjectRemarks");}*@
+
+                                    <div class="col-md-12 my-3">
+                                        @(Html.Kendo().Grid<ApprovedRejectCommentVM>()
+                                                                                             .Name("gridRemarksDataTeam")
+                                                                                             .Columns(columns =>
+                                                                                             {
+                                                                                                 columns.Bound(c => c.Remark).Width(120).Title("Remark").Filterable(true);
+                                                                                                 columns.Bound(c => c.ApproveDate).Width(110).Title("Date").ClientTemplate("#= kendo.toString(ApproveDate==null?'':ApproveDate, \"dd-MMM-yyyy\") #");
+                                                                                             })
+                                                                                             .Pageable(pageable =>
+                                                                                             {
+                                                                                                 pageable.Refresh(true);
+                                                                                                 pageable.PageSizes(new[] { 10, 20, 50, 100 });
+                                                                                                 pageable.Messages(messages => messages.Empty("No data found"));
+                                                                                             })
+                                                                                             .Sortable()
+                                                                                             .Scrollable()
+                                                                                             .Filterable(f => f.Operators(o => o.ForString(fs =>
+                                                                                             {
+                                                                                                 fs.Clear().Contains("Contains");
+                                                                                                 fs.DoesNotContain("Does not contain");
+                                                                                                 fs.IsEqualTo("Is Equal to");
+                                                                                                 fs.IsNotEqualTo("Not equal to");
+                                                                                                 fs.StartsWith("Starts with");
+                                                                                                 fs.EndsWith("Ends with");
+                                                                                             })))
+                                                                                             .Resizable(resize => resize.Columns(true))
+                                                                                             .HtmlAttributes(new { style = "height:405px;" })
+                                                                                             .DataSource(dataSource => dataSource
+                                                                                             .WebApi()
+                                                                                             .ServerOperation(true)
+                                                                                             .PageSize(10)
+                                                                                             .ServerOperation(false)
+                                                                                             .Model(model =>
+                                                                                             {
+                                                                                                 model.Id(p => p.ApproveLog_Id);
+                                                                                             })
+                                                                                             .Read(read => read.Url(APIUrl + "/Project/ApproveRejectComments").Data("ProjectIdWiseRemark")
+
+                                                                                                 //.Data("AdditionalValue")
+                                                                                                 .Type(HttpVerbs.Get)
+                                                                                                 ))
+                                        )
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</div>
+
+
+<script>
+    var projectTeamKOVM = new ProjectTeamKOVM();
+    ko.cleanNode(document.getElementById("divProjectTeam"));
+    ko.applyBindings(projectTeamKOVM, document.getElementById("divProjectTeam"));
+
+    $(document).ready(function () {
+        $("#gridRemarksDataTeam").data("kendoGrid").wrapper.find(".k-grid-header-wrap").off("scroll.kendoGrid");
+        $("#projectTeamForm").validationEngine({});
+        $(".ApproverListApprove").validationEngine({});
+        projectTeamKOVM.projectID($("#hdnProjectId").val());
+        var projectid = projectTeamKOVM.projectID();
+        // 22 jan 2019
+        var _UserID = LoggedIn_userId != null && LoggedIn_userId != '' ? parseInt(LoggedIn_userId) : 0;
+        if (_UserID > 0) {
+            projectTeamKOVM.getPimsUsersData(_UserID, _appid);
+        }// 22 jan 2019
+
+        
+    });
+
+    $(function () {
+        $("#btnTeamSubmit").click(function () {
+            var mycodition = true; var roleType = '@RoleType';
+            var vglobalCreateBy = $("#hdnCreatedBy").val();
+            var vgloablLoginUserId = gloablLoginUserId;
+            if (roleType == 'A') {
+                if (vglobalCreateBy == vgloablLoginUserId) {
+                    $("#SelectProTeamApproverPopUp").modal('hide');
+                    projectTeamKOVM.ProjectTeamData().ApprovedBy(vgloablLoginUserId);
+                    projectTeamKOVM.SubmitByAdmin();
+                    return false;
+                }
+                else {
+                    $("#SelectProTeamApproverPopUp").modal('show');
+                    return false;
+                }
+            }
+            else {
+                $("#SelectProTeamApproverPopUp").modal('show');
+                return false;
+            }
+        });
+    });
+</script>
+
+<script type="text/javascript">
+    $(function () {
+        $("#btnProTeamApproveSave").click(function () {
+            var ddlApproveList = $("#ddlApproverList");
+            if (ddlApproveList.val() == "Select") {
+                alertify.error("Please select Approver!");
+                return false;
+            }
+            return true;
+        });
+    });
+</script>

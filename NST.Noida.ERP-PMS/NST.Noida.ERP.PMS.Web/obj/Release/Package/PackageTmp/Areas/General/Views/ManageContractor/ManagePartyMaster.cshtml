@@ -1,0 +1,78 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+
+@{
+    ViewBag.Title = "Manage Party Master";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    var api = ViewBag.ApiUrl;
+}
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/General/ManageContractor/ManagePartyMaster">Manage Contractor Data</a></li></ol>');
+</script>
+
+<div class="content-area">
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="col-12 mt-2">
+            <div class="row mb-3">
+                <div class="col-12 pl-0 pr-0">
+                    <div class="d-block bdr-btm-green pb-1  bdr-btm-green">
+                        <h2 class="sub-title d-inline-block text-uppercase mb-0 p-0 pt-2 pb-2 px-0">Manage Contractor Master</h2>
+                        <div class="text-right d-inline-block float-right">
+                            @Html.ActionLink("Add Contractor", "AddEditParty", "", htmlAttributes: new { @class = "btn btn-success btn-sm btn-submit text-uppercase pull-right" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 mb-3 mt-2 pl-0 pr-0 tableoverflowhidden">
+                    @*Code for Party Display Below*@
+                    @(Html.Kendo().Grid<PartyMasterVM>()
+                                        .Name("PartyGrid")
+                                        .Columns(columns =>
+                                        {
+                                            columns.Bound(e => e.PartyId).Hidden(true);
+                                            columns.Bound(e => e.PartyTypeName).Title("Contractor Type");
+                                            columns.Bound(e => e.PartyName).Title("Name");
+                                            columns.Bound(e => e.EmailId).Title("Email ID");
+                                            columns.Bound(e => e.GSTNo).Title("GST No.").Width(135);
+                                            columns.Bound(e => e.CorrespondenceAddress).Title("Correspondence Address").Width(300);
+                                            columns.Bound(e => e.MobileNo).Title("Action").ClientTemplate("<a  href='/General/ManageContractor/AddEditParty/#=PartyId#'><i class='fa fa-edit'></i></a>").Width(80);
+                                        })
+                                        .Pageable(pageable =>
+                                        {
+                                            pageable.Refresh(true);
+                                            pageable.PageSizes(new[] { 10, 20, 50, 100 });
+                                            pageable.ButtonCount(5);
+                                            pageable.Input(true);
+                                            pageable.Messages(messages => messages.Empty("No data found"));
+                                        })
+                                        .Sortable()
+                                        .Scrollable()
+                                        .Filterable(f => f.Operators(o => o.ForString(fs =>
+                                        {
+                                            fs.Clear().Contains("Contains");
+                                            fs.DoesNotContain("Does not contain");
+                                            fs.IsEqualTo("Is Equal to");
+                                            fs.IsNotEqualTo("Not equal to");
+                                            fs.StartsWith("Starts with");
+                                            fs.EndsWith("Ends with");
+                                        })))
+                                        .Resizable(resize => resize.Columns(true))
+                                        .HtmlAttributes(new { style = "height:500px;" })
+                                        .DataSource(dataSource => dataSource
+                                        .WebApi()
+                                        .ServerOperation(true)
+                                        .PageSize(20)
+                                        .Sort(m => m.Add("PartyId").Descending())
+                                        //.PageSize(50)
+                                        .Read(read => read.Url(api + "General/GetPartyData")
+                                        .Type(HttpVerbs.Get))
+                                        )
+                    )
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

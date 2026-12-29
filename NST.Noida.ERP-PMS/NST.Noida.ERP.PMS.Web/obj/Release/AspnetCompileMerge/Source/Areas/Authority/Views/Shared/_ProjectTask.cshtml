@@ -1,0 +1,211 @@
+﻿@using NST.Noida.ERP.PMS.Common.Constants;
+
+@Scripts.Render("~/bundles/ProjectTask")
+@Scripts.Render("~/bundles/commonjs")
+@{
+
+    var menuID = MenuMaster.ProjectTask;
+    var IsEditUpdate = false;
+    var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            IsEditUpdate = true;
+
+        }
+    }
+}
+
+<div class="row m-0">
+    <div class="col-12" id="projectTaskHead">
+        <div class="d-block bdr-btm-green pb-1 pr-3">
+            <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Manage Project Task</h2>
+            <div class="text-right d-inline-block float-right">
+                @if (IsEditUpdate == true)
+                {
+                    <input type="button" value="Add New Task" data-bind="click:$root.addTask" class="btn btn-custom btn-submit" />}
+            </div>
+        </div>
+    </div>
+</div>
+<div id="TaskPartialView" class="col-12">
+    @*@Html.Partial("~/Areas/General/Views/Shared/ProjectPMS_PartialView.cshtml")*@
+    @Html.Partial("~/Areas/General/Views/Shared/_TaskPartialView.cshtml")
+</div>
+<div id="projectTask">
+    <form id="projectTaskFormID">
+        <input type="hidden" id="ParentIDTask" value="" />
+        <input type="hidden" id="FolderName" value="TaskImages" />
+        <div class="row mt-4 mx-0">
+            <div class="col-12 mb-3">
+                <div class="k-content">
+                    <span id="ErrorMsg" class="float-right col-sm-3"></span>
+                    <div id="projectTaskGrid" class="custom-grid" data-bind="kendoGrid: {
+                         data: $root.ProjectTaskList,
+                          columns: [
+                            { field:'tas_mil_name()', title: 'Milestone', width: '199px' },
+                            { field:'tas_Name()', title: 'Task', width: '199px' },
+                            { field:'tas_PlannedStartDate()', title: 'Planned Start Date', type: 'date', width: '170px'},
+                            { field:'tas_PlannedEndDate()', type: 'date', title: 'Planned End Date', width: '160px' },
+                            @*{ field:'tas_ActualEndDate()', type: 'date', title: 'Actual Start Date', width: '11%' },
+                            { field:'tas_ActualEndDate()', type: 'date', title: 'Actual End Date', width: '11%' },*@
+                            { field:'tas_AssignedTo()', title: 'Assigned To', width: '199px' },
+                            { field:'tas_Status()', title: 'Task Status', width: '199px' },
+                            { field:'tas_Image()', title: 'Uploaded Image', width: '199px' },
+                            { title:'Actions', width: '70px' },
+                         ],
+                        noRecords: {
+                        template: 'No Records Found.'
+                        },
+                         rowTemplate: 'rowTmplTask',
+                         useKOTemplates: true ,
+                         scrollable: true,
+                         filterable: true,
+                         sortable: true,
+                         pageable: { pageSize: 5 } }">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 text-center page-spacing">
+            <div class="btn-wrap pb-3">
+                @if (IsEditUpdate == true)
+                {
+                    <input type="submit" data-bind="click:$root.btnCancel" value="Cancel" class="btn btn-custom btn-cancel" />
+                    <input type="submit" data-bind="click:$root.btnSubmit" value="Save" class="btn btn-custom btn-submit" />}
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Api Url -->
+<script type="text/javascript">
+
+    var api = APIUrl;
+    var assignedTo_MasterType = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeName.AssignedTo';
+</script>
+
+<script id="rowTmplTask" type="text/html">
+    <tr>
+        <td>
+            <div class="validate[required]" data-bind="visible: IsVisible, value: tas_mil_id">
+                <input class="rounded-0 full-width" type="date" data-bind="kendoDropDownList: { data: $root.taskMilestone(), dataTextField: 'Text', dataValueField: 'Value', value: tas_mil_id, optionLabel:'select milestone', enabled:IsVisible}, visible: !IsVisible()" />
+            </div>
+            <span data-bind="text: tas_mil_name(), visible: !IsVisible()"></span>
+        </td>
+        <td>
+            <input class="rounded-0 full-width" type="text" data-bind="value:tas_Name, visible: IsVisible, attr: { id: 'taskName_' + tas_index() },css:{ 'validate[required, maxSize[50],funcCall[checkDuplicate[taskName]]]': IsVisible() } ">
+            <span data-bind="text:tas_Name(), visible : !IsVisible()"></span>
+        </td>
+        <td>
+
+            <div class="validate[required,custom[date],funcCall[checkDateRange[plannedEndDate]]]" data-bind="value: tas_PlannedStartDate()!=null? moment(tas_PlannedStartDate()).format('DD-MM-YYYY'):tas_PlannedStartDate(), attr: { id: 'plannedStartDate_' + tas_index() }, visible:IsVisible">
+                <input onchange="this.focus()" class="rounded-0 full-width" type="date" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: tas_PlannedStartDate,format: 'dd-MMM-yyyy' }" />
+            </div>
+            <span data-bind="if:tas_PlannedStartDate()!=null">
+                <label data-bind="visible:IsVisible()!=true,text:moment(tas_PlannedStartDate()).format('DD-MMM-YYYY')"></label>
+            </span>
+        </td>
+        <td>
+            <div class="validate[required,custom[date]]" data-bind="value:tas_PlannedEndDate()!=null? moment(tas_PlannedEndDate()).format('DD-MM-YYYY'):tas_PlannedEndDate(), attr: { id: 'plannedEndDate_' + tas_index()  }, visible:IsVisible">
+                <input onchange="this.focus()" class="rounded-0 full-width" type="date" onkeydown="event.preventDefault()" data-bind="kendoDatePicker: {value: tas_PlannedEndDate,format: 'dd-MMM-yyyy'}" />
+            </div>
+            <span data-bind="if:tas_PlannedEndDate()!=null">
+                <label data-bind="visible:IsVisible()!=true,text:moment(tas_PlannedEndDate()).format('DD-MMM-YYYY')"></label>
+            </span>
+        </td>
+        <td>
+            <div class="validate[required]" data-bind="visible: IsVisible, value: tas_AssignedTo">
+                <input class="form-control rounded-0 full-width" type="text" data-bind="kendoDropDownList: { data: $root.ProjectTaskAssignedTo(), dataTextField: 'Text', dataValueField: 'Value', value: tas_AssignedTo, optionLabel:'select assigned to', enabled:IsVisible}, visible: !IsVisible()" />
+            </div>
+            <span data-bind="text: tas_assignedTo_name(), visible: !IsVisible()"></span>
+        </td>
+        <td>
+            <div class="validate[required]" data-bind="visible: IsVisible, value: tas_Status">
+                <input class="full-width" type="text" data-bind="kendoDropDownList: { data: $root.taskStatus(), dataTextField: 'Text', dataValueField: 'Value', value: tas_Status, optionLabel:'select status', enabled:IsVisible}, visible: !IsVisible()" />
+            </div>
+            <span data-bind="text: tas_status_name(), visible: !IsVisible()"></span>
+        </td>
+        <td>
+            <div class="k-content upload-cntrl" data-bind="visible: IsVisible">
+                <span data-bind="visible:false,text:tas_Image"></span>
+                <input type="file" accept=".pdf" id="" name="" Class="upload" data-bind="event:{change: $root.fileSelect}, attr: { id: 'UploadTaskImage', name: 'UploadTaskImage'}" />
+            </div>
+            <span data-bind="visible: !IsVisible()">
+                <a data-icon="info" data-bind="attr: { href: '/UploadedFiles/TaskImages/' + tas_pro_ProjectId() + '/' + tas_Image() }" target="_blank, visible: !IsVisible()"></a>
+            </span>
+        </td>
+        <td class="action">
+            <a class="" data-icon="edit" data-bind="visible:IsVisible()!=true,click:$root.savetask,style: { pointerEvents: tas_Status()!=3 ? 'auto' : 'none'},css: { edit: tas_Status()!=3}"></a>
+            <a class="clear" data-icon="clear" data-bind="visible:IsVisible()!=true,click:$root.deletetTask,style: { pointerEvents: tas_Status()!=3 ? 'auto' : 'none'},css: { clear: tas_Status()!=3}"></a>
+            <span data-bind="visible:data_Type()!='created'"><a class="" data-icon="cancel" data-bind="visible:IsVisible()==true,click:$root.removeTask"></a></span>
+            <a class="clear" data-icon="clear" data-bind="visible:data_Type()=='created',click:$root.removeTask"></a>
+        </td>
+    </tr>
+</script>
+
+<script type="text/javascript">
+    var projectTaskHeadKOVM = new ProjectTaskHeadKOVM();
+    ko.cleanNode(document.getElementById("projectTaskHead"));
+    ko.applyBindings(projectTaskHeadKOVM, document.getElementById("projectTaskHead"));
+
+    var projectTaskKOVM = new ProjectTaskKOVM();
+    ko.cleanNode(document.getElementById("projectTask"));
+    ko.applyBindings(projectTaskKOVM, document.getElementById("projectTask"));
+
+    $(document).ready(function () {
+        $("#projectTaskFormID").validationEngine('attach');
+
+        var projectId = $("#hdnProjectId").val();
+        projectTaskKOVM.task_projectId(projectId);
+        projectTaskKOVM.tas_pro_ProjectId_selected(projectId);
+        if (projectTaskKOVM.task_projectId()) {
+            $("#ParentIDTask").val($("#hdnProjectId").val());
+            projectTaskKOVM.load_ProjectTaskData($("#hdnProjectId").val());
+            projectTaskKOVM.ProjectTaskList_deleted.removeAll();
+        }
+        else {
+            projectTaskKOVM.load_ProjectTaskData('');
+        }
+    });
+
+    var checkDuplicate = function (field, rules, i, options) {
+        var count = 0; var returnmesage = '';
+        $.each(projectTaskKOVM.ProjectTaskList(), function (index, val) {
+            if (field.val() == val.tas_Name()) {
+                count = count + 1;
+            }
+        })
+        if (count > 1) {
+            returnmesage = "Task already exists";
+            return returnmesage;
+        }
+        else
+            return false;
+    }
+
+    $("#projectTaskFormID").submit(function (evt) {
+        evt.preventDefault();
+        var parentId = $("#ParentIDTask").val();
+        var folderName = $("#FolderName").val();
+        var formData = new FormData($(this)[0]);
+        formData.append("ParentId", parseInt(parentId));
+        formData.append("folderName", folderName.toString());
+        if (formData != null) {
+            $.ajax({
+                url: '@Url.Action("UploadDataFiles", "ManageGeneralData", new { Area = "General"})',
+                type: "POST",
+                data: formData,
+                contentType: false,
+                enctype: 'multipart/form-data',
+                processData: false,
+                success: function (response) {
+                    if (response != null && response != '') {
+                    }
+                }
+        });
+        }
+        return false;
+});
+</script>

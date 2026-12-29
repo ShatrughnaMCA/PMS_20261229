@@ -1,0 +1,193 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="NoidaMigrationUatModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="UmRoleAppTran">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RoleId" Type="Int32" />
+    <Property Name="ApplicationId" Type="Int32" />
+    <Property Name="CreatedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="ModifiedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="UmRoleMaster" Relationship="Self.FK_UmRoleAppTrans_UmRoleMaster" FromRole="UmRoleAppTrans" ToRole="UmRoleMaster" />
+  </EntityType>
+  <EntityType Name="UmRoleMaster">
+    <Key>
+      <PropertyRef Name="RoleId" />
+    </Key>
+    <Property Name="RoleId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RoleName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="RoleType" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+    <Property Name="RoleInDepartment" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="RoleDescription" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CreatedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="ModifiedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="UmRoleAppTrans" Relationship="Self.FK_UmRoleAppTrans_UmRoleMaster" FromRole="UmRoleMaster" ToRole="UmRoleAppTrans" />
+    <NavigationProperty Name="UmRoleMasterTrans" Relationship="Self.FK_UmRoleMasterTrans_UmRoleMaster" FromRole="UmRoleMaster" ToRole="UmRoleMasterTrans" />
+    <NavigationProperty Name="UmUserMasterRoles" Relationship="Self.FK_UmUserMasterRole_UmRoleMaster" FromRole="UmRoleMaster" ToRole="UmUserMasterRole" />
+  </EntityType>
+  <EntityType Name="UmRoleMasterTran">
+    <Key>
+      <PropertyRef Name="RefId" />
+    </Key>
+    <Property Name="RefId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RoleId" Type="Int32" Nullable="false" />
+    <Property Name="ApplicationId" Type="Int32" Nullable="false" />
+    <Property Name="MenuId" Type="Int32" Nullable="false" />
+    <Property Name="IsRead" Type="Boolean" />
+    <Property Name="IsWrite" Type="Boolean" />
+    <Property Name="IsUpdate" Type="Boolean" />
+    <Property Name="Isdelete" Type="Boolean" />
+    <Property Name="CreatedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="ModifiedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="UmRoleMaster" Relationship="Self.FK_UmRoleMasterTrans_UmRoleMaster" FromRole="UmRoleMasterTrans" ToRole="UmRoleMaster" />
+  </EntityType>
+  <EntityType Name="UmUserDepartmentTran">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserRefId" Type="Int32" />
+    <Property Name="DepartmentId" Type="Int32" />
+    <Property Name="Status" Type="Boolean" />
+    <Property Name="CreatedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreateDate" Type="DateTime" Precision="3" />
+    <Property Name="ModifiedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="UmUserMaster" Relationship="Self.FK_UmUserDepartmentTrans_UmUserMaster" FromRole="UmUserDepartmentTrans" ToRole="UmUserMaster" />
+  </EntityType>
+  <EntityType Name="UmUserMaster">
+    <Key>
+      <PropertyRef Name="UserRefId" />
+    </Key>
+    <Property Name="UserRefId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserName" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="FirstName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="MiddleName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+    <Property Name="Mobile" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="Password" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Comments" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="UserProfile" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="UserProfileId" Type="Int32" />
+    <Property Name="OptionalId" Type="Int32" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="CreatedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="ModifiedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="UmUserDepartmentTrans" Relationship="Self.FK_UmUserDepartmentTrans_UmUserMaster" FromRole="UmUserMaster" ToRole="UmUserDepartmentTrans" />
+    <NavigationProperty Name="UmUserMasterRoles" Relationship="Self.FK_UmUserMasterRole_UmUserMaster" FromRole="UmUserMaster" ToRole="UmUserMasterRole" />
+  </EntityType>
+  <EntityType Name="UmUserMasterRole">
+    <Key>
+      <PropertyRef Name="RefId" />
+    </Key>
+    <Property Name="RefId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserRefId" Type="Int32" />
+    <Property Name="RoleId" Type="Int32" />
+    <Property Name="isActive" Type="Boolean" />
+    <Property Name="CreatedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="ModifiedBy" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="UmRoleMaster" Relationship="Self.FK_UmUserMasterRole_UmRoleMaster" FromRole="UmUserMasterRole" ToRole="UmRoleMaster" />
+    <NavigationProperty Name="UmUserMaster" Relationship="Self.FK_UmUserMasterRole_UmUserMaster" FromRole="UmUserMasterRole" ToRole="UmUserMaster" />
+  </EntityType>
+  <Association Name="FK_UmRoleAppTrans_UmRoleMaster">
+    <End Role="UmRoleMaster" Type="Self.UmRoleMaster" Multiplicity="0..1" />
+    <End Role="UmRoleAppTrans" Type="Self.UmRoleAppTran" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UmRoleMaster">
+        <PropertyRef Name="RoleId" />
+      </Principal>
+      <Dependent Role="UmRoleAppTrans">
+        <PropertyRef Name="RoleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UmRoleMasterTrans_UmRoleMaster">
+    <End Role="UmRoleMaster" Type="Self.UmRoleMaster" Multiplicity="1" />
+    <End Role="UmRoleMasterTrans" Type="Self.UmRoleMasterTran" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UmRoleMaster">
+        <PropertyRef Name="RoleId" />
+      </Principal>
+      <Dependent Role="UmRoleMasterTrans">
+        <PropertyRef Name="RoleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UmUserMasterRole_UmRoleMaster">
+    <End Role="UmRoleMaster" Type="Self.UmRoleMaster" Multiplicity="0..1" />
+    <End Role="UmUserMasterRole" Type="Self.UmUserMasterRole" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UmRoleMaster">
+        <PropertyRef Name="RoleId" />
+      </Principal>
+      <Dependent Role="UmUserMasterRole">
+        <PropertyRef Name="RoleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UmUserDepartmentTrans_UmUserMaster">
+    <End Role="UmUserMaster" Type="Self.UmUserMaster" Multiplicity="0..1" />
+    <End Role="UmUserDepartmentTrans" Type="Self.UmUserDepartmentTran" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UmUserMaster">
+        <PropertyRef Name="UserRefId" />
+      </Principal>
+      <Dependent Role="UmUserDepartmentTrans">
+        <PropertyRef Name="UserRefId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UmUserMasterRole_UmUserMaster">
+    <End Role="UmUserMaster" Type="Self.UmUserMaster" Multiplicity="0..1" />
+    <End Role="UmUserMasterRole" Type="Self.UmUserMasterRole" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UmUserMaster">
+        <PropertyRef Name="UserRefId" />
+      </Principal>
+      <Dependent Role="UmUserMasterRole">
+        <PropertyRef Name="UserRefId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="NoidaMigrationEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="UmRoleAppTrans" EntityType="Self.UmRoleAppTran" />
+    <EntitySet Name="UmRoleMasters" EntityType="Self.UmRoleMaster" />
+    <EntitySet Name="UmRoleMasterTrans" EntityType="Self.UmRoleMasterTran" />
+    <EntitySet Name="UmUserDepartmentTrans" EntityType="Self.UmUserDepartmentTran" />
+    <EntitySet Name="UmUserMasters" EntityType="Self.UmUserMaster" />
+    <EntitySet Name="UmUserMasterRoles" EntityType="Self.UmUserMasterRole" />
+    <AssociationSet Name="FK_UmRoleAppTrans_UmRoleMaster" Association="Self.FK_UmRoleAppTrans_UmRoleMaster">
+      <End Role="UmRoleMaster" EntitySet="UmRoleMasters" />
+      <End Role="UmRoleAppTrans" EntitySet="UmRoleAppTrans" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UmRoleMasterTrans_UmRoleMaster" Association="Self.FK_UmRoleMasterTrans_UmRoleMaster">
+      <End Role="UmRoleMaster" EntitySet="UmRoleMasters" />
+      <End Role="UmRoleMasterTrans" EntitySet="UmRoleMasterTrans" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UmUserMasterRole_UmRoleMaster" Association="Self.FK_UmUserMasterRole_UmRoleMaster">
+      <End Role="UmRoleMaster" EntitySet="UmRoleMasters" />
+      <End Role="UmUserMasterRole" EntitySet="UmUserMasterRoles" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UmUserDepartmentTrans_UmUserMaster" Association="Self.FK_UmUserDepartmentTrans_UmUserMaster">
+      <End Role="UmUserMaster" EntitySet="UmUserMasters" />
+      <End Role="UmUserDepartmentTrans" EntitySet="UmUserDepartmentTrans" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UmUserMasterRole_UmUserMaster" Association="Self.FK_UmUserMasterRole_UmUserMaster">
+      <End Role="UmUserMaster" EntitySet="UmUserMasters" />
+      <End Role="UmUserMasterRole" EntitySet="UmUserMasterRoles" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

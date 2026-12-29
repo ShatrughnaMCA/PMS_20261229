@@ -1,0 +1,1486 @@
+﻿@{
+    ViewBag.Title = "AddProject";
+}
+
+@{
+    var proId = ViewBag.proId;
+    var proTY = ViewBag.ProjectTy; var projectType = ViewBag.ProjectType;
+}
+
+<script>
+    if ("@ViewBag.ProjectType" == "Project" || "@ViewBag.ProjectType" == "") {
+        if ("@proTY" == "Add New Project")
+            $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Project/Project/ManageProjects">Manage Projects</a></li><li class="breadcrumb-item active"><a href="/Project/Project/AddProject">@proTY</a></li></ol>');
+        else if ("@proTY" == "Edit Project")
+            $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Project/Project/ManageProjects">Manage Projects</a></li><li class="breadcrumb-item active"><a href="/Project/Project/Edit/@ViewBag.ProjectId" >@proTY</a></li></ol>');
+    }
+    else if ("@ViewBag.ProjectType" == "Sub Project") {
+        if ("@proTY" == "Add New Sub Project")
+            $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Project/Project/ManageProjects">Manage Projects</a></li><li class="breadcrumb-item active"><a href="/Project/Project/Edit/@proId" >Edit Project</a></li><li class="breadcrumb-item active"><a href="/Project/Project/ManageProjects?proId=@proId">Manage Sub Projects</a></li><li class="breadcrumb-item active"><a href="/Project/Project/AddProject/@proId">@proTY</a></li></ol>'); @* /@proId*@
+        else if ("@proTY" == "Edit Project")
+            $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Project/Project/ManageProjects">Manage Projects</a></li><li class="breadcrumb-item active"><a href="/Project/Project/Edit/@ViewBag.ParentProjectId" >Edit Project</a></li><li class="breadcrumb-item active"><a href="/Project/Project/ManageProjects?proId=@ViewBag.ParentProjectId">Manage Sub Projects</a></li><li class="breadcrumb-item active"><a href="/Project/Project/Edit/@ViewBag.ProjectId">Edit Sub Project</a></li></ol>'); @* /@ViewBag.ParentProjectId      /@ViewBag.ProjectId*@
+    }
+</script>
+
+
+<script type="text/javascript">
+    var projectImage = '@NST.Noida.ERP.PMS.Common.Constants.ImageType.Project';
+    var contractorImage = '@NST.Noida.ERP.PMS.Common.Constants.ImageType.Contractor';
+    var tenderImage = '@NST.Noida.ERP.PMS.Common.Constants.ImageType.Tender';
+    var projectStatus_Active = @NST.Noida.ERP.PMS.Common.Constants.StatusType.active;
+    var extAppDocImage = '@NST.Noida.ERP.PMS.Common.Constants.ImageType.ExtAppDoc';
+    var BOQAppDocImage = '@NST.Noida.ERP.PMS.Common.Constants.ImageType.BOQ';
+</script>
+
+@Scripts.Render("~/bundles/commonjs")
+@Styles.Render("~/bundles/viewCSS")
+
+<div class="col-12 page-spcaing" id="breadCrumb">
+    <ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item"><a href="/Project/Project/ManageProjects">Manage Project</a></li>
+        <li class="breadcrumb-item active"><a href="#"> View Project</a></li>
+    </ol>
+</div>
+<div class="col-12 page-spcaing">
+    <div class="d-block bdr-btm-green pb-1 pr-3">
+        <h1 class="page-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2">Project Details</h1>
+        <div class="text-right d-inline-block float-right">
+        </div>
+    </div>
+
+</div>
+<div id="addProject">
+    <section class="container-fluid flex-grow">
+        <!-- inner content wrapper starts here  -->
+        <div class="content-area mt-3">
+            <div class="row page-spcaing mx-0">
+                @*<div class="page-spcaing">*@
+                <div class="col-sm-3 col-md-2 col-lg-2">
+                    <div class="sidebar">
+                        <ul class="nav nav-tabs full-width tabs custom-tabs p-0">
+                            <li><a class="full-width float-left active show" id="iconChange0" data-toggle="tab" href="#tab1" role="tab" aria-controls="tab1"><span class="float-left">Project Details</span><span style="text-align:right" class="float-right addIcon fa fa-chevron-down" aria-hidden="true"></span></a>
+                            <li><a class="full-width float-left" id="iconChange11" data-toggle="tab" href="#tab2" role="tab" aria-controls="tab2"><span class="float-left">Project and NIT Approve Committee Team</span><span style="text-align:right" class="float-right addIcon fa fa-chevron-down" aria-hidden="true"></span></a></li>
+                            <li><a class="full-width float-left" id="iconChange12" data-toggle="tab" href="#tab3" role="tab" aria-controls="tab3"><span class="float-left">Tender Open Details</span><span style="text-align:right" class="float-right addIcon fa fa-chevron-down" aria-hidden="true"></span></a></li>
+                            @*<li><a class="full-width float-left" id="iconChange" data-toggle="tab" href="#tab4" role="tab" aria-controls="tab4"><span class="float-left">Workcode Details</span><span style="text-align:right" class="float-right addIcon fa fa-chevron-down" aria-hidden="true"></span></a></li>*@
+                            <li><a class="full-width float-left" id="iconChange3" data-toggle="tab" href="#tab4" aria-controls="tab4"><span class="float-left" role="tab">Contractor Details</span><span style="text-align:right" class="float-right addIcon3 fa fa-chevron-down" aria-hidden="true"></span></a></li>
+                            <li><a class="full-width float-left" id="iconChange3" data-toggle="tab" href="#tab5" aria-controls="tab5"><span class="float-left" role="tab">Negotiation Rate</span><span style="text-align:right" class="float-right addIcon3 fa fa-chevron-down" aria-hidden="true"></span></a></li>
+                            <li><a class="full-width float-left" id="iconChange9" data-toggle="tab" href="#tab6" role="tab" aria-controls="tab6"><span class="">Project Milestone</span><span style="text-align:right" class="float-right addIcon9 fa fa-chevron-down" aria-hidden="true"></span></a></li>
+                            @*<li><a class="full-width float-left" id="iconChange8" data-toggle="tab" href="#tab8" role="tab" aria-controls="tab8"><span class="">Project Task</span><span style="text-align:right" class="float-right addIcon8 fa fa-chevron-down" aria-hidden="true"></span></a></li>*@
+                            <li><a class="full-width float-left" id="iconChange9" data-toggle="tab" href="#tab7" role="tab" aria-controls="tab7"><span class="">Payment Details</span><span style="text-align:right" class="float-right addIcon9 fa fa-chevron-down" aria-hidden="true"></span></a></li>
+                            <li><a class="full-width float-left" id="iconChange9" data-toggle="tab" href="#tab8" role="tab" aria-controls="tab8"><span class="">Tentative Variation</span><span style="text-align:right" class="float-right addIcon9 fa fa-chevron-down" aria-hidden="true"></span></a></li>
+                            <li><a class="full-width float-left" id="iconChange5" data-toggle="tab" href="#tab9" role="tab" aria-controls="tab9"><span class="">Project Closure</span><span style="text-align:right" class="float-right addIcon5 fa fa-chevron-down" aria-hidden="true"></span></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-sm-9 col-md-10 col-lg-10 tab-content px-0">
+                    <div id="tab1" class="tab-pane fade active show" role="tabpanel">
+                        <div class="row">
+                            <form id="projectFirst" method="post" action="submit.action">
+                                <div class="col-12 mb-3 ">
+                                    <div class="col-12">
+                                        <h2 class=" bdr-btm-green sub-title d-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Project Details</h2>
+                                    </div>
+
+                                </div>
+                                <div>
+                                    <input type="hidden" data-bind="value:$root.projectInfo.pro_ProjectId" />
+                                    <div id="crte-prjct-blck" class="col-12">
+                                        <div class="row m-0">
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">Department</label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.pro_EngDepartment(), style: { paddingTop: $root.pro_EngDepartment() == null ? '20px' : '' }" />
+                                            </div>
+
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">@projectType Category</label>
+                                                <label id="projectCatg" class="label-value bdr-btm-grey l-label d-block pb-1 full-width lbl-prjct-name" data-toggle="tooltip" data-placement="top"
+                                                       data-bind="text: $root.pro_categoryName(), attr: {title: $root.pro_categoryName()}, style: { paddingTop: $root.pro_categoryName() == null ? '20px' : '' }" />
+
+                                            </div>
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">@projectType Type</label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.pro_projectType(), style: { paddingTop: $root.pro_projectType() == null ? '20px' : '' }" />
+                                            </div>
+
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">Select Sector/Village</label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Is_Village()==true?'Village':'Sector', style: { paddingTop: $root.pro_EngDepartment() == null ? '20px' : '' }" />
+
+                                            </div>
+                                            <div class="col-4">
+                                                <label data-bind="text: $root.textForRadio()" class="s-label font-weight-bold"></label>
+                                                <div>
+                                                    <label id="villageId" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.pro_VillSector, style: { paddingTop: $root.pro_VillSector() == undefined ? '20px' : '' }" />
+                                                </div>
+                                            </div>
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">Work Circle</label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.WorkCircleCode(), style: { paddingTop: $root.projectInfo.WorkCircleCode() == null ? '20px' : '' }" />
+                                            </div>
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">Work Code</label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.WorkCode(), style: { paddingTop: $root.projectInfo.WorkCode() == null ? '20px' : '' }" />
+                                            </div>
+                                            <div class="col-md-8">
+
+                                                <label class="s-label font-weight-bold">Name of Work</label>
+                                                <label id="projectName" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Name()"></label>
+                                            </div>
+
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">Job/Tender Number</label>
+                                                <label id="jobNumber" class="label-value bdr-btm-grey l-label d-block pb-1 full-width lbl-prjct-name" data-bind="text: $root.projectInfo.pro_Job() , attr: {title: $root.projectInfo.pro_Job()}, style: { paddingTop: $root.projectInfo.pro_Job() == null || $root.projectInfo.pro_Job() == '' ? '20px' : '' }"></label>
+
+                                            </div>
+                                            <div class="col-md-8">
+
+                                                <label class="s-label font-weight-bold">Address</label>
+                                                <label id="projectName" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.Address()"></label>
+                                            </div>
+
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">Tender Date</label>
+                                                <label id="projectTenderDate" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text:moment($root.projectInfo.pro_TenderDate()).format('DD-MMM-YYYY'), style: { paddingTop: $root.projectInfo.pro_TenderDate() == null || $root.projectInfo.pro_TenderDate() == '' ? '20px' : '' }"></label>
+                                            </div>
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">Date of Start</label>
+                                                <label id="projectStartDate" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: moment($root.projectInfo.pro_StartDate()).format('DD-MMM-YYYY'), style: { paddingTop: $root.projectInfo.pro_StartDate() == null || $root.projectInfo.pro_StartDate() == '' ? '20px' : '' }"></label>
+                                            </div>
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">Tentative Date of Completion</label>
+                                                <label id="projectEndDate" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: moment($root.projectInfo.pro_EndDate()).format('DD-MMM-YYYY'), style: { paddingTop: $root.projectInfo.pro_EndDate() == null || $root.projectInfo.pro_EndDate() == '' ? '20px' : '' }"></label>
+                                            </div>
+
+
+
+                                            @*<div class="col-4">
+                                                    <label class="s-label font-weight-bold">Financial Year</label>
+                                                    <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.pro_FinancYear(), style: { paddingTop: $root.pro_FinancYear() == null ? '20px' : '' }"></label>
+                                                </div>*@
+                                            @*<div class="col-4">
+                                                    <label class="s-label font-weight-bold">@projectType Duration (Days)</label>
+                                                    <label id="projectDuration" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text:$root.projectInfo.pro_Duration(), style: { paddingTop: $root.projectInfo.pro_Duration() == null || $root.projectInfo.pro_Duration() == '' ? '20px' : '' }"></label>
+                                                </div>*@
+
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">Tender Amount(Rs.)</label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_EstimatedCost(), style: { paddingTop: $root.projectInfo.pro_EstimatedCost() == null ? '20px' : '' }"></label>
+                                            </div>
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">Negotiated Tender Amount(Rs.)</label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_EstimatedCostNegotiated(), style: { paddingTop: $root.projectInfo.pro_EstimatedCostNegotiated() == null ? '20px' : '' }"></label>
+                                            </div>
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">Date of Sancation Estimation</label>
+                                                <label id="pro_Sanction_Estimation_Date" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: moment($root.projectInfo.pro_Sanction_Estimation_Date()).format('DD-MMM-YYYY'), style: { paddingTop: $root.projectInfo.pro_Sanction_Estimation_Date() == '' || $root.projectInfo.pro_Sanction_Estimation_Date() == null ? '20px' : '' }"></label>
+                                            </div>
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">Revised Contractor Bond Amount</label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text:$root.projectInfo.pro_Revised_Contractor_Bond_Amount,style: { paddingTop: $root.projectInfo.pro_Revised_Contractor_Bond_Amount() == null ? '20px' : '' }"></label>
+                                            </div>
+                                            <div class="col-4" style="float:left">
+                                                <label class="s-label font-weight-bold">Special Project</label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_SpecialProject()==true?'Yes':'No', style: { paddingTop: $root.projectInfo.pro_SpecialProject() == null ? '20px' : '' }" />
+                                            </div>
+                                            @*<div class="col-4">
+                                                    <label class="s-label font-weight-bold">Contractor Bond Number</label>
+                                                    <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width lbl-prjct-name" data-bind="text:$root.pro_Tran_Project().TranPro_CBNumber(), attr: {title: $root.pro_Tran_Project().TranPro_CBNumber()}, style: { paddingTop: $root.pro_Tran_Project().TranPro_CBNumber() == null || $root.pro_Tran_Project().TranPro_CBNumber() == '' ? '20px' : '' }"></label>
+                                                </div>*@
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">Detailed Project Report</label>
+                                                <div class="row m-0 bdr-btm-grey label-value">
+                                                    <div class="col-md-2">
+                                                        <div data-bind="if: $root.projectImageGet().length>0">
+                                                            <div data-bind="visible:$root.projectImageGet().length>0?true:false">
+                                                                <div data-bind="">
+                                                                    <a class="pdf-icon" data-toggle="modal" data-target="#myModal"> </a>
+                                                                    <div id="myModal" class="modal fade" role="dialog">
+                                                                        <div class="modal-dialog">
+                                                                            <!-- Modal content-->
+                                                                            <div class="modal-content">
+                                                                                <div class="modal-header">
+                                                                                    <h4 class="modal-title">Uploaded Detailed Project Report</h4>
+                                                                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                                                </div>
+                                                                                <div class="modal-body">
+                                                                                    <div class="row m-0">
+                                                                                        <div class="col-2 col-md-2">
+                                                                                            <div data-bind="foreach:$root.projectImageGet">
+                                                                                                <span data-bind="visible:proImage_Type()==projectImage?true:false">
+                                                                                                    <span class="pdf-icon"></span>
+                                                                                                    <a data-bind="text:proImage_Name(),attr: { href: '/UploadedFiles/Project/' + $root.projectInfo.pro_ProjectId() + '/' + proImage_Name() } " target="_blank"></a>
+                                                                                                </span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="modal-footer">
+                                                                                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">BOQ Document</label>
+                                                <div class="bdr-btm-grey label-value">
+                                                    <div class="col-md-2">
+                                                        <div data-bind="if: $root.BOQImageGet().length>0">
+                                                            <div data-bind="visible:$root.BOQImageGet().length>0?true:false">
+                                                                <div data-bind="">
+                                                                    <a class="pdf-icon" data-toggle="modal" data-target="#myModalBOQ"> </a>
+                                                                    <div id="myModalBOQ" class="modal fade" role="dialog">
+                                                                        <div class="modal-dialog">
+                                                                            <!-- Modal content-->
+                                                                            <div class="modal-content">
+                                                                                <div class="modal-header">
+                                                                                    <h4 class="modal-title">Uploaded BOQ Documents</h4>
+                                                                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                                                </div>
+                                                                                <div class="modal-body">
+                                                                                    <div class="row m-0">
+                                                                                        <div class="col-2 col-md-2">
+                                                                                            <div data-bind="foreach:$root.BOQImageGet">
+                                                                                                <span data-bind="visible:proImage_Type()==BOQAppDocImage?true:false">
+                                                                                                    <span class="pdf-icon"></span>
+                                                                                                    <a data-bind="text:proImage_Name(),attr: { href: '/UploadedFiles/BOQ/' + $root.projectInfo.pro_ProjectId() + '/' + proImage_Name() } " target="_blank"></a>
+                                                                                                </span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="modal-footer">
+                                                                                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">Tender documents</label>
+                                                <div class="bdr-btm-grey label-value">
+                                                    <div class="col-md-2">
+                                                        <div data-bind="if: $root.tenderImageGet().length>0">
+                                                            <div data-bind="visible:$root.tenderImageGet().length>0?true:false">
+                                                                <div data-bind="">
+                                                                    <a class="pdf-icon" data-toggle="modal" data-target="#myModalTender"> </a>
+                                                                    <div id="myModalTender" class="modal fade" role="dialog">
+                                                                        <div class="modal-dialog">
+                                                                            <!-- Modal content-->
+                                                                            <div class="modal-content">
+                                                                                <div class="modal-header">
+                                                                                    <h4 class="modal-title">Uploaded Tender Documents</h4>
+                                                                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                                                </div>
+                                                                                <div class="modal-body">
+                                                                                    <div class="row m-0">
+                                                                                        <div class="col-2 col-md-2">
+                                                                                            <div data-bind="foreach:$root.tenderImageGet">
+                                                                                                <span data-bind="visible:proImage_Type()==tenderImage?true:false">
+                                                                                                    <span class="pdf-icon"></span>
+                                                                                                    <a data-bind="text:proImage_Name(),attr: { href: '/UploadedFiles/Tender/' + $root.projectInfo.pro_ProjectId() + '/' + proImage_Name() } " target="_blank"></a>
+                                                                                                </span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="modal-footer">
+                                                                                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-4">
+                                                <label class="s-label font-weight-bold">Extended Approved Doc</label>
+                                                <div class="bdr-btm-grey label-value">
+                                                    <div class="col-md-2">
+                                                        <div data-bind="if: $root.ExtendedApprovedImageGet().length>0">
+                                                            <div data-bind="visible:$root.ExtendedApprovedImageGet().length>0?true:false">
+                                                                <div data-bind="">
+                                                                    <a class="pdf-icon" data-toggle="modal" data-target="#myModalExtendedDoc"> </a>
+                                                                    <div id="myModalExtendedDoc" class="modal fade" role="dialog">
+                                                                        <div class="modal-dialog">
+                                                                            <!-- Modal content-->
+                                                                            <div class="modal-content">
+                                                                                <div class="modal-header">
+                                                                                    <h4 class="modal-title">Uploaded Extended Approve Document</h4>
+                                                                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                                                </div>
+                                                                                <div class="modal-body">
+                                                                                    <div class="row m-0">
+                                                                                        <div class="col-2 col-md-2">
+                                                                                            <div data-bind="foreach:$root.ExtendedApprovedImageGet">
+                                                                                                <span data-bind="visible:proImage_Type()==extAppDocImage?true:false">
+                                                                                                    <span class="pdf-icon"></span>
+                                                                                                    <a data-bind="text:proImage_Name(),attr: { href: '/UploadedFiles/ExtAppDoc/' + $root.projectInfo.pro_ProjectId() + '/' + proImage_Name() } " target="_blank"></a>
+                                                                                                </span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="modal-footer">
+                                                                                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            @*<div class="col-4">
+                                                    <label class="s-label font-weight-bold">Tender Below/Above Nit Amount</label>
+                                                    <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text:$root.projectInfo.pro_Tender_Below_Nit_Amount,style: { paddingTop: $root.projectInfo.pro_Tender_Below_Nit_Amount() == null ? '20px' : '' }"></label>
+                                                </div>
+
+                                                <div class="col-4">
+                                                    <label class="s-label font-weight-bold">Tender below Justification Amount</label>
+                                                    <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text:$root.projectInfo.pro_Tender_Below_Justification_Amount,style: { paddingTop: $root.projectInfo.pro_Tender_Below_Justification_Amount() == null ? '20px' : '' }"></label>
+                                                </div>
+
+
+                                                <div class="col-4" style="float:left">
+                                                    <label class="s-label font-weight-bold">Tentative Variation</label>
+                                                    <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Tentative()==true?'Yes':'No', style: { paddingTop: $root.projectInfo.pro_Tentative() == null ? '20px' : '' }" />
+                                                </div>*@
+                                            <div class="col-12">
+                                                <label class="s-label font-weight-bold">@projectType Description</label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Desc(),style: { paddingTop: $root.projectInfo.pro_Desc() == null || $root.projectInfo.pro_Desc() == '' ? '20px' : '' }"></label>
+                                            </div>
+                                        </div>
+                                        <br />
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="tab2" role="tabpanel">
+                        <div class="row m-0">
+                            <div class="col-12 mb-3">
+                                <div class="d-block bdr-btm-green pb-1 pr-3">
+                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Project Team</h2>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <label class="s-label font-weight-bold">@projectType Engineer</label>
+                                <label id="projectEngineer"
+                                       class="label-value bdr-btm-grey l-label d-block pb-1 full-width"
+                                       data-bind="text: $root.projectInfo.ProjectErName(),style: { paddingTop: $root.pro_ProjectEng() == null ? '10px' : '' }" />
+
+
+                            </div>
+                            <div class="col-4">
+                                <label class="s-label font-weight-bold">Assistant @projectType Engineer</label>
+                                <label id="asstProjectEngineer" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.ProjectAsstErName(),style: { paddingTop: $root.pro_AssistEng() == null ? '10px' : '' }" />
+                            </div>
+
+                            <div class="col-4">
+                                <label class="s-label font-weight-bold">Junior @projectType Engineer</label>
+                                <label id="jrProjectEngineer" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.ProjectJuniorErName(),style: { paddingTop: $root.pro_juniorEng() == null ? '10px' : '' }"></label>
+                            </div>
+                        </div>
+
+                        <div class="row m-0">
+                            <div class="col-12 mb-3">
+                                <div class="d-block bdr-btm-green pb-1 pr-3">
+                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">
+                                        TENDER APPROVE COMMITTEE TEAM
+                                    </h2>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <label class="s-label font-weight-bold">First Member</label>
+                                <label id="projectEngineer" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.NITApproveCommitteeFirstMember(),style: { paddingTop: $root.projectInfo.NITApproveCommitteeFirstMember() == null ? '20px' : '' }" />
+                            </div>
+                            <div class="col-4">
+                                <label class="s-label font-weight-bold">Second Member</label>
+                                <label id="asstProjectEngineer" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.NITApproveCommitteeSecondMember(),style: { paddingTop: $root.projectInfo.NITApproveCommitteeSecondMember() == null ? '20px' : '' }" />
+                            </div>
+
+                            <div class="col-4">
+                                <label class="s-label font-weight-bold">Third Member</label>
+                                <label id="jrProjectEngineer" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.NITApproveCommitteeThirdMember(),style: { paddingTop: $root.projectInfo.NITApproveCommitteeThirdMember() == null ? '20px' : '' }"></label>
+                            </div>
+                            <div class="col-4">
+                                <label class="s-label font-weight-bold">Fourth Member</label>
+                                <label id="fourthEngineer" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: projectVM.projectInfo.NITApproveCommitteeFourthMember(),style: { paddingTop: projectVM.projectInfo.NITApproveCommitteeFourthMember() == null ? '20px' : '' }" />
+                            </div>
+                            <div class="col-4">
+                                <label class="s-label font-weight-bold">Fifth Member</label>
+                                <label id="fifthEngineer" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: projectVM.projectInfo.NITApproveCommitteeFifthMember(),style: { paddingTop: projectVM.projectInfo.NITApproveCommitteeFifthMember() == null ? '20px' : '' }" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="tab3" role="tabpanel">
+                        <div>
+                            <div class="row m-0">
+                                <div class="col-12 mb-3 ">
+                                    <div class="d-block bdr-btm-green pb-1 pr-3">
+                                        <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">NIT Amount</h2>
+                                    </div>
+                                </div>
+                                <div class="col-4" data-bind="css: ($root.projectInfo.pro_EstimatedCostNegotiated() > 0 && $root.projectInfo.pro_EstimatedCostNegotiated() != null) ? '' : 'di-none'">
+                                    <label class="s-label font-weight-bold">Tender Amount (in Rs.)</label>
+                                    <label id="tenderAmount" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_EstimatedCostNegotiated(),style: { paddingTop: $root.projectInfo.pro_EstimatedCostNegotiated() == null ? '20px' : '' }"></label>
+                                </div>
+                                <div class="col-4" data-bind="css: ($root.projectInfo.pro_EstimatedCostNegotiated() == 0 || $root.projectInfo.pro_EstimatedCostNegotiated() == null) ? '' : 'di-none'">
+                                    <label class="s-label font-weight-bold">Tender Amount (in Rs.)</label>
+                                    <label id="tenderAmount" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_EstimatedCost(),style: { paddingTop: $root.projectInfo.pro_EstimatedCost() == null ? '20px' : '' }"></label>
+                                </div>
+                                <div class="col-4">
+                                    <label class="s-label font-weight-bold">Bill Of Quantity (BOQ)</label>
+                                    <span id="BOQ" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.BOQAmount(),style: { paddingTop: $root.projectInfo.BOQAmount() == null ? '20px' : '' }"></span>
+                                </div>
+                                <div class="col-4">
+                                    <label class="s-label font-weight-bold">Cess Rate(in Rs.)</label>
+                                    <label id="CessRate" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.CessRate(),style: { paddingTop: $root.projectInfo.CessRate() == null ? '20px' : '' }"></label>
+                                </div>
+                                <div class="col-4">
+                                    <label class="s-label font-weight-bold">NIT Amount (in Rs.)</label>
+                                    <label id="NitAmt" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Nit_Amount(),style: { paddingTop: $root.projectInfo.pro_Nit_Amount() == null ? '20px' : '' }"></label>
+                                </div>
+                                <div class="col-4">
+                                    <label class="s-label font-weight-bold" data-bind="if : parseFloat($root.projectInfo.pro_Tender_Below_Nit_Amount()) >= 0">Percentage Above NIT</label>
+                                    <label class="s-label font-weight-bold" data-bind="if : parseFloat($root.projectInfo.pro_Tender_Below_Nit_Amount()) < 0">Percentage Below NIT</label>
+                                    <label id="NITBelowAbove" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: Math.abs(parseFloat($root.projectInfo.pro_Tender_Below_Nit_Amount())),style: { paddingTop: $root.projectInfo.pro_Tender_Below_Nit_Amount() == null ? '20px' : '' }"></label>
+                                </div>
+                            </div>
+                            <div class="row m-0">
+                                <div class="col-12 mb-3 ">
+                                    <div class="d-block bdr-btm-green pb-1 pr-3">
+                                        <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Justification Amount (in Rs.)</h2>
+                                    </div>
+                                </div>
+                                <div class="col-4" data-bind="css: ($root.projectInfo.pro_EstimatedCostNegotiated() > 0 && $root.projectInfo.pro_EstimatedCostNegotiated() != null) ? '' : 'di-none'">
+                                    <label class="s-label font-weight-bold">Tender Amount (in Rs.)</label>
+                                    <label id="tenderAmount" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_EstimatedCostNegotiated(),style: { paddingTop: $root.projectInfo.pro_EstimatedCostNegotiated() == null ? '20px' : '' }"></label>
+                                </div>
+                                <div class="col-4" data-bind="css: ($root.projectInfo.pro_EstimatedCostNegotiated() == 0 || $root.projectInfo.pro_EstimatedCostNegotiated() == null) ? '' : 'di-none'">
+                                    <label class="s-label font-weight-bold">Tender Amount (in Rs.)</label>
+                                    <label id="tenderAmount" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_EstimatedCost(),style: { paddingTop: $root.projectInfo.pro_EstimatedCost() == null ? '20px' : '' }"></label>
+                                </div>
+                                <div class="col-4">
+                                    <label class="s-label font-weight-bold">Bill Of Quantity (BOQ)</label>
+                                    <label id="BOQ" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.BOQAmount(),style: { paddingTop: $root.projectInfo.BOQAmount() == null ? '20px' : '' }"></label>
+                                </div>
+                                @*<div class="col-4">
+                                        <label class="s-label font-weight-bold">Justification Rate (in Rs.)</label>
+                                        <label id="JustificationRate" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_JustificationRate(),style: { paddingTop: $root.projectInfo.pro_JustificationRate() == null ? '20px' : '' }"></label>
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="s-label font-weight-bold">Cess Rate(%)</label>
+                                        <label id="CessRate" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.CessRate(),style: { paddingTop: $root.projectInfo.CessRate() == null ? '20px' : '' }"></label>
+                                    </div>*@
+                                <div class="col-4">
+                                    <label class="s-label font-weight-bold">Justification Amount (in Rs.)</label>
+                                    <label id="JustificationRate" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Justification_Amount(),style: { paddingTop: $root.projectInfo.pro_Justification_Amount() == null ? '20px' : '' }"></label>
+                                </div>
+                                <div class="col-4">
+                                    <label class="s-label font-weight-bold" data-bind="if : parseFloat($root.projectInfo.pro_Tender_Below_Justification_Amount()) >= 0">Percentage Above Justification</label>
+                                    <label class="s-label font-weight-bold" data-bind="if : parseFloat($root.projectInfo.pro_Tender_Below_Justification_Amount()) < 0">Percentage Below Justification</label>
+                                    <label id="JustificationBelowAbove" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: Math.abs(parseFloat($root.projectInfo.pro_Tender_Below_Justification_Amount())),style: { paddingTop: $root.projectInfo.pro_Tender_Below_Justification_Amount() == null ? '20px' : '' }"></label>
+                                </div>
+                            </div>
+                            <div class="row m-0">
+                                <div class="col-4">
+                                    <label class="s-label font-weight-bold">NIT Approval  Date</label>
+                                    <label id="JustificationBelowAbove" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: moment($root.projectInfo.pro_Nit_Approval_Date()).format('DD-MMM-YYYY'),style: { paddingTop: $root.projectInfo.pro_Nit_Approval_Date() == null ? '20px' : '' }"></label>
+                                </div>
+
+                            </div>
+                            <div class="row m-0">
+                                <div class="col-12 mb-3 ">
+                                    <div class="d-block bdr-btm-green pb-1 pr-3">
+                                        <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Contractor Data</h2>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <label class="s-label font-weight-bold">Contractor Name</label>
+                                    <label id="JustificationRate" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_VendorName(),style: { paddingTop: $root.projectInfo.pro_VendorName() == null ? '20px' : '' }"></label>
+                                </div>
+                                <div class="col-4">
+                                    <label class="s-label font-weight-bold">Contractor Rate (in Rs.)</label>
+                                    <label id="BOQ" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.BOQAmount(),style: { paddingTop: $root.projectInfo.BOQAmount() == null ? '20px' : '' }"></label>
+                                </div>
+                                <div class="col-4" data-bind="css: ($root.projectInfo.pro_EstimatedCostNegotiated() > 0 && $root.projectInfo.pro_EstimatedCostNegotiated() != null) ? '' : 'di-none'">
+                                    <label class="s-label font-weight-bold">Tender Amount (in Rs.)</label>
+                                    <label id="tenderAmount" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_EstimatedCostNegotiated(),style: { paddingTop: $root.projectInfo.pro_EstimatedCostNegotiated() == null ? '20px' : '' }"></label>
+                                </div>
+                                <div class="col-4" data-bind="css: ($root.projectInfo.pro_EstimatedCostNegotiated() == 0 || $root.projectInfo.pro_EstimatedCostNegotiated() == null) ? '' : 'di-none'">
+                                    <label class="s-label font-weight-bold">Tender Amount (in Rs.)</label>
+                                    <label id="tenderAmount" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_EstimatedCost(),style: { paddingTop: $root.projectInfo.pro_EstimatedCost() == null ? '20px' : '' }"></label>
+                                </div>
+                                <div class="col-4">
+                                    <label class="s-label font-weight-bold" data-bind="if : parseFloat($root.projectInfo.pro_Tender_Below_Justification_Amount()) >= 0">Percentage Above Justification</label>
+                                    <label class="s-label font-weight-bold" data-bind="if : parseFloat($root.projectInfo.pro_Tender_Below_Justification_Amount()) < 0">Percentage Below Justification</label>
+                                    <label id="JustificationBelowAbove" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: Math.abs(parseFloat($root.projectInfo.pro_Tender_Below_Justification_Amount())),style: { paddingTop: $root.projectInfo.pro_Tender_Below_Justification_Amount() == null ? '20px' : '' }"></label>
+                                </div>
+                                <div class="col-4">
+                                    <label class="s-label font-weight-bold" data-bind="if : parseFloat($root.projectInfo.pro_Tender_Below_Nit_Amount()) >= 0">Percentage Above NIT</label>
+                                    <label class="s-label font-weight-bold" data-bind="if : parseFloat($root.projectInfo.pro_Tender_Below_Nit_Amount()) < 0">Percentage Below NIT</label>
+                                    <label id="NITBelowAbove" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: Math.abs(parseFloat($root.projectInfo.pro_Tender_Below_Nit_Amount())),style: { paddingTop: $root.projectInfo.pro_Tender_Below_Nit_Amount() == null ? '20px' : '' }"></label>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    @*<div class="tab-pane" id="tab4" role="tabpanel">
+                            <div class="row mx-0">
+                                <div class="full-width ">
+                                    <div id="workcodeDetails" class="full-width ">
+                                        <div class="row m-0">
+                                            <div class="col-12 mb-3 ">
+                                                <div class="d-block bdr-btm-green pb-1 pr-3">
+                                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Workcode Details</h2>
+                                                </div>
+                                            </div>
+                                            <div class="col-4 ">
+                                                <label class="s-label font-weight-bold">Payment Workcode</label>
+                                            </div>
+                                            <div class="col-4 ">
+                                                <label class="s-label font-weight-bold">Account Code</label>
+                                            </div>
+                                            <div class="col-4 ">
+                                                <label class="s-label font-weight-bold">Payment Workcode Details</label>
+                                            </div>
+                                        </div>
+                                        <form id="WorkCodeform">
+                                            <div data-bind="foreach:$root.pro_Tran_WorkCode">
+                                                <div class="row m-0">
+                                                    <div class="col-4 ">
+                                                        @*<label class="label-value bdr-btm-grey l-label d-block pb-1 rounded-0 full-width truncate" data-toggle="tooltip" data-placement="top" data-bind="text:TranWork_WorkCodeId, attr:{title:TranWork_WorkCodeId()}, style: { paddingTop: $root.pro_Tran_WorkCode().TranWork_WorkCodeId == undefined ? '20px' : '' }"></label>
+                                                        <label class="label-value bdr-btm-grey l-label d-block pb-1 rounded-0 full-width truncate" data-toggle="tooltip" data-placement="top" data-bind="text:TranWork_WorkCodeId, attr:{title:TranWork_WorkCodeId()}"></label>
+                                                    </div>
+                                                    <div class="col-4 ">
+                                                        <label class="label-value bdr-btm-grey l-label d-block pb-1 rounded-0 full-width truncate"
+                                                               data-toggle="tooltip" data-placement="top"
+                                                               data-bind="text:TransWork_AccountCode, attr:{title:TransWork_AccountCode()}"></label>
+                                                    </div>
+                                                    <div class="col-4 ">
+                                                        <label class="label-value bdr-btm-grey l-label d-block pb-1 rounded-0 full-width"
+                                                               data-bind="text:TranWork_WorkCodeDesc"></label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>*@
+                    <div class="tab-pane" id="tab4" role="tabpanel">
+                        <div class="full-width float-left">
+                            <div id="contractorDetails" class="full-width ">
+                                <form id="Contractorform">
+                                    <div class="row m-0">
+                                        <div class="col-12 mb-3">
+                                            <div class="d-block bdr-btm-green pb-1 pr-3">
+                                                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Contractor</h2>
+                                            </div>
+                                        </div>
+                                        <div class="col-4 mb-2">
+                                            <label class="font-weight-bold">Contractor</label>
+                                            <div class="k-content">
+                                                <label type="hidden" data-bind="value: $root.contractorDetails().PartyNameWithGST" />
+                                                <label class="d-blocklabel-value l-label d-block pb-1" data-bind="text:$root.contractorDetails().PartyNameWithGST, style: { paddingTop: $root.contractorDetails().PartyNameWithGST == null ? '20px' : '' }" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-0">
+                                        <div class="col-4">
+                                            <label class="s-label d-block font-weight-bold">Contractor Type</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1" data-bind="text:$root.contractorDetails().TypeName, style: { paddingTop: $root.contractorDetails().TypeName == null ? '20px' : '' }" />
+                                        </div>
+                                        <div class="col-4">
+                                            <label class="s-label d-block font-weight-bold">Address</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1" data-bind="text:$root.contractorDetails().PartyAddress, style: { paddingTop: $root.contractorDetails().PartyAddress == null ? '20px' : '' }" />
+                                        </div>
+                                        <div class="col-4">
+                                            <label class="s-label d-block font-weight-bold">Bank Name</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1" data-bind="text:$root.contractorDetails().BankName, style: { paddingTop: $root.contractorDetails().BankName == null ? '20px' : '' }" />
+                                        </div>
+                                        <div class="col-4">
+                                            <label class="s-label d-block font-weight-bold">Bank Branch</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1" data-bind="text:$root.contractorDetails().BranchName, style: { paddingTop: $root.contractorDetails().BranchName == null ? '20px' : '' }" />
+                                        </div>
+                                        <div class="col-4">
+                                            <label class="s-label d-block font-weight-bold">A/c No.</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1" data-bind="text:$root.contractorDetails().PartyAcno, style: { paddingTop: $root.contractorDetails().PartyAcno == null ? '20px' : '' }" />
+                                        </div>
+                                        <div class="col-4">
+                                            <label class="s-label d-block font-weight-bold">IFSC Code</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1" data-bind="text:$root.contractorDetails().IFSCode, style: { paddingTop: $root.contractorDetails().IFSCode == null ? '20px' : '' }" />
+                                        </div>
+
+                                        <div class="col-4">
+                                            <label class="s-label d-block font-weight-bold">GST No.</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1" data-bind="text:$root.contractorDetails().GSTNo, style: { paddingTop: $root.contractorDetails().GSTNo == null ? '20px' : '' }" />
+                                        </div>
+
+                                        <div class="col-4">
+                                            <label class="s-label d-block font-weight-bold">Mobile No.</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1" data-bind="text:$root.contractorDetails().PhoneNo, style: { paddingTop: $root.contractorDetails().PhoneNo == null ? '20px' : '' }" />
+                                        </div>
+                                        <div class="col-4">
+                                            <label class="s-label d-block font-weight-bold">Email ID</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1" data-bind="text:$root.contractorDetails().EmailId, style: { paddingTop: $root.contractorDetails().EmailId == null ? '20px' : '' }" />
+                                        </div>
+                                        <div class="col-4">
+                                            <label class="s-label d-block font-weight-bold">PAN no.</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1" data-bind="text:$root.contractorDetails().PanNo, style: { paddingTop: $root.contractorDetails().PanNo == null ? '20px' : '' }" />
+                                        </div>
+                                        <div class="col-4">
+                                            <label class="s-label d-block font-weight-bold">TIN/TAN no.</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1" data-bind="text:$root.contractorDetails().TinTanNo, style: { paddingTop: $root.contractorDetails().TinTanNo == null ? '20px' : '' }" />
+                                        </div>
+                                        <div class="col-4" data-bind="style: { display: $root.contractorDetails().TypeName == 'Company' ? 'block' : 'none' }">
+                                            <label class="s-label d-block font-weight-bold">Signing Authority</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1" data-bind="text:$root.contractorDetails().AuthorizedSignatory, style: { paddingTop: $root.contractorDetails().AuthorizedSignatory == null ? '20px' : '' }" />
+                                        </div>
+                                    </div>
+                                    <div class="row m-0">
+                                        <div class="col-4">
+                                            <label class="s-label font-weight-bold">EMD</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text:$root.pro_Tran_Project().TranPro_EMD(), style: { paddingTop: $root.pro_Tran_Project().TranPro_EMD() == null || $root.pro_Tran_Project().TranPro_EMD() == '' ? '20px' : '' }"></label>
+                                        </div>
+                                        <div class="col-4 emd-amount">
+                                            <label class="s-label font-weight-bold">Transaction/UTR No.</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1 rounded-0 full-width " 
+                                                   data-toggle="tooltip" data-placement="top" data-bind="text:$root.pro_Tran_Project().TranPro_TransactionNumber(), attr:{title:$root.pro_Tran_Project().TranPro_TransactionNumber()},style: { paddingTop: $root.pro_Tran_Project().TranPro_TransactionNumber()== null || $root.pro_Tran_Project().TranPro_TransactionNumber()== '' ? '20px' : '' }"></label>
+                                        </div>
+                                        <div class="col-4 emd-amount">
+                                            <label class="s-label font-weight-bold">Deposit Date</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: moment($root.pro_Tran_Project().TranPro_DepositDate()).format('DD-MMM-YYYY'), style: { paddingTop: $root.pro_Tran_Project().TranPro_DepositDate() == null || $root.pro_Tran_Project().TranPro_DepositDate() == '' ? '20px' : '' }"></label>
+                                        </div>
+                                        <div class="col-4 bank-name-security di-none">
+                                            <label class="s-label font-weight-bold">Bank Name as a Guarantor</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind=""></label>
+                                        </div>
+                                        <div class="col-4">
+                                            <label class="s-label font-weight-bold">Accounts Party Unique ID</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text:$root.pro_Tran_Project().TranPro_AccountsPartyUniqueID(),style: { paddingTop: $root.pro_Tran_Project().TranPro_AccountsPartyUniqueID() == null || $root.pro_Tran_Project().TranPro_AccountsPartyUniqueID() == '' ? '20px' : '' }"></label>
+                                        </div>
+                                        <div class="col-4 d-none">
+                                            <label class="s-label font-weight-bold">Signing Authority</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" value=""></label>
+                                        </div>
+                                        <div class="col-4">
+                                            <label class="s-label font-weight-bold">Contractor Bond Amount</label>
+                                            <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text:$root.pro_Tran_Project().TranPro_ContractorBondAmount(), style: { paddingTop: $root.pro_Tran_Project().TranPro_ContractorBondAmount() == null || $root.pro_Tran_Project().TranPro_ContractorBondAmount() == '' ? '20px' : '' }"></label>
+                                        </div>
+                                        <div class="col-4">
+                                            <label class="s-label font-weight-bold">Upload Contractor Bond Document</label>
+                                            <div class="row label-value mx-0">
+                                                <div class="col-md-2">
+                                                    <div data-bind="if: $root.contractorImageGet().length>0">
+                                                        <div data-bind="visible:$root.contractorImageGet().length>0?true:false">
+                                                            <span>
+                                                                <a id="CIconUpload1" class="pdf-icon" data-toggle="modal" data-target="#myModalContractor"> </a>
+                                                            </span>
+                                                            <div id="myModalContractor" class="modal fade" role="dialog">
+                                                                <div class="modal-dialog">
+                                                                    <!-- Modal content-->
+                                                                    <div class="modal-content">
+                                                                        <div class="modal-header">
+                                                                            <h4 class="modal-title">Uploaded Contractor Bond Document</h4>
+                                                                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                                        </div>
+                                                                        <div class="modal-body">
+                                                                            <div class="row m-0">
+                                                                                <div class="col-2 col-md-2">
+                                                                                    <div data-bind="foreach:$root.contractorImageGet">
+                                                                                        <span data-bind="visible:proImage_Type()==contractorImage?true:false">
+                                                                                            <a data-icon="info" data-bind="text:proImage_Name(),attr: { href: '/UploadedFiles/Contractor/' + $root.projectInfo.pro_ProjectId() + '/' + proImage_Name() } " target="_blank"></a>
+                                                                                        </span>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="modal-footer">
+                                                                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="tab5" role="tabpanel">
+                        <div class="row m-0">
+                            <div class="col-12 mb-3">
+                                <div class="d-block bdr-btm-green pb-1 pr-3">
+                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Negotiation Rate</h2>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <label class="s-label font-weight-bold">Negotiation Rate</label>
+                                <label id="projectEngineer" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text:$root.NegotiationRateModalData().TranPro_NegotiationRate()" />
+                            </div>
+                            <div class="col-4">
+                                <label class="s-label font-weight-bold">Date of Initiation</label>
+                                <label id="asstProjectEngineer" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.NegotiationRateModalData().TranPro_NegotiationInitiatedDate()!=null? moment($root.NegotiationRateModalData().TranPro_NegotiationInitiatedDate()).format('DD-MM-YYYY'):$root.NegotiationRateModalData().TranPro_NegotiationInitiatedDate()" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="tab6" role="tabpanel">
+                        <div class="row mx-0">
+                            <div class="full-width float-left">
+                                <div id="" class="full-width ">
+                                    <div id="projectStatus">
+                                        <div class="col-12 mb-3 px-0 dashboard-charts" id="projectStatus_Charts">
+                                            <div class="col-12">
+                                                <div class="d-block bdr-btm-green pb-1 pr-3 mb-3">
+                                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Project Milestone</h2>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="k-content col-12">
+
+                                            <div class="custom-grid" id="grid" data-bind="kendoGrid: {
+                         data : $root.projectMilestone,
+                         columns :[
+                         { title: ' ', width: '2%'},
+                        { field: 'mil_Name()', title: 'Milestone Name', width: '18%'},
+                        { field: 'mil_StartDate()', title: 'Date of Start', width: '18%'},
+                        { field: 'mil_EndDate()', title: 'Date of Completion', width: '16%'},
+                        { field :'mil_ActualWorkPercentage()',title: '% of Total Work', width: '16%'},
+                        ],
+                        noRecords: {
+                        template: 'No Records Found.'
+                        },
+                        rowTemplate: 'rowTmpl',
+                        useKOTemplates: true ,
+                        scrollable: false,
+                        filterable: true,
+                        sortable: true,
+                        pageable: { pageSize: 5 } }">
+                                            </div>
+                                        </div>
+
+                                        <script id="rowTmpl" type="text/html">
+                                            <tr>
+                                                <td>
+                                                    <span data-bind="visible:ProjectTasks().length > 0">
+                                                        <i class="fa" data-bind="click:$root.TaskCollapsed,css:{'fa-plus-square':IsTaskCollapsable()==true,'fa-minus-square':IsTaskCollapsable()==false}"></i>
+                                                    </span>
+                                                    <i data-bind="visible:ProjectTasks().length == 0" class="fa fa-circle"></i>
+                                                </td>
+                                                <td>
+                                                    <span data-bind="text:mil_Name, visible : !mil_IsDone()"></span>
+                                                </td>
+                                                <td>
+                                                    <span data-bind="if:mil_StartDate()!=null">
+                                                        <label data-bind="visible:mil_IsDone()!=true,text:moment(mil_StartDate()).format('DD-MMM-YYYY')"></label>
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <span data-bind="if:mil_EndDate()!=null">
+                                                        <label data-bind="visible:mil_IsDone()!=true,text:moment(mil_EndDate()).format('DD-MMM-YYYY')"></label>
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <span data-bind="text: mil_ActualWorkPercentage, visible: !mil_IsDone()"></span>
+                                                </td>
+                                            </tr>
+                                            <tr data-bind="visible:ProjectTasks().length > 0 && IsTaskCollapsable()==false">
+                                                <td colspan="5">
+                                                    <table role="grid" class="milestonetasks">
+                                                        <thead class="k-grid-header" role="rowgroup">
+                                                            <tr role="row">
+                                                                <th class="k-header k-with-icon k-filterable">Task</th>
+                                                                <th class="k-header k-with-icon k-filterable">Planned Start Date</th>
+                                                                <th class="k-header k-with-icon k-filterable">Planned End Date</th>
+                                                                <th class="k-header k-with-icon k-filterable">Assigned To</th>
+                                                                <th class="k-header k-with-icon k-filterable">Task Status</th>
+                                                            </tr>
+                                                        </thead>
+
+                                                        <tbody role="rowgroup" data-bind="foreach: ProjectTasks">
+                                                            <tr data-bind="visible:data_Type()!='deleted'">
+                                                                <td>
+                                                                    <span data-bind="text:tas_Name(), visible : !IsVisible()"></span>
+                                                                </td>
+                                                                <td>
+                                                                    <span data-bind="if:tas_PlannedStartDate()!=null">
+                                                                        <label data-bind="visible:IsVisible()!=true,text:moment(tas_PlannedStartDate()).format('DD-MMM-YYYY')"></label>
+                                                                    </span>
+                                                                </td>
+                                                                <td>
+                                                                    <span data-bind="if:tas_PlannedEndDate()!=null">
+                                                                        <label data-bind="visible:IsVisible()!=true,text:moment(tas_PlannedEndDate()).format('DD-MMM-YYYY')"></label>
+                                                                    </span>
+                                                                </td>
+                                                                <td>
+                                                                    <span data-bind="text: tas_AssignedTo(), visible: !IsVisible()"></span> @*tas_assignedTo_name()*@
+                                                                </td>
+                                                                <td>
+                                                                    <span data-bind="text: tas_status_name(), visible: !IsVisible()"></span>
+                                                                </td>
+
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+
+                                            </tr>
+
+                                        </script>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="tab7" role="tabpanel">
+                        <div class="row mx-0">
+                            <div class="col-12 mb-3" id="">
+                                <div class="d-block bdr-btm-green pb-1 pr-3">
+                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Manage Payment</h2>
+                                </div>
+                            </div>
+                            <div class="full-width float-left col-12">
+                                <div id="PaymentDetails" class="full-width ">
+                                    <div id="paymentDetails">
+                                        <form id="PaymentForm">
+                                            <div class="k-content">
+                                                <div id="invoiceDetailsGrid" style="width:100%; overflow-y:scroll" data-bind="kendoGrid: {
+							 data: $root.InvoiceDetailsList,
+							  columns: [
+                                { field:'inv_InvoiceNo()', title: 'Invoice No.',type:'string'},
+                                { field:'inv_InvoiceDate()', title: 'Invoice Date',type:'string'},
+                                { field:'inv_TotalAmount()', title: 'Invoice Amt',type:'string'},
+                                { field:'inv_CGST()', title: 'CGST Amt.',type:'string'},
+                                { field:'inv_SGST()', title: 'SGST Amt.',type:'string'},
+                                { field:'inv_IGST()', title: 'IGST Amt.',type:'string'},
+                                { field:'inv_InvoiceNo()', title: 'Total Amt.',type:'string'},
+                                {field:'inv_FilePath()',title: 'Bill Uploaded'},
+                                {field:'inv_FilePath()',title: 'Process'},
+                                { field:'inv_InvoiceNo()', title: 'Amount Paid',type:'string'},
+                                { field:'inv_InvoiceNo()', title: 'Paid Date',type:'string'},
+
+
+                                 { field:'GrossAmount()', title: 'Gross Amount',type:'string', width:'120px'},
+                                { field:'IncomeTax()', title: 'Income Tax',type:'string', width:'120px'},
+                                { field:'LabourCess()', title: 'Labour Cess',type:'string', width:'120px'},
+                                {field:'CGST()',title: 'CGST', width:'140px'},
+                                {field:'SGST()',title: 'SGST', width:'120px'},
+                                { field:'IGST()', title: 'IGST',type:'string', width:'88px'},
+                                { field:'Security()', title: 'Security',type:'string', width:'100px'},
+                                 {field:'MiscellaneousDeposit()',title: 'Miscellaneous Deposit', width:'140px'},
+                                {field:'OtherDeductionOrRecoveryAmount()',title: 'Other Deduction/Recovery Amount', width:'150px'},
+                                { field:'NetAmount()', title: 'Net Amount',type:'string', width:'100px'}
+								],
+								noRecords: {
+								template: 'No Records Found.'
+								},
+								rowTemplate: 'rowTmplPayment',
+								useKOTemplates: true ,    scrollable: false,
+
+								 pageable: { pageSize: 5 } }">
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <script id="rowTmplPayment" type="text/html">
+                                        <tr>
+                                            <td>
+                                                <span data-bind="text:inv_InvoiceNo"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:moment(inv_InvoiceDate()).format('DD-MMM-YYYY')"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:inv_InvoiceAmount"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:inv_CGST"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:inv_SGST"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:inv_IGST"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:inv_TotalAmount"></span>
+                                            </td>
+
+                                            <td>
+                                                <span data-bind="visible:inv_InvoicePath()!=null">
+                                                    <a class="pdf-icon" target="_blank" data-bind="attr: { href: '/UploadedFiles/Payment/' + inv_pro_ProjectId() + '/' + inv_InvoicePath() }"></a>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:inv_Process_Name"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:inv_AmountPaid"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:moment(inv_AmountPaidDate()).format('DD-MMM-YYYY')"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:GrossAmount"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:IncomeTax"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:LabourCess"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:CGST"></span>
+                                            </td>
+
+                                            <td>
+                                                <span data-bind="text:SGST"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:IGST"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:Security"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:MiscellaneousDeposit"></span>
+                                            </td>
+
+                                            <td>
+                                                <span data-bind="text:OtherDeductionOrRecoveryAmount"></span>
+                                            </td>
+                                            <td>
+                                                <span data-bind="text:NetAmount"></span>
+                                            </td>
+                                        </tr>
+                                    </script>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="tab8" role="tabpanel">
+                        <div class="row m-0">
+                            <div class="col-12 mb-3">
+                                <div class="d-block bdr-btm-green pb-1 pr-3">
+                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Tentative Variation</h2>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <label class="s-label font-weight-bold">Variation Amount</label>
+                                <label id="projectEngineer" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_VariationAmount(),style: { paddingTop: $root.projectInfo.pro_VariationAmount() == null ? '20px' : '' }" />
+                            </div>
+                            <div class="col-4">
+                                <label class="s-label font-weight-bold">To be Approved By</label>
+                                <label id="asstProjectEngineer" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Variation_Approved_By(),style: { paddingTop: $root.projectInfo.pro_Variation_Approved_By() == null ? '20px' : '' }" />
+                            </div>
+                            <div class="col-4">
+                                <label class="s-label font-weight-bold">Project Extended Date of Completion</label>
+                                <label id="asstProjectEngineer" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Extended_Date_Completion()!=null? moment($root.projectInfo.pro_Extended_Date_Completion()).format('DD-MM-YYYY'):$root.projectInfo.pro_Extended_Date_Completion(),style: { paddingTop: $root.projectInfo.pro_Extended_Date_Completion() == null ? '20px' : '' }" />
+                            </div>
+                            <div class="col-4">
+                                <label class="s-label font-weight-bold">Date of Initiation</label>
+                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Variation_Initiation_Date()!=null? moment($root.projectInfo.pro_Variation_Initiation_Date()).format('DD-MM-YYYY'):$root.projectInfo.pro_Variation_Initiation_Date(),style: { paddingTop: $root.projectInfo.pro_Variation_Initiation_Date() == null ? '20px' : '' }" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="tab9" role="tabpanel">
+                        <div class="row mx-0">
+                            <div class="col-12 mb-3 ">
+                                <div class="d-block bdr-btm-green pb-1 pr-3 mb-2">
+                                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Project Closure</h2>
+                                </div>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <div class="k-content">
+                                    <div id="projectStatusGrid" class="custom-grid" data-bind="kendoGrid: {
+                            data: $root.OverviewData,
+                          columns: [
+                                { field: 'mil_Name()', title: 'Milestone Name', width:'120px' },
+                                { field: 'mil_StartDate()', title: 'Start Date',type:'date', width:'120px' },
+                                { field: 'mil_EndDate()', title: 'End Date', width:'120px' },
+                                { field: 'mil_ActualWorkPercentage()', title: '% of Total Work', width:'120px' },
+                                { field: 'mil_InspectedDate()' , title: 'Inspected Date', width:'120px' },
+                                { field: 'milInspectedStatus_Name()' ,title: 'Inspected Status', width:'120px' },
+                                { field: 'mil_CompletionPercentage_Name()' , title: 'Completion (%)', width:'120px' },
+                                { field: 'mil_InspectedBy_Name()' , title: 'Inspected By', width:'120px' },
+                                { field: 'mil_Remarks()' , title: 'Remarks', width:'120px' },
+
+                         ],
+                         rowTemplate: 'rowTmplClosure',
+                         useKOTemplates: true ,
+                         scrollable: true,
+                         filterable: true,
+                         sortable: true,
+                         pageable: { pageSize: 5 } }"></div>
+                                </div>
+                                <script id="rowTmplClosure" type="text/html">
+                                    <tr>
+                                        <td>
+                                            <span class="truncate" data-toggle="tooltip" data-placement="top" data-bind="text:mil_Name,attr:{title:mil_Name()}"> </span>
+                                        </td>
+                                        <td>
+                                            <span data-bind="text: moment(mil_StartDate()).format('DD-MMM-YYYY')"> </span>
+                                        </td>
+                                        <td>
+                                            <span data-bind="text: moment(mil_EndDate()).format('DD-MMM-YYYY')"> </span>
+                                        </td>
+                                        <td>
+                                            <span data-bind="text: mil_ActualWorkPercentage"> </span>
+                                            <span data-bind="text: mil_TotalWorkPercentage,visible:false"> </span>
+
+                                        </td>
+                                        <td>
+                                            <span data-bind="text: moment(mil_InspectedDate()).format('DD-MMM-YYYY')"> </span>
+                                        </td>
+                                        <td>
+                                            <span data-bind="text: mil_InspectedStatus_Name"> </span>
+                                        </td>
+                                        <td>
+                                            <span data-bind="text: mil_CompletionPercentage_Name"> </span>
+                                        </td>
+                                        <td>
+                                            <span data-bind="text: mil_InspectedBy_Name"> </span>
+                                        </td>
+                                        <td>
+                                            <span class="truncate" data-toggle="tooltip" data-placement="top" data-bind="text: mil_Remarks,attr:{title:mil_Remarks()}"> </span>
+                                        </td>
+                                    </tr>
+                                </script>
+                                <form id="ClosureForm">
+
+                                    <div class="row mb-0 mt-3">
+                                        <div class="col-4 ">
+                                            <div class="full-width">
+                                                <label class="s-label font-weight-bold">Project Status</label>
+                                                <div class="mb-2 label-value">
+                                                    <label class="bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Status_Name(), style: { paddingTop: $root.projectInfo.pro_Status_Name() == null ? '20px' : '' }"></label>
+                                                </div>
+                                            </div>
+                                            <div class="full-width">
+                                                <label class="s-label font-weight-bold">Contractor Bond Amount</label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.pro_Tran_Project().TranPro_ContractorBondAmount(), style: { paddingTop: $root.pro_Tran_Project().TranPro_ContractorBondAmount() == null || $root.pro_Tran_Project().TranPro_ContractorBondAmount() == '' ? '20px' : '' }"></label>
+                                            </div>
+                                            <div class="full-width">
+                                                <label class="s-label font-weight-bold">
+                                                    Penalty for Time Extension
+                                                </label>
+                                                @*<label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Closure_PanaltyTimeExtention(), style: { paddingTop: $root.projectInfo().pro_Closure_PanaltyTimeExtention == null ? '20px' : '' }"></label>*@
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text:$root.projectInfo.pro_Closure_PanaltyTimeExtention,style: { paddingTop: $root.projectInfo.pro_Closure_PanaltyTimeExtention == null ? '20px' : '' }"></label>
+                                            </div>
+
+                                            <div class="full-width">
+                                                <label class="s-label font-weight-bold">
+                                                    Assistant Manager
+                                                </label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Closure_JuniorManager, style: { paddingTop: $root.projectInfo.pro_Closure_JuniorManager == null ? '20px' : '' }"></label>
+                                            </div>
+
+                                            <div class="full-width">
+                                                <label class="s-label font-weight-bold">
+                                                    Security WithHeld Amount
+                                                </label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Closure_SecurityWithHeldAmount, style: { paddingTop: $root.projectInfo.pro_Closure_SecurityWithHeldAmount == null ? '20px' : '' }"></label>
+                                            </div>
+                                        </div>
+                                        <div class="col-4 ">
+                                            <div class="full-width">
+                                                <label class="s-label font-weight-bold">Closure Amount</label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_ClosureAmount, style: { paddingTop: $root.projectInfo.pro_ClosureAmount == null ? '20px' : '' }"></label>
+                                            </div>
+                                            <div class="full-width">
+                                                <label class="s-label font-weight-bold">Variation Amount</label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: projectVM.projectInfo.pro_VariationAmount(), style: { paddingTop: projectVM.projectInfo.pro_VariationAmount() == null || projectVM.projectInfo.pro_VariationAmount() == '' ? '20px' : '' }"></label>
+                                            </div>
+
+                                            <div class="full-width">
+                                                <label class="s-label font-weight-bold">Default Memo</label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Closure_DefaultMemo, style: { paddingTop: $root.projectInfo.pro_Closure_DefaultMemo == null || $root.projectInfo.pro_Closure_DefaultMemo == '' ? '20px' : '' }"></label>
+                                            </div>
+                                            <div class="full-width">
+                                                <label class="s-label font-weight-bold">
+                                                    Manager
+                                                </label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Closure_Manager, style: { paddingTop: $root.projectInfo.pro_Closure_Manager == null ? '20px' : '' }"></label>
+                                            </div>
+                                            <div class="full-width">
+                                                <label class="s-label font-weight-bold">
+                                                    Remark
+                                                </label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Remarks(), style: { paddingTop: $root.projectInfo.pro_Remarks() == null ? '20px' : '' }"></label>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div>
+                                                <label class="s-label font-weight-bold">
+                                                    Project Closure Date
+                                                </label>
+                                                <label id="projectCloserDate" class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: moment($root.projectInfo.pro_ClosureDate()).format('DD-MMM-YYYY'), style: { paddingTop: $root.projectInfo.pro_ClosureDate() == null ? '20px' : '' }" />
+                                            </div>
+                                            <div class="full-width">
+                                                <label class="s-label font-weight-bold">
+                                                    Actual Date of Completion
+                                                </label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: moment($root.projectInfo.pro_Closure_ActualCompletionDate()).format('DD-MMM-YYYY'), style: { paddingTop: $root.projectInfo.pro_Closure_ActualCompletionDate == null ? '20px' : '' }"></label>
+                                            </div>
+
+
+                                            <div class="full-width">
+                                                <label class="s-label font-weight-bold">
+                                                    Any other Recovery
+                                                </label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width"
+                                                       data-bind="text: $root.projectInfo.pro_Closure_AnyOtherRecovery, style: { paddingTop: $root.projectInfo.pro_Closure_AnyOtherRecovery == null ? '20px' : '' }"></label>
+                                            </div>
+
+                                            <div class="full-width">
+                                                <label class="s-label font-weight-bold">
+                                                    Senior Manager
+                                                </label>
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.pro_Closure_SeniorManager, style: { paddingTop: $root.projectInfo.pro_Closure_SeniorManager == null ? '20px' : '' }"></label>
+                                            </div>
+                                            <div class="full-width">
+                                                <label class="s-label font-weight-bold">
+                                                    Bond Closure Date
+                                                </label>
+                                                @*<label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: $root.projectInfo.Bond_ClosureDate, style: { paddingTop: $root.projectInfo.Bond_ClosureDate == null ? '20px' : '' }"></label>*@
+                                                <label class="label-value bdr-btm-grey l-label d-block pb-1 full-width" data-bind="text: moment($root.projectInfo.Bond_ClosureDate()).format('DD-MMM-YYYY'), style: { paddingTop: $root.projectInfo.Bond_ClosureDate == null ? '20px' : '' }"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mx-0 mt-3 mb-3">
+                <div class="col-10 offset-2 text-center page-spacing">
+                    <div class="btn-wrap pb-3">
+                        <input id="btn-prjct-bck" onclick="ShowSubProjects()" type="button" value="Exit" class="btn btn-custom btn-gray" />
+                        <button id="btnPrevious" onclick="tabsNavigation('Previous')" type="button" value="Previous" class="btn btn-custom btn-submit"> <i class="fa fa-chevron-left"></i> &nbsp;&nbsp;  Previous</button>
+                        <button id="btnNext" onclick="tabsNavigation('Next')" type="button" value="Next" class="btn btn-custom btn-submit">Next &nbsp;&nbsp; <i class="fa fa-chevron-right"></i> </button>
+
+                    </div>
+                </div>
+            </div>
+            <input type="hidden" id="fileProjectReport" />
+        </div>
+        <!-- inner content wrapper ends here  -->
+    </section>
+</div>
+<!-- inner content wrapper ends here  -->
+@Scripts.Render("~/bundles/ProjectView")
+
+<script>
+
+    $("#iconChange").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+
+    $("#iconChange1").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon1").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon1").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+
+    $("#iconChange2").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon2").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon2").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+
+    $("#iconChange3").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon3").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon3").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+
+    $("#iconChange4").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon4").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon4").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+
+    $("#iconChange5").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon5").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon5").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+
+    $("#iconChange6").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon6").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon6").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+
+    $("#iconChange9").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon9").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon9").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+
+    $("#iconChange11").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon11").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon11").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+    $("#iconChange12").on("click", function () {
+        if ($(this).hasClass("collapsed"))
+            $(".addIcon12").removeClass('fa fa-chevron-up').addClass("fa fa-chevron-down");
+        else
+            $(".addIcon12").removeClass('fa fa-chevron-down').addClass("fa fa-chevron-up");
+    });
+
+    var checkDates = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];// Get ID
+            if (datename != '') {
+                var EndDate = ConvertToDate(jQuery("#EndDate_" + datename).val());
+                var StartDate = ConvertToDate(field.val());
+                // YYYY-MM-DD
+                if (Date.parse(StartDate) > Date.parse(EndDate)) {
+                    return "Start Date should be less than or equal to End Date."
+                }
+            }
+        }
+    };
+
+    var checkApprovalDates = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];// Get ID
+            if (datename != '') {
+                var startDate = ConvertToDate(jQuery("#StartDate_" + datename).val());
+                var approvalDate = ConvertToDate(field.val());
+                // YYYY-MM-DD
+                if (Date.parse(approvalDate) > Date.parse(startDate)) {
+                    return "Approval Date should be less than Start Date."
+                }
+            }
+        }
+    };
+
+    var checkTenderDates = function (field, rules, i, options) {
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var datename = name[1];// Get ID
+            if (datename != '') {
+                var startDate = ConvertToDate(jQuery("#StartDate_" + datename).val());
+                var tenderDate = ConvertToDate(field.val());
+                // YYYY-MM-DD
+                if (Date.parse(tenderDate) > Date.parse(startDate)) {
+                    return "Tender Date should be less than Start Date."
+                }
+            }
+        }
+    };
+
+    //Format date
+    function ConvertToDate(OldDate) {
+        // DD- MM --YYYY
+        var pattern = new RegExp(/^(0?[1-9]|[12][0-9]|3[01])[\/\-\.](0?[1-9]|1[012])[\/\-\.](\d{4})$/);
+        var match = pattern.exec(OldDate);
+        if (match == null)
+            return false;
+
+        var year = match[3];
+        var month = match[2] * 1;
+        var day = match[1] * 1;
+        var date = new Date(year, month - 1, day); // because months starts from 0.
+        return date;
+    }
+
+    var proId = '@ViewBag.ProjectId' != '' ? '@ViewBag.ProjectId' : '';
+
+    var projectVM = new ProjectVM();
+
+    $(document).ready(function () {
+        SetMenuAsSelected("Project");
+        if (proId != '') {
+
+            projectVM.GetData(proId);
+            projectVM.IsInEditMode(true);
+        }
+
+        if ('@proId' != '0') {
+
+            projectVM.projectInfo.pro_ParentProjectId('@proId');
+        }
+
+        ko.applyBindings(projectVM);
+
+        //design stuffs
+        $("#tender_files").kendoUpload();
+    });
+
+</script>
+
+
+<script type="text/javascript">
+    var api = APIUrl;
+    var assignedTo_MasterType = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeName.AssignedTo';
+    var mil_Completion_Percentage_MasterType = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeName.MIL_Completion_Percentage';
+    var mil_IStatus_MasterType = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeName.MIL_IStatus';
+    var inpectedStatus_Completed = '@NST.Noida.ERP.PMS.Common.Constants.MilestoneInspectedStatus.completed';
+    var milestoneProgress_Id = 'chart_div';
+    var milestoneTimeProgress_Id = 'time_duration';
+    var milestonePercentage_Id = 'milestone_percentage';
+
+    var completion_percentage_100 = '@NST.Noida.ERP.PMS.Common.Constants.MasterDataTypeID.completion_percentage_100';
+    var milestoneInspectedStatus_completed = '@NST.Noida.ERP.PMS.Common.Constants.MilestoneInspectedStatus.completed';
+
+    var projectStatusKOVM = new ProjectVM();
+    ko.cleanNode(document.getElementById("projectStatus"));
+
+    $(document).ready(function () {
+        //google.charts.load('current', { packages: ['corechart', 'bar'] });
+        //$("#projectStatus_Charts").hide();
+    });
+
+</script>
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.7.7/xlsx.core.min.js"></script>
+
+<script type="text/javascript">
+
+    function Calculate() {
+        var contracatorRate = parseFloat($("#cotntactor_Rate").val());
+        var EstimatedCost = parseFloat($("#EstimateCost").val());
+        if (isNaN(EstimatedCost) || isNaN(contracatorRate)) {
+            projectVM.ContractorRateText("Contractor Rate Difference");
+            projectVM.contractorRateDiff(0);
+        }
+        else {
+            var rateDiff = parseFloat(100 - ((contracatorRate / EstimatedCost) * 100)).toFixed(2);
+            if (rateDiff < 0) {
+                projectVM.ContractorRateText("Contractor Rate Difference Above NIT rate");
+                projectVM.contractorRateDiff(rateDiff);
+            }
+            else {
+                projectVM.ContractorRateText("Contractor Rate Difference Below NIT rate");
+                projectVM.contractorRateDiff(rateDiff);
+            }
+        }
+    }
+    window.onload = function () {
+        $("#btnPrevious").css("display", "none");
+    }
+
+    function ShowSubProjects() {
+        window.location.href = "@Url.Action("ManageProjects", "Project")";
+    };
+    var activeTab = "#tab1";
+    function tabsNavigation(btnType) {
+        var Type = btnType;
+        if (activeTab != null) {
+            var tabNo = activeTab.split("#tab")[1];
+
+                if (btnType == 'Previous') {
+                    if (tabNo > 1) {
+                        var noPrevious = parseInt(tabNo) - 1;
+                        $('.nav-tabs a[href="#tab' + noPrevious + '"]').tab('show');
+
+                    }
+                    if (tabNo == 2) {
+                        var noPrevious = parseInt(tabNo) - 1;
+                        $('.nav-tabs a[href="#tab' + noPrevious + '"]').tab('hide');
+                    }
+            }
+
+            if (btnType == 'Next') {
+                if (tabNo < 9) {
+                    var noNext = parseInt(tabNo) + 1;
+                    $('.nav-tabs a[href="#tab' + noNext + '"]').tab('show');
+
+                }
+                if (tabNo == 8) {
+                    var noNext = parseInt(tabNo) + 1;
+                    $('.nav-tabs a[href="#tab' + noNext + '"]').tab('hide');
+
+                }
+            }
+
+        }
+    }
+
+    function btnDirection(activeTab) {
+
+        var tabNo = activeTab.split("#tab")[1];
+        $("#btnPrevious").html(' <i class="fa fa-chevron-left"></i> &nbsp;&nbsp;  Previous');
+        $("#btnPrevious").attr('disabled', false);
+
+        $("#btnNext").html('Next &nbsp;&nbsp; <i class="fa fa-chevron-right"></i>');
+        $("#btnNext").attr('disabled', false);
+
+        if (tabNo == '1') {
+            $("#btnPrevious").hide();
+            //$("#btnPrevious").html('Previous');
+            //$("#btnPrevious").attr('visible', false);
+        } else {
+            $("#btnPrevious").show();
+        }
+
+        if (tabNo == '9') {
+            $("#btnNext").hide();
+            //$("#btnNext").html('Next');
+            //$("#btnNext").attr('visible', false);
+        } else {
+            $("#btnNext").show();
+        }
+    }
+
+
+    $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+        var target = $(e.target).attr("href") // activated tab
+        activeTab = target;
+        btnDirection(activeTab)
+    });
+
+</script>
+@Scripts.Render("~/bundles/multiseriesChart")

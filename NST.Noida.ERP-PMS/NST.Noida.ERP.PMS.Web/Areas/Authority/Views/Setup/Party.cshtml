@@ -1,0 +1,121 @@
+﻿
+@{
+    ViewBag.Title = "Party";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    if ("@ViewBag.PartyId" == "") {
+        $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Authority/Setup/ManageParty">Manage Party</a></li><li class="breadcrumb-item active"><a href="/Authority/Setup/Party">Add Party</a></li></ol>');
+    }
+    else {
+        $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Authority/Setup/ManageParty">Manage Party</a></li><li class="breadcrumb-item active"><a href="/Authority/Setup/Party/@ViewBag.PartyId">Edit Party</a></li></ol>');
+    }
+</script>
+
+<div id="contactor-container" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        @{
+            if (ViewBag.PartyId > 0)
+            { <h2 class="blue sub-title di-blck text-uppercase pb-2 pt-3">Edit Party/Contractor</h2> }
+            else
+            { <h2 class="blue sub-title di-blck text-uppercase pb-2 pt-3">Add Party/Contractor</h2> }
+        }
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-md-3" data-bind="">
+                <label class="required">Contractor Type</label>
+                <div class="validate[required]" data-bind="value: PartyVM().EntityTypeId">
+                    <input id="EntityTypeDropDownList" class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: _vvm.EntityTypeList, dataTextField   :'Text', dataValueField  :'Id', value: PartyVM().EntityTypeId, optionLabel: '--select--'}" />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="required">Contractor Name</label>
+                <input type="text" data-bind="value:PartyVM().PartyName" maxlength="300" class="form-control rounded-0 mb-1 text-left validate[required]">
+            </div>
+            <div class="col-md-3">
+                <label class="">Contractor/Party Code</label>
+                <input type="text" data-bind="value:PartyVM().PartyCode" maxlength="30" class="form-control rounded-0 mb-1" readonly>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="">Bank Name</label>
+                <input type="text" data-bind="value:PartyVM().BankName" maxlength="100" class="form-control rounded-0 mb-1 text-left">
+            </div>
+            <div class="col-md-3">
+                <label class="">Branch Address</label>
+                <input type="text" data-bind="value:PartyVM().BranchName" maxlength="200" class="form-control rounded-0 mb-1 text-left">
+            </div>
+            <div class="col-md-3">
+                <label class="">IFSC Code</label>
+                <input type="text" data-bind="value:PartyVM().IFSCode" maxlength="25" class="form-control rounded-0 mb-1 text-left">
+            </div>
+            <div class="col-md-3 Correspondence_tootlip">
+                <label class="">Contractor Account No</label>
+                <input type="text" data-bind="value:PartyVM().PartyAcno" maxlength="25" class="form-control rounded-0 mb-1 text-left validate[custom[integer]]">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <label class="">Mobile No</label>
+                <input type="text" data-bind="value:PartyVM().MobileNo" maxlength="10" class="form-control rounded-0 mb-1 text-left validate[custom[mobileNo]]">
+            </div>
+            <div class="col-md-3">
+                <label class="">Email Id</label>
+                <input type="text" data-bind="value:PartyVM().EmailId" maxlength="60" class="form-control rounded-0 mb-1 text-left">
+            </div>
+            <div class="col-md-3 Correspondence_tootlip">
+                <label class="">PAN</label>
+                <input type="text" data-bind="value:PartyVM().PanNo" maxlength="10" class="form-control rounded-0 mb-1 text-left validate[custom[panNo]]">
+            </div>
+            <div class="col-md-3">
+                <label class="">GST No</label>
+                <input type="text" data-bind="value:PartyVM().GSTNo" maxlength="20" class="form-control rounded-0 mb-1 text-left validate[custom[gstNo]]">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <label class="required">Permanent Address</label>
+                <textarea colspan="8" rowspan="8" maxlength="300" data-bind="value:PartyVM().PartyAddress" class="form-control rounded-0 mb-1 text-left validate[required]"></textarea>
+            </div>
+            <div class="col-md-6 Correspondence_tootlip">
+                <label class="required">Correspond Address</label>
+                <textarea colspan="8" rowspan="8" maxlength="300" data-bind="value:PartyVM().CorrespondenceAddress" class="form-control rounded-0 mb-1 text-left validate[required]"></textarea>
+            </div>
+        </div>
+        <div class="row mx-0 mt-2 mb-5">
+            <div class="col-12 text-center">
+                <input type="button" value="Cancel" class="btn btn-custom btn-cancel text-uppercase" data-bind="click: _vvm.CancelSaveAction" />
+                <input type="button" value="Save" class="btn btn-custom btn-submit text-uppercase" data-bind="click: _vvm.SaveContractorDetail" />
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Areas/Authority/Content/Script/ManagePartyKOVM.js"></script>
+
+<script type="text/javascript">
+    SetMenuAsSelected("Setup");
+
+    var _partyId = '@ViewBag.PartyId' != '' ? '@ViewBag.PartyId' : '';
+    var _vvm = new PartyKOVM();
+    ko.applyBindings(_vvm, document.getElementById('contactor-container'));
+
+    _vvm.InitializeContractorPage();
+
+    $(document).ready(function () {
+        $("#contactor-container").validationEngine('attach');
+        if (_partyId != '') {
+            _vvm.GetContractorDetailbyId(_partyId);
+        }
+    })
+
+</script>
+
+
+

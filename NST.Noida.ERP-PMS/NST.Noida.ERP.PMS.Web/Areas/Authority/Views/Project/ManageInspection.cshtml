@@ -1,0 +1,177 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@{
+    ViewBag.Title = "Manage Inspection";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass">'
+        + '<li class="breadcrumb-item"><a href="/">Home</a></li>'
+        + '<li class="breadcrumb-item active"><a href="/Authority/Project/Landing">Project</a></li>'
+        + '<li class="breadcrumb-item active"><a href="/Authority/Setup/ManageOverview">Manage Inspection</a></li>'
+        + '</ol>');
+</script>
+
+<style>
+    .k-grid-header {
+        padding-right: 0px !important;
+    }
+
+    .k-grid-content {
+        height: auto !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+    }
+
+    .col-md-3.col-20 {
+        /*width: 20% !important;
+        flex: 0 0 20% !important;*/
+        /*max-width: 20% !important;*/
+    }
+
+    .btn-custom {
+        border-radius: 0;
+        padding: 4px 35px;
+        color: #fff;
+        font-size: .85rem;
+        margin-top: 0px !important;
+    }
+</style>
+
+<div class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-md-block pt-2 mb-2">
+            <h2 class="sub-title d-md-inline-block text-uppercase mb-0 p-0 pt-2 pb-2 px-0">Manage Project Inspections</h2>
+            <div class="text-right d-inline-block float-right">
+                <a href="~/Authority/Project/Inspection" target="_blank" class="btn btn-success btn-custom btn-submit btn-sm text-uppercase">Inspection</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0" style="border:1px solid #c5c5c5;">
+        <div class="row pb-3 m-0">
+            <div class="col-md-3 col-20">
+                <label class="full-width">Division</label>
+                <input id="DivisionDropDownList" class="form-control full-width rounded-0" />
+            </div>
+            <div class="col-md-6 col-20">
+                <label class="full-width">Contract Bond</label>
+                <input id="ProjectDropDownList" class="form-control full-width rounded-0" />
+            </div>
+
+            <div class="col-md-3 col-20 text-right">
+                <label class="full-width mb-0" style="visibility:hidden">Search Button</label>
+                <input id="btn-search-party" type="button" class="btn btn-success btn-primary btn-custom btn-sm text-uppercase" value="Search" />
+            </div>
+        </div>
+    </div>
+    <div class="col-12 mb-3 p-0 tableoverflowhidden">
+        @(Html.Kendo().Grid<NST.Noida.ERP.PMS.Models.ProjectsInspectionInfoVM>()
+                        .Name("PartyKendoGrid")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(e => e.Id).Hidden(true);
+                            columns.Bound(e => e.ProjectId).Hidden(true);
+                            columns.Bound(e => e.Division).Width(150).Title("Division").HtmlAttributes(new { @class = "font-11" });
+                            columns.Bound(e => e.ProjectName).Width(370).Title("Project Name").HtmlAttributes(new { @class="font-9"});
+                            columns.Bound(e => e.Milestone).Width(200).Title("Milestone");
+                            columns.Bound(e => e.TaskName).Width(220).Title("Task Name");
+                            columns.Bound(e => e.Description).Width(250).Title("Description");
+                            columns.Bound(e => e.StartDate).Width(120).Title("Start Date").Format("{0:dd-MMM-yyyy}");
+                            columns.Bound(e => e.EndDate).Width(120).Title("End Date").Format("{0:dd-MMM-yyyy}");
+                            //columns.Bound(e => e.AssignedTo).Width(180).Title("Assigned to");
+                            columns.Bound(e => e.CompletedWork).Width(100).Title("Completion");
+                            columns.Bound(e => e.InspectionDate).Width(120).Title("Inspection").Format("{0:dd-MMM-yyyy}");
+                            columns.Bound(e => e.InspectedBy).Width(180).Title("Inspected By");
+                            columns.Bound(e => e.Id).Width(60).Title("").ClientTemplate("<a target='_blank' href='/Authority/Project/InspectionE?id= #=Id#'>Edit</a>");
+                        })
+                        .Pageable(pageable =>
+                        {
+                            pageable.Refresh(true);
+                            pageable.PageSizes(new[] { 10, 20, 50, 100 });
+                            pageable.ButtonCount(5);
+                            pageable.Input(true);
+                            pageable.Messages(messages => messages.Empty("No data found"));
+                        })
+                        .Sortable().Scrollable().Filterable()
+                        .Resizable(resize => resize.Columns(true))
+                        .DataSource(dataSource => dataSource
+                        .Ajax()
+                        .ServerOperation(true)
+                        .PageSize(10)
+                        .Sort(m => m.Add("StatusId").Descending())
+                        .Model(model => model.Id(p => p.Id))
+                        .Group(g => g.Add(c => c.ContractBondNo))
+                        .Read(read => read.Action("GetProjectsInspectionInfoAsDataSource", "Project", new { area = "Authority" }).Data("FilterSearchParameter"))
+                        )
+        )
+    </div>
+
+</div>
+
+<script>
+    SetMenuAsSelected("Project");
+
+    function FilterSearchParameter() {
+        return {
+            DivisionId: $("#DivisionDropDownList").val(),
+            ProjectId: $("#ProjectDropDownList").val()
+        };
+    }
+
+    $('#btn-search-party').click(function () {
+        $('#PartyKendoGrid').data("kendoGrid").dataSource.read();
+    });
+
+    jQuery("#DivisionDropDownList").kendoDropDownList({
+        //"change": self.DivisionDropDownListChangeEvent,
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": {
+                "read": {
+                    "url": '/Authority/Project/GetDivisionListAsDataSource'
+                }
+            },
+            "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "Text", "dataValueField": "Id", "filter": "contains", "optionLabel": "---select---"
+    });
+
+    jQuery("#ProjectDropDownList").kendoDropDownList({
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": {
+                "read": {
+                    "url": '/Authority/Project/GetContractBondDropDownAsDataSource'
+                }
+            },
+            "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "Text", "dataValueField": "Id", "filter": "contains", "optionLabel": "---select---",
+        "cascadeFrom": "DivisionDropDownList",
+        "cascadeFromField": "RefId"
+    });
+
+    jQuery("#MilestoneDropDownList").kendoDropDownList({
+        "dataSource": {
+            "type": "aspnetmvc-ajax",
+            "transport": {
+                "read": {
+                    "url": '/Authority/Project/GetProjectMilestoneListAsDataSource'
+                }
+            },
+            "pageSize": 100, "page": 0, "total": 0, "serverPaging": true, "serverFiltering": true, "filter": [],
+            "schema": { "data": "Data", "total": "Total" }
+        },
+        "dataTextField": "Text", "dataValueField": "Id", "filter": "contains", "optionLabel": "---select---",
+        "cascadeFrom": "ProjectDropDownList",
+        "cascadeFromField": ""
+    });
+
+
+</script>
+
+
+

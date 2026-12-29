@@ -1,0 +1,212 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@{
+    ViewBag.Title = "PROJECT INFO";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var _userInfo = (NST.Noida.ERP.PMS.Common.SessionUserInfoModel)Session["CurrentUserDetail"];
+    
+}
+<style>
+    .row.row-first{
+        margin-left: -15px;
+        margin-right:-15px !important;
+        flex:unset;
+    }
+</style>
+
+<form id="project-info-container" class="content-area page-spcaing">
+    <div class="col-12 p-0 bdr-btm-green">
+        <div class="d-block pb-0">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 pt-2 pb-2">Project Information</h1>
+            <div class="text-right d-inline-block float-right" style="min-width:25%;" id="financial-year-container">
+                <div class="financial-year input-group mb-0 p-0 pt-2 pb-2 pl-0">
+                    <div class="input-group-prepend rounded-0">
+                        <div class="blue-bg border-blue input-group-text rounded-0 ">Financial Year</div>
+                    </div>
+                    <input id="FinancialYearDropDownList" class="form-control rounded-0 setWidth" data-bind="value: _pvvm.ProjectVM().FinancialYearCode" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <div class="row full-width">
+            <div class="col-3">
+                <label class="required">Division</label>
+                <div class="k-content validate[required]" data-bind="value: _pvvm.ProjectVM().DivisionId">
+                    <input id="DivisionId" name="DivisionId" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.ProjectVM().DivisionId" />
+                </div>
+            </div>
+            <div class="col-6">
+                <label class="required">Contract Bond No</label>
+                <div  class="k-content validate[required]" data-bind="value: _pvvm.ProjectVM().ProjectId">
+                    <input id="ProjectDropDownList" class="form-control rounded-0 full-width" data-bind="value: _pvvm.ProjectVM().ProjectId" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 p-0">
+        <label class="required">Project/Work Name</label>
+        <input type="text" name="ProjectName" class="form-control rounded-0 full-width validate[required]" data-bind="value:_pvvm.ProjectVM().ProjectName" />
+    </div>
+    <div class="col-12 p-0">
+        <div class="row">
+            <div class="col-3">
+                <label class="required">Project Type</label>
+                <div class="k-content validate[required]" data-bind="value: _pvvm.ProjectVM().ProjectTypeId">
+                    <input id="ProjectTypeId" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.ProjectVM().ProjectTypeId" />
+                </div>
+            </div>
+            <div class="col-3">
+                <label class="required">Bond Type</label>
+                <div class="k-content validate[required]" data-bind="value: _pvvm.ProjectVM().BondTypeId">
+                    <input id="BondTypeDropDownList" name="BondTypeId" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.ProjectVM().BondTypeId" />
+                </div>
+            </div>
+            <div class="col-3">
+                <label class="required">Job/Tender No</label>
+                <input maxlength="50" id="JobNo" type="text" class="form-control rounded-0 mb-1  validate[required]" data-bind="value:_pvvm.ProjectVM().JobNo" />
+            </div>
+            <div class="col-3">
+                <label class="required" id="lbl_bond_number">Project Refenrece Code</label>
+                <input readonly maxlength="50" type="text" class="form-control rounded-0 mb-1 validate[required]" data-bind="value:_pvvm.ProjectVM().CBReferenceCode" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-3">
+                <label class="required">Start Date</label>
+                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _pvvm.ProjectVM().StartDate">
+                    <input onchange="this.focus()" id="StartDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.ProjectVM().StartDate, format: 'dd-MMM-yyyy'}" />
+                </div>
+            </div>
+            <div class="col-3">
+                <label class="required">End Date</label>
+                <div class="k-content validate[required]" data-provide="datepicker" data-bind="value: _pvvm.ProjectVM().EndDate">
+                    <input onchange="this.focus()" id="EndDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.ProjectVM().EndDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-3">
+                <label class="required">Completion Date</label>
+                <div data-provide="datepicker" class="k-content validate[required]" data-bind="value: _pvvm.ProjectVM().CompletionDate">
+                    <input name="CompletionDate" class="full-width" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.ProjectVM().CompletionDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+            <div class="col-3">
+                <label class="required">Time Extension Date</label>
+                <div data-provide="datepicker" class="k-content" data-bind="value: _pvvm.ProjectVM().CompletionExtDate">
+                    <input name="CompletionExtDate" class="full-width rounded-0" onchange="this.focus()" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.ProjectVM().CompletionExtDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-3">
+                <label class="required">Sanction Officer</label>
+                <div class="k-content validate[required]" data-bind="value: _pvvm.ProjectVM().SanctionBy">
+                    <input id="SanctionBy" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.ProjectVM().SanctionBy" />
+                </div>
+            </div>
+            <div class="col-3">
+                <label class="required">Bond No</label>
+                <input maxlength="4" type="number" max="9999" class="form-control rounded-0 mb-1 validate[required]" data-bind="value:_pvvm.ProjectVM().CBRefNo" />
+            </div>
+            <div class="col-6">
+                <label class="required" id="lbl_bond_number">Contract Bond No</label>
+                <input maxlength="50" type="text" class="form-control rounded-0 mb-1 validate[required, maxSize[50]]" data-bind="value:_pvvm.ProjectVM().ContractBondNo, enable: _pvvm.ProjectVM().ProjectStatusId() !=1 " />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-3">
+                <label class="required">Work Code</label>
+                <div class="k-content validate[required]" data-bind="value: _pvvm.ProjectVM().WorkCodeId">
+                    <input id="WorkCodeId" name="WorkCodeId" class="form-control full-width rounded-0" data-bind="value: _pvvm.ProjectVM().WorkCodeId" />
+                </div>
+            </div>
+            <div class="col-9">
+                <label>Work Code Description</label>
+                <input type="text" readonly class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ProjectVM().WorkCodeDescription" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 mb-1 mt-2 ">
+                <div class="d-block bdr-btm-green pb-1 pr-3">
+                    <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Contractor/Party Details</h2>
+                </div>
+            </div>
+            <div class="col-3">
+                <label class="required s-label d-block font-weight-bold"><strong>Party/Contractor</strong></label>
+                <div class="k-content validate[required]" data-bind="value: _pvvm.ProjectVM().PartyId">
+                    <input id="PartyId" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.ProjectVM().PartyId" />
+                </div>
+            </div>
+            <div class="col-6">
+                <label class="s-label d-block font-weight-bold">Party Name</label>
+                <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_pvvm.PartyVM().PartyName, style: { paddingTop: _pvvm.PartyVM().PartyName() == null ? '20px' : '' }" />
+            </div>
+            <div class="col-3">
+                <label class="s-label d-block font-weight-bold">Party Code</label>
+                <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text: _pvvm.PartyVM().PartyCode, style: { paddingTop: _pvvm.PartyVM().PartyCode() == null ? '20px' : '' }" />
+            </div>
+            <div class="col-3">
+                <label class="s-label d-block font-weight-bold">Mobile No.</label>
+                <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_pvvm.PartyVM().MobileNo(), style: { paddingTop: _pvvm.PartyVM().MobileNo() == null ? '20px' : '' }" />
+            </div>
+            <div class="col-3">
+                <label class="s-label d-block font-weight-bold">Email Id</label>
+                <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_pvvm.PartyVM().EmailId, style: { paddingTop: _pvvm.PartyVM().EmailId() == null ? '20px' : '' }" />
+            </div>
+            <div class="col-3">
+                <label class="s-label d-block font-weight-bold">PAN No.</label>
+                <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_pvvm.PartyVM().PanNo, style: { paddingTop: _pvvm.PartyVM().PanNo() == null ? '20px' : '' }" />
+            </div>
+            <div class="col-3">
+                <label class="s-label d-block font-weight-bold">GST No.</label>
+                <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_pvvm.PartyVM().GSTNo, style: { paddingTop: _pvvm.PartyVM().GSTNo() == null ? '20px' : '' }" />
+            </div>
+            <div class="col-3">
+                <label class="s-label d-block font-weight-bold">Bank Name</label>
+                <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_pvvm.PartyVM().BankName, style: { paddingTop: _pvvm.PartyVM().BankName() == null ? '20px' : '' }" />
+            </div>
+            <div class="col-3">
+                <label class="s-label d-block font-weight-bold">Branch Address</label>
+                <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_pvvm.PartyVM().BranchName, style: { paddingTop: _pvvm.PartyVM().BranchName() == null ? '20px' : '' }" />
+            </div>
+            <div class="col-3">
+                <label class="s-label d-block font-weight-bold">A/c No.</label>
+                <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_pvvm.PartyVM().PartyAcno, style: { paddingTop: _pvvm.PartyVM().PartyAcno() == null ? '20px' : '' }" />
+            </div>
+            <div class="col-3">
+                <label class="s-label d-block font-weight-bold">IFSC Code</label>
+                <label class="label-value l-label bdr-btm-grey d-block pb-1" data-bind="text:_pvvm.PartyVM().IFSCode, style: { paddingTop: _pvvm.PartyVM().IFSCode() == null ? '20px' : '' }" />
+            </div>
+        </div>
+
+        <div class="row">
+
+        </div>
+        <div class="row mt-3 mb-3">
+            <div class="col-12 text-center">
+                <div class="btn-wrap pb-3">
+                    <input type="button" id="btn-projectinfo-cancel" class="btn btn-custom btn-cancel" value="Cancel" data-bind="click: _pvvm.SaveCancelAction" />
+                    <input type="button" id="btn-projectinfo-saved" class="btn btn-custom btn-submit" value="Save" data-bind="click : _pvvm.SaveProjectBondInfo" />
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="~/Areas/Authority/Content/Script/ProjectBondInfoKOVM.js"></script>
+
+<script>
+    //$(".project-file").kendoUpload();
+    SetMenuAsSelected("Project");
+   
+    var _pvvm = new ProjectInfoVVM();
+    ko.applyBindings(_pvvm, document.getElementById('project-info-container'));
+
+    _pvvm.InitializeBasicInfo();
+    
+
+
+</script>

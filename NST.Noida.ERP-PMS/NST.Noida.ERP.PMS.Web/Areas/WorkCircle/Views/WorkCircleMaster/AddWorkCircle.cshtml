@@ -1,0 +1,411 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "AddWorkCircle";
+}
+
+@{
+    var api = ViewBag.ApiUrl;
+    var proId = ViewBag.propertyId;
+}
+
+@Scripts.Render("~/bundles/WorkCircle")
+<style type="text/css">
+    .workcircledetails {
+        padding: .4em;
+        margin-left: 1.8em !important;
+        width: calc(100% - 1.8em) !important;
+        border: 1px solid #c6d9e8 !important;
+    }
+
+    .k-grid .custome-grid-nested-row td:first-child {
+        background-color: #e2ebf3a8 !important;
+    }
+
+    table[role="grid"] .k-widget.k-dropdown.k-header.rounded-0.full-width, table[role="grid"] tbody[role="rowgroup"] tr td:first-child, table[role="grid"] thead.k-grid-header tr th:first-child, th.k-header.k-with-icon.k-filterable:first-child {
+        min-width: 10px !important;
+    }
+
+    .circmark {
+        box-sizing: border-box;
+        width: 20px !important;
+        height: 20px !important;
+        top: 0px !important;
+    }
+</style>
+<div id="WorkCircle">
+    <div class="modal fade" id="ResultModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content ">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLongTitle"> <strong>Information!</strong> Work Circle / Division Result.</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="" class="" data-bind="kendoGrid: {
+                         data: workCircleKOVM.workCircle_ResultMessage,
+                          columns: [
+                                  { field:'Name()', title: 'Work Circle', width: '30%' },
+                                  { field:'Message()', title: 'Message', width: '25%' },
+                         ],
+                         noRecords: { template: 'No Records Found.'},
+                         useKOTemplates: true ,
+                         rowTemplate: 'workCircleResult',
+                         scrollable: false,
+                         filterable: true,
+                         sortable: true,
+                         pageable: { pageSize: 5 } }">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="d-block bdr-btm-green pb-1 pr-3">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2">Manage Work Circle / Division</h1>
+        </div>
+    </div>
+    <div class="page-spcaing">
+        <div class="row mx-0" data-bind="css: workCircleKOVM.WorkCircleVM().length == 0 ? 'di-none' : ''">
+            <div class="col-2"><label class="required">Work Circle / Division</label></div>
+            <div class="col-2"><label class="required">Project Category</label></div>
+            <div class="col-2"><label class="required">Project Type</label></div>
+            <div class="col-5">
+                <div class="row">
+                    <div class="col-4 m-0 p-0"><label class="required">Select Sector / Village</label></div>
+                    <div class="col-6"><label class="required">Sector / Village</label></div>
+                </div>
+            </div>
+
+            <div class="col-1"><label>Action</label></div>
+        </div>
+    </div>
+    <div class="page-spcaing">
+        <form id="WorkCircleInputs">
+            <div class="row mx-0">
+                <div class="col-2">
+                    <div data-bind="css: workCircleKOVM.WorkCircleVM().length == 0 ? 'di-none' : ''">
+                        <input class="form-control full-width rounded-0 validate[required, custom[onlyLetterWithSpace], maxSize[100]]" maxlength="50" type="text" data-bind="value:workCircleKOVM.WorkCircleVM().workcirclemaster().WorkCircle" />
+                    </div>
+                </div>
+                <div class="col-2">
+                    <div class="k-content">
+                        <label type="hidden" class="full-width validate[required]" data-bind="value: workCircleKOVM.WorkCircleVM().workcirclemaster().ProjectCategory" />
+                        <input id="projectCatg" class="form-control full-width rounded-0 mb-1 " data-bind="kendoDropDownList: { data: workCircleKOVM.ProjectCatList, dataTextField: 'Text', dataValueField: 'Value',value: workCircleKOVM.WorkCircleVM().workcirclemaster().ProjectCategory,  optionLabel : 'Choose Project'}" />
+                    </div>
+                </div>
+                <div class="col-2">
+                    <div class="k-content">
+                        <label type="hidden" id="projectType" class="validate[required] full-width" data-bind="value: workCircleKOVM.WorkCircleVM().workcirclemaster().ProjectType" />
+                        <input class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: workCircleKOVM.ProjectTypeList, dataTextField: 'Text', dataValueField: 'Value',value: workCircleKOVM.WorkCircleVM().workcirclemaster().ProjectType,  optionLabel : 'Choose Project Type'}" />
+                    </div>
+                </div>
+                <div class="col-5">
+                    <div data-bind="foreach:workCircleKOVM.WorkCircleVM().workcircledetailslist()">
+                        <div class="row">
+                            <div class="col-4 m-0 p-0">
+                                <label class="rdio-inr-cont">
+                                    Village
+                                    <input type="radio" data-bind="checked: IsVillage, checkedValue: true" />
+                                    <span class="circmark"></span>
+                                </label>
+                                <label class="rdio-inr-cont">
+                                    Sector
+                                    <input type="radio" data-bind="checked: IsVillage, checkedValue: false" />
+                                    <span class="circmark"></span>
+                                </label>
+                            </div>
+                            <div class="col-6" data-bind="visible:IsVillage()">
+                                <div class="" data-bind="value: VillageID,css:{'validate[required],funcCall[checkDuplicateVillageName[VillageName]]':IsVillage()}">
+                                    <input id="txtVillage" class="form-control full-width rounded-0 mb-1"
+                                           type="text" data-bind="kendoDropDownList: { data: workCircleKOVM.VillageArray, dataTextField  :'Text', dataValueField  :'Value', value: VillageID, optionLabel : ' -- Select --'}" />
+                                </div>
+                            </div>
+                            <div class="col-6" data-bind="visible:!IsVillage()">
+                                <div class="" data-bind="value: SectorID,css:{'validate[required],funcCall[checkDuplicate[SectorName]]':!IsVillage()}">
+                                    <input id="txtSector" class="form-control full-width rounded-0 mb-1"
+                                           type="text" data-bind="kendoDropDownList: { data: workCircleKOVM.SectorArray, dataTextField  :'Text', dataValueField  :'Value', value: SectorID, optionLabel : ' -- Select --'}" />
+                                </div>
+                            </div>                           
+                            <div class="col-0">
+                                <div class="row action">
+                                    <a href="#" class="clear p-1" style="z-index:999" data-icon="clear" data-bind="visible:isVisible()==true,click:workCircleKOVM.removeWorkCircle"></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-1">
+                    <div class="row action">
+                        <span data-icon="" data-toggle="tooltip" title="Add sector / village" class="p-1" data-bind="click:workCircleKOVM.addWorkCircle ">
+                            <i class="fa fa-plus-circle text-custom"></i>
+                        </span>
+                        <a href="#" data-icon="save" class="save p-1" data-bind="click:workCircleKOVM.SaveData "></a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="col-12 mb-3 page-spcaing">
+        <div class="page-title d-block bdr-btm-green">
+            <h1 class="page-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2">All Work Circle / Division</h1>
+        </div>
+    </div>
+    <form id="WorkCircleGrid">
+        <div class="col-12 page-spcaing">
+            <div class="col-12">
+                <div class="k-content">
+                    <div id="" class="" data-bind="kendoGrid: {
+                         data: workCircleKOVM.workCircleMasterVMList,
+                          columns: [
+                                  { title: ' ', width: '2%'},
+                                  { field:'workcirclemaster.WorkCircle()', title: 'Work Circle / Division', width: '30%' },
+                                  { field:'workcirclemaster.ProjectCategoryName()', title: 'Project Category', width: '25%' },
+                                  { field:'workcirclemaster.ProjectTypeName()', title: 'Project Type', width: '25%' },
+                                  { title: 'Action', width: '10%'}
+                         ],
+                         noRecords: { template: 'No Records Found.'},
+                         rowTemplate: 'workCircleTmpl',
+                         useKOTemplates: true ,
+                         scrollable: false,
+                         filterable: true,
+                         sortable: true,
+                         pageable: {
+                                pageSizes: [10, 50,100]
+                                         @*pageSizes: true*@
+                                },
+                                dataSource: {
+                                pageSize: 10
+                             }
+                         @*pageable: {                            
+                                pageSize: 10,
+                                pageSizes: true
+                            }*@
+                         }">
+                    </div>
+                    <div class="col-12 text-center page-spacing">
+                        <div class="btn-wrap pb-3">
+                            <input data-bind="click: workCircleKOVM.btnCancel" type="submit" value="CANCEL" class="btn btn-custom btn-cancel" />
+                            <input data-bind="click: workCircleKOVM.UpdateData" type="submit" value="SAVE" class="btn btn-custom btn-submit" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<script id="workCircleResult" type="text/html">
+    <tr>
+        <td>
+            <span data-bind="text:Name()"></span>
+        </td>
+        <td>
+            <span data-bind="text:Message()"></span>
+        </td>
+    </tr>
+</script>
+<script id="workCircleTmpl" type="text/html">
+    <tr data-bind="visible:workcirclemaster.IsActive()">
+        <td>
+            <span data-bind="visible:workcircledetailslist().length > 0">
+                <i class="fa" data-bind="click:$root.TaskCollapsed,css:{'fa-plus-square':IsTaskCollapsable()==true,'fa-minus-square':IsTaskCollapsable()==false}"></i>
+            </span>
+            <i data-bind="visible:workcircledetailslist().length == 0" class="fa fa-circle"></i>
+        </td>
+        <td>
+            <div data-bind="visible: workcirclemaster.isVisible, value: workcirclemaster.WorkCircle">
+                <input class="form-control full-width rounded-0 " maxlength="50" type="text" data-bind="value:workcirclemaster.WorkCircle,, attr: { id: 'workcircle_' +workcirclemaster.WorkCircleCode() },css:{'validate[required, custom[onlyLetterWithSpace], maxSize[100],funcCall[checkduplicateWC[$this.id]]]': workcirclemaster.isVisible()==true}" />
+            </div>
+            <span data-bind="text:workcirclemaster.WorkCircle, visible: !workcirclemaster.isVisible()"></span>
+        </td>
+        <td>
+            <div class="" data-bind="visible: workcirclemaster.isVisible, value: workcirclemaster.ProjectCategory, css : {'validate[required]' : workcirclemaster.isVisible()==true}">
+                <input id="txtProjectCategory" class="rounded-0 full-width" data-bind="kendoDropDownList: { data: workCircleKOVM.ProjectCatList, dataTextField: 'Text', dataValueField: 'Value', value: workcirclemaster.ProjectCategory, optionLabel : 'Choose...'}" />
+            </div>
+            <span data-bind="text:workcirclemaster.ProjectCategoryName, visible: !workcirclemaster.isVisible()"></span>
+        </td>
+        <td>
+            <div class="" data-bind="visible: workcirclemaster.isVisible, value: workcirclemaster.ProjectType, css : {'validate[required]' : workcirclemaster.isVisible()==true}">
+                <input id="txtProjectType" class="rounded-0 full-width" type="text" data-bind="kendoDropDownList: { data: workCircleKOVM.ProjectTypeList, dataTextField: 'Text', dataValueField: 'Value', value: workcirclemaster.ProjectType, optionLabel : 'Choose...'}" />
+            </div>
+            <span data-bind="text:workcirclemaster.ProjectTypeName, visible: !workcirclemaster.isVisible()"></span>
+        </td>
+        <td class="action">
+            <span data-icon="edit" class="edit" data-bind="click:workCircleKOVM.editWorkCircle, visible: !workcirclemaster.isVisible()"></span>
+            <span data-icon="cancel" class="" data-bind="click:workCircleKOVM.clearWorkCircle, visible: workcirclemaster.isVisible"></span>
+            <span data-icon="clear" class="clear" data-bind="click:workCircleKOVM.removeWorkCircle_Grid, visible: !workcirclemaster.isVisible()"></span>
+
+        </td>
+    </tr>
+    <tr data-bind="visible:workcircledetailslist().length > 0 && IsTaskCollapsable()==false && workcirclemaster.IsActive()">
+        <td colspan="5">
+            <table role="grid" class="workcircledetails custome-grid-nested-row" style="background:#f6f6f6;">
+                <thead class="k-grid-header" role="rowgroup">
+                    <tr role="row">
+                        <th class="k-header k-with-icon k-filterable" width="34%">Select Sector / Village</th>
+                        <th class="k-header k-with-icon k-filterable" width="30%">Sector / Village</th>
+                        <th class="k-header k-with-icon k-filterable" width="16%">Actions</th>
+                    </tr>
+                </thead>
+                <tbody role="rowgroup" data-bind="foreach: workcircledetailslist">
+                    <tr>
+                        <td>
+                            <div class="validate[required]" data-bind="visible: isVisible(),value:IsVillage">
+                                <label class="rdio-inr-cont">
+                                    Village
+                                    <input type="radio" data-bind="checked: IsVillage, checkedValue: true" />
+                                    <span class="circmark"></span>
+                                </label>
+                                <label class="rdio-inr-cont">
+                                    Sector
+                                    <input type="radio" data-bind="checked: IsVillage, checkedValue: false" />
+                                    <span class="circmark"></span>
+                                </label>
+                            </div>
+                            <span data-bind="visible: !isVisible(),text:IsVillageName()"></span>
+                        </td>
+                        <td>
+                            <div data-bind="visible:!IsVillage()">
+                                <div class="" data-bind="visible: isVisible, value: SectorID, attr: { id: 'SectorName_' + WorkCircleCode() }, css : {'validate[required,funcCall[checkDuplicateSectorGrid[SectorName]]]' : isVisible()==true && IsVillage()==false }">
+                                    <input class="rounded-0 full-width" type="text" data-bind="kendoDropDownList: { data: workCircleKOVM.SectorArray, dataTextField: 'Text', dataValueField: 'Value', value: SectorID, optionLabel : 'Choose...'}" />
+                                </div>
+                                <span data-bind="visible: !isVisible()">
+                                    <input disabled="disabled" class="rounded-0 full-width" type="text" data-bind="kendoDropDownList: { data: workCircleKOVM.SectorArray, dataTextField: 'Text', dataValueField: 'Value', value: SectorID, optionLabel : 'Choose...'}" />
+                                </span>
+                            </div>
+                            <div data-bind="visible:IsVillage()">
+                                <div class="" data-bind="visible: isVisible, value: VillageID, attr: { id: 'VillageName_' + WorkCircleCode() }, css : {'validate[required,funcCall[checkDuplicateVillageGrid[VillageName]]]' : isVisible()==true && IsVillage()==true }">
+                                    <input class="rounded-0 full-width" type="text" data-bind="kendoDropDownList: { data: workCircleKOVM.VillageArray, dataTextField: 'Text', dataValueField: 'Value', value: VillageID, optionLabel : 'Choose...'}" />
+                                </div>
+                                <span data-bind="visible: !isVisible()">
+                                    <input disabled="disabled" class="rounded-0 full-width" type="text" data-bind="kendoDropDownList: { data: workCircleKOVM.VillageArray, dataTextField: 'Text', dataValueField: 'Value', value: VillageID, optionLabel : 'Choose...'}" />
+                                </span>
+                            </div>
+                        </td>
+                        <td class="action">
+                            <span data-icon="edit" class="edit" data-bind="click:workCircleKOVM.editWorkCircleDetails, visible: !isVisible()"></span>
+                            <span data-icon="cancel" class="" data-bind="click:workCircleKOVM.clearCircleDetails_Grid, visible: isVisible"></span>
+                            <span data-icon="clear" class="clear" data-bind="click:workCircleKOVM.removeWorkCircleDetails_Grid, visible: !isVisible() && !IsFirstRow()"></span>
+                            <span href="#" data-icon="" data-toggle="tooltip" title="Add sector / village" class="" data-bind="click:workCircleKOVM.addWorkCircle_Grid, visible: IsFirstRow() "><i class="fa fa-plus-circle text-custom"></i></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+</script>
+
+<script type="text/javascript">
+    var workCircleKOVM = new WorkCircleKOVM();
+    ko.applyBindings(workCircleKOVM, document.getElementById('WorkCircle'));
+
+    $(document).ready(function () {
+         SetMenuAsSelected("ManageWorkCircle");
+        $("#WorkCircleInputs").validationEngine('attach');
+        $("#WorkCircleGrid").validationEngine('attach');
+        workCircleKOVM.GetWorkCircleData();
+    });
+
+    var checkduplicateWC = function (field, rules, i, options) {
+        var count = 0;
+        $.each(workCircleKOVM.workCircleMasterVMList(), function (index, val) {
+
+            if (field.val().toLowerCase() == val.workcirclemaster.WorkCircle().toLowerCase()) {
+                    count = count + 1;
+                }
+
+        });
+        if (count > 1) {
+            return "Work Circle/Division already exists";
+        }
+    };
+
+    var checkDuplicate = function (field, rules, i, options) {
+        var count = 0; var returnmesage = '';
+        $.each(workCircleKOVM.WorkCircleVM().workcircledetailslist(), function (index, val) {
+            if (field.val() == val.SectorID()) {
+                count = count + 1;
+            }
+        })
+        if (count > 1) {
+            returnmesage = "Sector already selected";
+            return returnmesage;
+        }
+        else
+            return false;
+    }
+
+    var checkDuplicateVillageName = function (field, rules, i, options) {
+        var count = 0; var returnmesage = '';
+        $.each(workCircleKOVM.WorkCircleVM().workcircledetailslist(), function (index, val) {
+            if (field.val() == val.VillageID()) {
+                count = count + 1;
+            }
+        })
+        if (count > 1) {
+            returnmesage = "Village already selected";
+            return returnmesage;
+        }
+        else
+            return false;
+    }
+
+    var checkDuplicateSectorGrid = function (field, rules, i, options) {
+        var count = 0; var returnmesage = ''
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var SectorId = (field.val());
+            var WorkCodeId = name[1];
+            var result = '';
+            if (workCircleKOVM.workCircleMasterVMList().length > 0) {
+                $.each(workCircleKOVM.workCircleMasterVMList(), function (index, val) {
+                    if (val.workcirclemaster.WorkCircleCode() == WorkCodeId) {
+                        $.each(val.workcircledetailslist(), function (index_c, val_c) {
+                            if (val_c.SectorID() == SectorId) {
+                                count = count + 1;
+                            }
+                        });
+                    }
+                });
+                if (count > 1) {
+                    returnmesage = "Sector already exists for this work circle";
+                    return returnmesage;
+                }
+            }
+        }
+    }
+
+
+    var checkDuplicateVillageGrid = function (field, rules, i, options) {
+        var count = 0; var returnmesage = ''
+        var name = (field.context.id).split('_');
+        if (name != '' && name.length > 0) {
+            var VillageId = (field.val());
+            var WorkCodeId = name[1];
+            var result = '';
+            if (workCircleKOVM.workCircleMasterVMList().length > 0) {
+                $.each(workCircleKOVM.workCircleMasterVMList(), function (index, val) {
+                    if (val.workcirclemaster.WorkCircleCode() == WorkCodeId) {
+                        $.each(val.workcircledetailslist(), function (index_c, val_c) {
+                            if (val_c.VillageID() == VillageId) {
+                                count = count + 1;
+                            }
+                        });
+                    }
+                });
+                if (count > 1) {
+                    returnmesage = "Village already exists for this work circle";
+                    return returnmesage;
+                }
+            }
+        }
+    }
+</script>

@@ -1,0 +1,501 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{0B38B8ED-31D7-4F51-BBEC-1AE1B9F492C8}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>NST.Noida.ERP.PMS.Entities</RootNamespace>
+    <AssemblyName>NST.Noida.ERP.PMS.Entities</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdminApprovalRight.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ApprovalLimitRight.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BankMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Block.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BlockMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BondOrderGenericInfo.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Booking.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BookingInvoice.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BookingInvoiceDeduction.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BookingInvoiceDetail.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BookingInvoiceOtherDeduction.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BookingStatusTransaction.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BookingWorkCode.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BranchMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BudgetTypeMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ChequeIssueRTGSDispatch.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientRequest.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="COACategoryMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="COALedgerDetail.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Configuration.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigurationMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ContractBondDetail.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DepartmentMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DivisionAreaMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DivisionMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DivisionRegisterInfo.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DocumentNomenclature.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DocumentNumberingScheme.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ERPActionInformation.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ExpenseDeduction.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ExpenseVoucherDetail.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ExpenseVoucherHistory.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ExpenseVoucherMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ExpenseVoucherOrderDetail.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ExpenseVoucherWorkDetailsRelation.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="FinancialYear.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="FMSConfiguration.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InvoiceChargeMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InvoiceDetail.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InvoiceDocument.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InvoiceHeader.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InvoiceRequiredDocument.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="NoidaPMSEntities.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>NoidaPMSEntities.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="NoidaPMSEntities.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="NoidaPMSEntities.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>NoidaPMSEntities.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="NomenclatureInfo.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OverviewStatusDetail.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PartyInfoMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PartyMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentVoucherPartA.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentVoucherVendorDetail.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentVoucherVendorMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PMSActivityInfo.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PMSConfiguration.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PrimaryBudgetAllocationDetail.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectEstimation.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectFinancialYear.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectImages_PMS.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectInfo.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectInformation.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectInvoiceAssessment.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectInvoiceInfo.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectLocation.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectMBHeader.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectMBItemSummary.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectMBMeasurement.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectMileStone.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectOverViewImage.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectPartyDetail.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectRisk.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectsInspectionInfo.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectsMilestone.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectSubCategory.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectTask.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectVariation.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectWorkDSR.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectWorkInfo.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectWorkSpecification.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PropertyDetail.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="pro_ApprovedLogHistory.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="pro_Tran_NIT.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="pro_Tran_Project.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="pro_Tran_ScopeOfWork.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="pro_Tran_WorkCode.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sector.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SectorMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sector_deatil_withprojectid.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_DashBoardCharts_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StateMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserRequestInfo.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserRequestType.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_ApplicationUserList_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_ApproverList_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_ContractBondTransaction_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_DivisionalProjectReport_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_DivisionalProjectSummaryReport_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="usp_GetAllProjectReports_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="usp_mapLedger_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_PMSDashboardCharts_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="usp_ProjectAllReports_s_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_ProjectOverviewSummaryReport_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_ProjectPaidInvoiceSummaryReport_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_ProjectPaymentSummaryReport_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="usp_ProjectReportsByCategoryNew_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="usp_ProjectReportsByCategory_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="usp_ProjectReportsByWorkCircle_new_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="usp_ProjectReportsByWorkCircle_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="usp_ProjectReportsLocations_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="usp_ProjectReports_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_ProjectStatusReportByEndDate_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_ProjectStatusReportByEntryDate_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_ProjectStatusReportByStartDate_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_ProjectStatusReport_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_ProjectSummaryReport_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_StatusSummaryReportByEndDate_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_StatusSummaryReportByEntryDate_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_StatusSummaryReportByStartDate_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_UserDepartmentList_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_UserInformation_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_WorkSupplyOrderReport_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="USP_WorkSupplyOrderSummaryReport_Result.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Village.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VoucherInvoiceMaster.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VoucherInvoicePartyDetail.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VUApplicationUser.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VUApplicationUserDetail.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VUContractBondPaymentSummary.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VUProjectBondSummary.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VUProjectPaymentSummary.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VUUserDepartmentDetail.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VUWorkCodeBudgetBalance.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VUWorkCodePMSBudgetBalance.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="vwProjectInfo.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WorkAndSupplyOrderInfo.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WorkCode.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WorkMeasurementBook.cs">
+      <DependentUpon>NoidaPMSEntities.tt</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.Config">
+      <SubType>Designer</SubType>
+    </None>
+    <EntityDeploy Include="NoidaPMSEntities.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>NoidaPMSEntities.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="NoidaPMSEntities.edmx.diagram">
+      <DependentUpon>NoidaPMSEntities.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="NoidaPMSEntities.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>NoidaPMSEntities.edmx</DependentUpon>
+      <LastGenOutput>NoidaPMSEntities.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="NoidaPMSEntities.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>NoidaPMSEntities.edmx</DependentUpon>
+      <LastGenOutput>NoidaPMSEntities.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

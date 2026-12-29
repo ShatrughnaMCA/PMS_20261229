@@ -1,0 +1,450 @@
+﻿@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Common.Constants;
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+@using System.Configuration;
+@{
+    var APIUrl = ViewBag.ApiUrl;
+
+    var menuID = MenuMaster.ProjectDetails;
+    var _IsAuthorizedEditor = false;
+    var _LoginUserIRefd = 0;
+    var RoleType = "";
+    //var user = (NST.Noida.ERP.PMS.Models.AdminModel.CurrentUserDetail)Session["CurrentUserDetail"];
+    var user = (NST.Noida.ERP.PMS.Common.SessionUserInfoModel)Session["CurrentUserDetail"];
+    if (user != null)
+    {
+        if (user.MenuMaster.Where(m => m.MenuId == menuID && (m.IsWrite == true || m.IsUpdate == true)).FirstOrDefault() != null)
+        {
+            _IsAuthorizedEditor = true;
+            _LoginUserIRefd = user.UserID;
+            RoleType = user.RoleType;
+        }
+    }
+}
+
+
+
+<div id="project-info-container">
+    <div class="row m-0">
+        <div class="col-12 mb-3 bdr-btm-green">
+            <div class="d-block pb-1 pr-3">
+                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Project Details</h2>
+            </div>
+        </div>
+    </div>
+    <div class="row m-0">
+        @*<input type="hidden" id="txtTenderAmt" data-bind="value: _pvvm.ProjectInfoVM().pro_EstimatedCost" />
+        <input type="hidden" id="txtTenderAmtNegotiated" data-bind="value: _pvvm.ProjectInfoVM().pro_EstimatedCostNegotiated" />
+        <input type="hidden" id="hdnProjectDetailsapprovedby" data-bind="value:_pvvm.ProjectInfoVM().ApprovedBy()" />
+        <input type="hidden" id="hdnProjectDetailsApprovedFlag" data-bind="value:_pvvm.ProjectInfoVM().ApprovedFlag()" />
+        <input type="hidden" id="hdnProjectIsDraftFlag" data-bind="value:_pvvm.ProjectInfoVM().Is_Draft()" />
+        <input type="hidden" id="hdnCreatedBy" data-bind="value:_pvvm.ProjectInfoVM().pro_AddedBy()" />*@
+    </div>
+    <div class="row m-0">
+        <div class="col-12">
+            <label class="required" id="lblName">Name of Work</label>
+            <input type="text" maxlength="255" id="projectName" class="form-control rounded-0 mb-1 validate[required, maxSize[255]]"
+                   data-bind="value:_pvvm.ProjectInfoVM().pro_Name" />
+        </div>
+        <div class="col-4">
+            <label class="required">Division</label>
+            <div class="k-content">
+                <label type="hidden" class="validate[required] full-width" data-bind="value: _pvvm.ProjectInfoVM().CircleCodeUID" />
+                @*<input class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: _pvvm.DivisionDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _pvvm.ProjectInfoVM().CircleCodeUID, filter: 'contains', optionLabel : '--select division--'}" />*@
+                <input id="CircleCodeUID" name="CircleCodeUID" class="form-control full-width rounded-0 mb-1" data-bind="value: _pvvm.ProjectInfoVM().CircleCodeUID" />
+            </div>
+        </div>
+
+        <div class="col-4">
+            <label class="required">Project Type</label>
+            <div class="k-content">
+                <label type="hidden" id="projectType" class="validate[required] full-width" data-bind="value: _pvvm.ProjectInfoVM().pro_Type" />
+                <input class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: _pvvm.ProjectTypeDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _pvvm.ProjectInfoVM().pro_Type, filter: 'contains',  optionLabel : '--select project type--'}" />
+            </div>
+        </div>
+        <div class="col-4">
+            <label class="required">Work Awarded Through</label>
+            <div class="k-content">
+                <label type="hidden" id="projectThrough" class="validate[required] full-width" data-bind="value: _pvvm.ProjectInfoVM().pro_Work_Awarded_Through" />
+                <input class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: _pvvm.AwardTypeDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _pvvm.ProjectInfoVM().pro_Work_Awarded_Through,  optionLabel : '--Select work award--'}" />
+            </div>
+        </div>
+        <div class="col-4">
+            <label class="required">Work Code</label>
+            <div class="k-content">
+                <label type="hidden" class="validate[required] full-width" data-bind="value: _pvvm.ProjectInfoVM().WorkCodeId" />
+                <input id="WorkCodeId" name="WorkCodeId" class="form-control full-width rounded-0" data-bind="value: _pvvm.ProjectInfoVM().WorkCodeId" />
+                @*<input id="workCode" class="form-control full-width rounded-0" data-bind="kendoDropDownList: { data: _pvvm.WorkCodeDropDownList, dataTextField: 'Text', dataValueField: 'Value', value: _pvvm.ProjectInfoVM().WorkCodeId, filter: 'contains', optionLabel : '--select workcode--'}" />*@
+            </div>
+        </div>
+        <div class="col-8">
+            <label>Work Code Description</label>
+            <input type="text" readonly class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ProjectInfoVM().WorkCodeDescription" />
+        </div>
+
+        <div class="col-4" data-bind="">
+            <label class="required" data-bind="">Sectors</label>
+            <div class="validate[required]" data-bind="value: _pvvm.ProjectInfoVM().pro_Village_Sector_Id">
+                <select id="villageId" class="form-control full-width rounded-0 " data-bind="kendoMultiSelect: { data: _pvvm.SectorDropDownList, dataTextField: 'Text', dataValueField: 'Value', value: _pvvm.ProjectInfoVM().pro_Village_Sector_Id, optionLabel : '--select--'}"></select>
+            </div>
+        </div>
+
+        <div class="col-4">
+            <label class="required" id="lblStartDate">Project Start Date</label>
+            <div class="validate[required, custom[date]]" data-bind="value: moment(_pvvm.ProjectInfoVM().pro_StartDate()).format('DD-MM-YYYY'), attr: { id: 'StartDate_' + '1' }, css: { 'funcCall[checkDatesDetails[$this.id]]]': true }">
+                <div class="k-content" data-provide="datepicker">
+                    <input onchange="this.focus()" id="projectStartDate"
+                           class="full-width" onkeydown="event.preventDefault()"
+                           data-bind="kendoDatePicker:{ value: _pvvm.ProjectInfoVM().pro_StartDate, format: 'dd-MMM-yyyy'}" />
+                </div>
+            </div>
+
+        </div>
+        <div class="col-4">
+            <label class="required">Tentative Completion Date</label>
+            <div type="hidden" class="validate[required, custom[date]]" data-bind="value: moment(_pvvm.ProjectInfoVM().pro_EndDate()).format('DD-MM-YYYY'), attr: { id: 'EndDate_' + '1'  }">
+                <div class="k-content" data-provide="datepicker">
+                    <input onchange="this.focus()" id="projectEndDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.ProjectInfoVM().pro_EndDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+
+        </div>
+        <div class="col-4" style="float:left">
+            <label class="required">Special Project</label>
+            <label type="hidden" class="validate[required] full-width" data-bind="value: _pvvm.ProjectInfoVM().pro_SpecialProjectValue" />
+            <input id="specialproject" class="form-control full-width rounded-0 mb-1 "
+                   data-bind="kendoDropDownList: { data: _pvvm.SpecialProjectDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _pvvm.ProjectInfoVM().pro_SpecialProject,  optionLabel : '--select--'}" />
+        </div>
+        <div class="col-8">
+            <label>Project Work Location</label>
+            <input type="text" maxlength="200" class="form-control rounded-0 mb-1" data-bind="value:_pvvm.ProjectInfoVM().Address" />
+        </div>
+    </div>
+    <div class="row m-0">
+        <div class="col-4">
+            <label id="lblTendNo">Job/Tender Number</label>
+            <input maxlength="50" id="jobNumber" type="text" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpChar], maxSize[50]]" data-bind="value:_pvvm.ProjectInfoVM().pro_Job" />
+        </div>
+        <div class="col-4">
+            <label class="required" id="lblTendDate">Tender Date</label>
+            <div type="hidden" class="validate[required, custom[date]]" data-bind="value: moment(_pvvm.ProjectInfoVM().pro_TenderDate()).format('DD-MM-YYYY'), attr: { id: 'TenderDate_' + '1' }, css: { 'funcCall[checkTenderDates[$this.id]]]': true }">
+                <div class="k-content" data-provide="datepicker">
+                    <input onchange="this.focus()" id="projectTenderDate" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.ProjectInfoVM().pro_TenderDate, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <label class="required" id="lblTendAmount">Tender Amount(Rs.)</label>
+            <input id="EstimateCost" type="number" max="9999999999999" class="form-control rounded-0 mb-1 validate[required, custom[price],min[1],maxSize[15]]" data-bind="value:_pvvm.ProjectInfoVM().pro_EstimatedCost, event: {onchange: _pvvm.EvaluateContractorRate}" />
+        </div>
+
+        <div class="col-4">
+            <label id="lblNegoTendAmount">Negotiated Tender Amount(Rs.)</label>
+            <input id="NegoEstimateCost" type="number" max="999999999999" class="form-control rounded-0 mb-1 validate[custom[price],min[1],maxSize[15]]" data-bind="value:_pvvm.ProjectInfoVM().pro_EstimatedCostNegotiated" />
+        </div>
+
+        <div class="col-4">
+            <label id="lblSanEstimDate">Date of Sanction Estimation</label>
+            <div type="hidden" class="validate[custom[date]]" data-bind="value: moment(_pvvm.ProjectInfoVM().pro_Sanction_Estimation_Date()).format('DD-MM-YYYY'), attr: { id: 'Sanction_Estimation_Date_' + '1' }">
+                <div class="k-content" data-provide="datepicker">
+                    <input onchange="this.focus()" id="pro_Sanction_Estimation_Date" class="full-width" onkeydown="event.preventDefault()" data-bind="kendoDatePicker:{ value: _pvvm.ProjectInfoVM().pro_Sanction_Estimation_Date, format: 'dd-MMM-yyyy' }" />
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-4">
+            <label>Revised Contract Bond Amount</label>
+            <input type="number" max="9999999999999" class="form-control rounded-0 mb-1 validate[ custom[price], maxSize[15]]" data-bind="value:_pvvm.ProjectInfoVM().pro_Revised_Contractor_Bond_Amount" />
+        </div>
+    </div>
+    <div class="row m-0">
+        <div class="col-12 mb-3">
+            <div class="d-block bdr-btm-green pb-1 pr-3">
+                <h2 class="sub-title d-inline-block text-uppercase mb-0 p-15 pt-2 pb-2 pl-0">Project Team</h2>
+            </div>
+        </div>
+        <div class="col-4">
+            <label>Project Engineer</label>
+            <div class="k-content">
+                <input type="text" maxlength="50" id="EngineerI" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:_pvvm.ProjectInfoVM().ProjectErName" />
+            </div>
+        </div>
+        <div class="col-4">
+            <label>Assistant Engineer</label>
+            <div class="k-content">
+                <input type="text" maxlength="50" id="EngineerII" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:_pvvm.ProjectInfoVM().ProjectAsstErName" />
+            </div>
+        </div>
+        <div class="col-4">
+            <label>Junior Engineer</label>
+            <div class="k-content">
+                <input type="text" maxlength="50" id="EngineerIII" class="form-control rounded-0 mb-1 validate[custom[onlyLetterWithSpace], maxSize[50]]" data-bind="value:_pvvm.ProjectInfoVM().ProjectJuniorErName" />
+            </div>
+        </div>
+    </div>
+    <div class="row m-0">
+        <div class="col-12">
+            <label>Description</label>
+            <input type="text" maxlength="500" class="form-control rounded-0  mb-1 validate[maxSize[500]]" data-bind="value:_pvvm.ProjectInfoVM().pro_Desc" />
+        </div>
+    </div>
+
+    <div class="row mx-0 mt-3 mb-3">
+        <div class="col-12 text-center">
+            <div class="btn-wrap pb-3">
+                <input type="button" id="btn-projectinfo-cancel" class="btn btn-custom btn-cancel" value="Cancel" data-bind="click: _pvvm.ProjectInfoCancelAction" />
+                <input type="button" id="btn-projectinfo-savedraft" class="btn btn-custom btn-submit" value="Save as Draft" data-bind="click : _pvvm.SaveProjectInfoAsDraft" />
+                <input type="button" id="btn-projectinfo-submit" class="btn btn-custom btn-submit" value="Submit" data-toggle="modal"/>
+                <input type="button" id="btn-projectinfo-approve" class="btn btn-custom btn-submit di-none" value="Approve/Reject" data-toggle="modal" data-target="#projectinfo-remarks-popup-window" data-bind="click : _pvvm.btnApprovedProDetails" />
+            </div>
+        </div>
+    </div>
+
+    <div class="row popup-action-model">
+        <div class="modal fade" id="projectinfo-submit-popup-window" role="dialog">
+            <div class="modal-dialog modal-md">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-uppercase">Project Submission</h5>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body" style="overflow: auto;">
+                        <div class="forms">
+                            <div class="row">
+                                <div class="col-md-3"> <label class="required text-uppercase"><b>Approver</b></label></div>
+                                <div class="col-9">
+                                    <div class="full-width validate[required]" data-bind="value: _pvvm.UserRefId">
+                                        <input class="form-control full-width rounded-0 mb-1" data-bind="kendoDropDownList: { data: _pvvm.ProjectApproverDropDownList, dataTextField :'RefName', dataValueField  :'Id', value: _pvvm.UserRefId, optionLabel : ' -- select approver--',filter:'contains'}" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3"> </div>
+                                <div class="col-md-9 mt-3 text-center">
+                                    <div class="btn-wrap pb-3 pt-3">
+                                        <input type="button" id="btn-projectinfo-cancel" value="Cancel" class="btn btn-custom btn-cancel btn-sm" data-dismiss="modal" />
+                                        <input type="button" id="btn-projectinfo-save" value="Save" class="btn btn-custom btn-submit btn-sm" data-bind="click : _pvvm.SubmitProjectInfo" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="projectinfo-remarks-popup-window" role="dialog">
+            <div class="modal-dialog modal-md">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-uppercase">Project Status</h5>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body" style="overflow: auto;">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="lbl-approver full-width text-uppercase">Project Status</label>
+                                <input class="form-control full-width rounded-0 mb-1 "
+                                       data-bind="kendoDropDownList: { data: _pvvm.ProjectStatusOptionDropDownList, dataTextField: 'Text', dataValueField: 'Value',value: _pvvm.ProjectInfoVM().pro_status,  optionLabel : '--select--'}" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <label class="text-uppercase">Remarks:</label>
+                            </div>
+                            <div class="col-12">
+                                <textarea class="form-control closure-txtarea rounded-0 mb-2 validate[required,maxSize[500]" data-bind="value: _pvvm.ProjectInfoVM().Remark"></textarea>
+                            </div>
+                            <div class="col-12 mt-2 text-center">
+                                <div class="btn-wrap pb-3">
+                                    <input type="button" value="Cancel" class="btn btn-custom btn-cancel btn-sm" data-dismiss="modal" />
+                                    <input type="button" value="Save" class="btn btn-custom btn-submit btn-sm" data-bind="click: _pvvm.SaveProjectInfoRemark" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<script src="~/Areas/Authority/Content/Script/ProjectInfoKOVM.js"></script>
+<script>
+    var proId = '@ViewBag.ProjectId' != '' ? '@ViewBag.ProjectId' : '';
+
+    var _pvvm = new ProjectInfoVVM();
+    ko.applyBindings(_pvvm, document.getElementById('project-info-container'));
+    //_pvvm.InitializeNewProject();
+
+    if (proId != '' && proId != undefined && proId > 0) {
+        //_pvvm.GetProjectInfoData(proId);
+        //_pvvm.IsEditProjectInfo(true);
+        alert("Edit Project: " + proId);
+        _pvvm.InitializeProjectToEdit(proId);
+    }
+    else {
+        //alert("New Project");
+        _pvvm.InitializeNewProject();
+    }
+
+     $(document).ready(function () {
+
+         var _cbId = $('#TranPro_Id').val();
+         if (_cbId != undefined && _cbId != '') {
+             $('#btn-projectinfo-submit').css("display", "block");
+         }
+         else {
+             $('#btn-projectinfo-submit').css("display", "none");
+         }
+        //$(".projectFirst").validationEngine({});
+
+        $(".ApproverListApprove").validationEngine({});
+    });
+
+    function ShowSumbitButton() {
+        var _bProjectId = $('#pro_ProjectId').val();
+        var _bTranId = $('#TranPro_Id').val();
+        var _bMileId = $('#mil_Id').val();
+        if (_bProjectId != undefined && _bTranId != undefined && _bMileId != undefined && _bProjectId != '' && _bTranId != '' && _bMileId != '') {
+            $('#btn-projectinfo-submit').css("display", "block");
+        }
+        else {
+            $('#btn-projectinfo-submit').css("display", "none");
+        }
+    }
+
+
+
+    $("#btn-projectinfo-submit").click(function () {
+        var mycodition = true;
+        var roleType = '@RoleType';
+        var _ProjectCreatedBy = $("#hdnCreatedBy").val();
+        var _ProjectUserRefId = '@_LoginUserIRefd';
+
+        // 22 jan 2019
+        var _UserID = LoggedIn_userId != null && LoggedIn_userId != '' ? parseInt(LoggedIn_userId) : 0;
+        if (_UserID > 0)
+        {
+            //_pvvm.getPimsUsersData(_UserID, _appid);
+        }// 22 jan 2019
+
+        if (roleType == 'A') {
+            if (_ProjectCreatedBy == _ProjectUserRefId) {
+                $("#projectinfo-submit-popup-window").modal('hide');
+                _pvvm.ProjectInfoVM().ApprovedBy(_ProjectUserRefId);
+                _pvvm.SubmitProjectInfoByAdmin();
+                return false;
+            }
+            else {
+                $("#projectinfo-submit-popup-window").modal('show');
+                return false;
+            }
+        }
+        else {
+            $("#projectinfo-submit-popup-window").modal('show');
+            return false;
+        }
+    });
+
+    //var checkDatesDetails = function (field, rules, i, options) {
+    //    var name = (field.context.id).split('_');
+    //    if (name != '' && name.length > 0) {
+    //        var datename = name[1];// Get ID
+    //        if (datename != '') {
+    //            var EndDate = ConvertToDateDetails(jQuery("#EndDate_" + datename).val());
+    //            var StartDate = ConvertToDateDetails(field.val());
+    //            // YYYY-MM-DD
+    //            if (Date.parse(StartDate) > Date.parse(EndDate)) {
+    //                return "Start Date should be less than or equal to End Date."
+    //            }
+    //        }
+    //    }
+    //};
+
+    //var checkApprovalDates = function (field, rules, i, options) {
+    //    var name = (field.context.id).split('_');
+    //    if (name != '' && name.length > 0) {
+    //        var datename = name[1];// Get ID
+    //        if (datename != '') {
+    //            var startDate = ConvertToDateDetails(jQuery("#StartDate_" + datename).val());
+    //            var approvalDate = ConvertToDateDetails(field.val());
+    //            // YYYY-MM-DD
+    //            if (Date.parse(approvalDate) > Date.parse(startDate)) {
+    //                return "Approval Date should be less than Start Date."
+    //            }
+    //        }
+    //    }
+    //};
+
+    //var checkTenderDates = function (field, rules, i, options) {
+    //    var name = (field.context.id).split('_');
+    //    if (name != '' && name.length > 0) {
+    //        var datename = name[1];// Get ID
+    //        if (datename != '') {
+    //            var startDate = ConvertToDateDetails(jQuery("#StartDate_" + datename).val());
+    //            var tenderDate = ConvertToDateDetails(field.val());
+    //            // YYYY-MM-DD
+    //            if (Date.parse(tenderDate) > Date.parse(startDate)) {
+    //                return "Tender Date should be less than Start Date."
+    //            }
+    //        }
+    //    }
+    //};
+
+    //var checkUpdateApprovalDates = function (field, rules, i, options) {
+    //    var name = (field.context.id).split('_');
+    //    if (name != '' && name.length > 0) {
+    //        var datename = name[3];// Get ID
+    //        if (datename != '') {
+    //            var ExtendedDate = ConvertToDateDetails(jQuery("#Extended_Date_Completion_" + datename).val());
+    //            var ApprovalDate = ConvertToDateDetails(field.val());
+    //            var pro_Start_Date = ConvertToDateDetails(jQuery("#StartDate_" + datename).val());
+    //            var pro_End_Date = ConvertToDateDetails(jQuery("#EndDate_" + datename).val());
+
+    //            if (Date.parse(ApprovalDate) > Date.parse(ExtendedDate)) {
+    //                return "Approval Date should be less than or equal to Extended Completion Date";
+    //            }
+    //            else if (Date.parse(ApprovalDate) < Date.parse(pro_Start_Date)) {
+    //                return "Approval Date should be greater than or equal to Start Date"
+    //            }
+
+    //        }
+    //    }
+    //};
+
+    //var checkUpdateExtendeddDate = function (field, rules, i, options) {
+    //    var name = (field.context.id).split('_');
+    //    if (name != '' && name.length > 0) {
+    //        var datename = name[3];// Get ID
+    //        if (datename != '') {
+    //            var ExtendedDate = ConvertToDateDetails(field.val());
+    //            var pro_End_Date = ConvertToDateDetails(jQuery("#EndDate_" + datename).val());
+    //            if (Date.parse(ExtendedDate) <= Date.parse(pro_End_Date)) {
+    //                return "Extended Date should be greater than Project End Date"
+    //            }
+    //        }
+    //    }
+    //};
+
+    ////Format date
+    //function ConvertToDateDetails(OldDate) {
+    //    // DD- MM --YYYY
+    //    var pattern = new RegExp(/^(0?[1-9]|[12][0-9]|3[01])[\/\-\.](0?[1-9]|1[012])[\/\-\.](\d{4})$/);
+    //    var match = pattern.exec(OldDate);
+    //    if (match == null)
+    //        return false;
+
+    //    var year = match[3];
+    //    var month = match[2] * 1;
+    //    var day = match[1] * 1;
+    //    var date = new Date(year, month - 1, day); // because months starts from 0.
+    //    return date;
+    //}
+
+</script>
+

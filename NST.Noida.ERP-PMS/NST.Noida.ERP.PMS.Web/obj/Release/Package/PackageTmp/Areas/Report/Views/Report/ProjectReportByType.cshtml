@@ -1,0 +1,164 @@
+﻿@model NST.Noida.ERP.PMS.Models.ProjectReportParameterVM
+@using Kendo.Mvc.UI;
+@using Kendo.Mvc.Extensions;
+@using NST.Noida.ERP.PMS.Models
+@using NST.Noida.ERP.PMS.Models.BusinessModels;
+@{
+    ViewBag.Title = "ProjectReportByType";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var api = ViewBag.ApiUrl;
+}
+
+<style>
+    .hyperlink {
+        color: blue;
+        cursor: pointer;
+    }
+
+    .k-grid .k-grid-header .k-header .k-link {
+        overflow: visible !important;
+        white-space: normal !important;
+        text-align: center;
+    }
+
+    .k-grid tr td {
+        text-align: center;
+    }
+
+    .head_cls {
+        color: white;
+    }
+</style>
+
+<script>
+    $("#breadCrumb").wrapInner('<ol class="breadcrumb rounded-0 breadcrumb-custom" id="olClass"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item active"><a href="/Report/Report/ProjectReportByType">Project Report</a></li></ol>');
+</script>
+
+<div class="content-area">
+    <div class="row m-0">
+        <div class="col-12 page-spcaing">
+            <div class="d-block bdr-btm-green pb-1 pr-3">
+                <h1 class="page-title d-inline-block text-uppercase mb-0 p-15 pt-4 pb-2">Project Report</h1>
+                <div class="text-right d-inline-block float-right">
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row page-spcaing" id="commonRow">
+        <div class="col-md-3">
+            <label>Department</label>
+            @(Html.Kendo().DropDownListFor(model => model.DepartmentId)
+                    .DataTextField("dep_Name")
+                    .DataValueField("dep_Id")
+                    .OptionLabel("---select---")
+                    .Filter("contains").AutoBind(true)
+                    .DataSource(source =>
+                    {
+                        source.Custom().ServerFiltering(true).ServerPaging(true).Type("aspnetmvc-ajax")
+                        .Transport(transport => { transport.Read(read => read.Action("GetDepartmentList", "Report")); })
+                        .Schema(schema => schema.Data("Data").Total("Total"))
+                        .PageSize(100);
+                    })
+                    .Events(events => { events.Change("ChangeInDept"); })
+                    .HtmlAttributes(new { style = "width: 90%;" })
+            )
+        </div>
+        <div class="col-md-3">
+            <label>Category</label>
+            @(Html.Kendo().DropDownListFor(model => model.CategoryId)
+                      .DataTextField("WorkCircle")
+                      .DataValueField("WorkCircleCode")
+                      .OptionLabel("---select---").AutoBind(false)
+                      .DataSource(source =>
+                      {
+                          source.Custom().ServerFiltering(true)
+                          .Transport(transport => { transport.Read(read => read.Action("GetCategoryListByDept", "Report").Data("DeptValue")); })
+                          .Schema(schema => schema.Data("Data").Total("Total"))
+                          .PageSize(100);
+                      })
+                      //.CascadeFrom("DepartmentId")
+                      
+                      .HtmlAttributes(new { style = "width: 90%;" })
+            )
+        </div>
+        <div class="col-md-3">
+            <label>Location</label>
+            @(Html.TextBoxFor(m=>m.Location,new { @class="form-control", style = "width: 90%;" }))
+        </div>
+    </div>
+    <div class="row page-spcaing" id="commonRow">
+        <div class="col-md-3">
+            <label>Start Date</label>
+            @(Html.Kendo().DatePickerFor(d=>d.FromDate)
+                     //.Value("2020-06-01")
+                     .HtmlAttributes(new { style = "width:90%;" })
+            )
+        </div>
+        <div class="col-md-3">
+            <label>End Date</label>
+            @(Html.Kendo().DatePickerFor(d => d.ToDate)
+                   .Value(DateTime.Today)
+                   .HtmlAttributes(new { style = "width:90%;" })
+            )
+        </div>
+        <div class="col-md-3" style="padding-top:20px;">
+            <input type="button" id="btnSearch" value="Search" class="btn btn-default btnclass" />
+        </div>
+    </div>
+
+    <div class="row page-spcaing" id="ProjectDetailCatWise">
+        <div class="col-12 my-3">
+            <input type="hidden" id="hdType" />
+            @(Html.Kendo().Grid<ProjectViewModel>()
+                .Name("gridDetailProject")
+                .Columns(columns =>
+                {
+                    columns.Bound(c => c.pro_ProjectId).Hidden(true);
+                    columns.Bound(c => c.ProjectName).Title("Project").Width(400).ClientTemplate("<a href='javascript: void(0);' target='_blank' onclick=\"ViewProject(event,'#= pro_ProjectId#');\">#= ProjectName #</a>");
+                    columns.Bound(c => c.StartDate).Width(110).Title("Start Date").Format("{0:dd-MMM-yyyy}");
+                    columns.Bound(c => c.EndDate).Width(140).Title("Completion Date").Format("{0:dd-MMM-yyyy}");
+                    columns.Bound(c => c.VendorName).Width(200).Title("Contractor");
+                    columns.Bound(c => c.is_Draft_Name).Width(70).Title("Type");
+                    columns.Bound(c => c.pro_Status_Name).Width(70).Title("Status");//.ClientTemplate("#if(pro_Status_Name == 'active' && is_Draft_Name != 'Rejected'){# <span class='badge badge-success white' >Active</span> #}else if(pro_Status_Name == 'monitored' && is_Draft_Name != 'Rejected'){# <span class='badge badge-warning white' >Monitored</span> #}else if(pro_Status_Name == 'Under Tender Process' && is_Draft_Name != 'Rejected'){# <span class='badge badge-info white' >Tentative</span> #}else if(pro_Status_Name == 'closed'){# <span class='badge badge-danger white' >Closed</span> #}else{# <span class='badge badge-danger white' >Closed</span> #}#");
+                })
+                //.HtmlAttributes(new { style = "height:405px;" })
+                .Pageable(pageable => pageable.Refresh(true))
+                .DataSource(dataSource => dataSource
+                    .Ajax()
+                    .ServerOperation(true)
+                    .PageSize(10)
+                    .Read(read => read.Action("GetProjectReportByType", "Report").Data("AdditionalValue"))
+                )
+            )
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $("#btnSearch").click(function () {
+        $('#gridDetailProject').data('kendoGrid').dataSource.read();
+    });
+    function AdditionalValue() {
+        return {
+            ReportTypeId: "1",//$('#ReportTypeId').val(),
+            FromDate: $('#FromDate').val(),
+            ToDate: $('#ToDate').val(),
+            DepartmentId: $('#DepartmentId').val(),
+            CategoryId: $('#CategoryId').val(),
+            Location: $('#Location').val()
+        }
+    }
+    function DeptValue() {
+        return {
+            DepartmentId: $('#DepartmentId').val()
+        }
+    }
+    function ChangeInDept() {
+        $("#CategoryId").data("kendoDropDownList").dataSource.read();
+    }
+    function ViewProject(evt, Id) {
+        // evt.preventDefault();
+        window.location = '@Url.Action("ViewProject", "Project", new { Area = "Project" })/' + Id;
+    }
+</script>
